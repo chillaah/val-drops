@@ -14,20 +14,20 @@
   ];
   const TYPES = ["Title", "Player Card", "Gun Buddy", "Spray", "Gun Skin"];
 
-  const SORTS = [["group", "Group by source"], ["newest", "Newest first"]];
+  const SORTS = [["group", "Group by Source"], ["newest", "Newest First"]];
   const RECENT_DAYS = 30;
 
   const params = new URLSearchParams(location.search);
   // Region filter: each option tests an item's region tags (stated restrictions only).
   const REGIONS = [
-    ["KR", "South Korea only", (i) => i.regions.some((r) => r.code === "KR")],
-    ["JP", "Japan only", (i) => i.regions.some((r) => r.code === "JP")],
-    ["CN", "China only", (i) => i.regions.some((r) => r.code === "CN")],
-    ["TH", "Thailand only", (i) => i.regions.some((r) => r.code === "TH")],
-    ["IRL", "In person only", (i) => i.regions.some((r) => r.code.endsWith("-IRL"))],
-    ["EXCL", "Not in some countries", (i) => i.regions.some((r) => r.code === "EXCL")],
-    ["PRO", "Pro players only", (i) => i.regions.some((r) => r.code === "PRO")],
-    ["NONE", "No listed limits", (i) => !i.regions.length],
+    ["KR", "South Korea Only", (i) => i.regions.some((r) => r.code === "KR")],
+    ["JP", "Japan Only", (i) => i.regions.some((r) => r.code === "JP")],
+    ["CN", "China Only", (i) => i.regions.some((r) => r.code === "CN")],
+    ["TH", "Thailand Only", (i) => i.regions.some((r) => r.code === "TH")],
+    ["IRL", "In Person Only", (i) => i.regions.some((r) => r.code.endsWith("-IRL"))],
+    ["EXCL", "Not in Some Countries", (i) => i.regions.some((r) => r.code === "EXCL")],
+    ["PRO", "Pro Players Only", (i) => i.regions.some((r) => r.code === "PRO")],
+    ["NONE", "No Listed Limits", (i) => !i.regions.length],
   ];
   const regionTest = (v) => REGIONS.find((r) => r[0] === v)?.[2] || (() => true);
 
@@ -112,17 +112,17 @@
       // An estimate (final + game time + grace), so round to the quarter hour.
       if (i.period.endsAt && Date.parse(i.period.endsAt) - NOW < 864e5) {
         const at = new Date(Math.round(Date.parse(i.period.endsAt) / 9e5) * 9e5);
-        return `Ends about ${at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+        return `Ends About ${at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
       }
       const n = daysFrom(i.period.end, today);
-      return n === 0 ? "Ends today" : n === 1 ? "Ends tomorrow" : `Ends in ${n} days · ${fmtDay(i.period.end)}`;
+      return n === 0 ? "Ends Today" : n === 1 ? "Ends Tomorrow" : `Ends in ${n} Days · ${fmtDay(i.period.end)}`;
     }
-    if (st === "active") return "Available now · no end date";
+    if (st === "active") return "Available Now · No End Date";
     if (st === "upcoming") {
       const n = daysFrom(i.period.start, today);
-      return n === 1 ? `Starts tomorrow · ${fmtDay(i.period.start)}` : `Starts in ${n} days · ${fmtDay(i.period.start)}`;
+      return n === 1 ? `Starts Tomorrow · ${fmtDay(i.period.start)}` : `Starts in ${n} Days · ${fmtDay(i.period.start)}`;
     }
-    if (st === "maybe") return "Code may still work";
+    if (st === "maybe") return "Code May Still Work";
     return null;
   }
 
@@ -135,9 +135,9 @@
     return `<div class="codes">${i.codes.map((c) => {
       const expired = codeExpired(c);
       const note = c.defunct
-        ? "Expired · old redemption site"
+        ? "Expired · Old Redemption Site"
         : expired ? `Expired ${fmtDay(c.expires)}${c.expires.slice(0, 4) !== TODAY.slice(0, 4) ? ", " + c.expires.slice(0, 4) : ""}`
-        : c.expires ? `Expires ${fmtDay(c.expires)}` : "No expiry listed";
+        : c.expires ? `Expires ${fmtDay(c.expires)}` : "No Expiry Listed";
       return `<div class="code-row${expired ? " expired" : ""}"><code>${esc(c.code)}</code>${
         expired ? "" : `<button type="button" class="copy" data-code="${esc(c.code)}" aria-label="Copy code ${esc(c.code)}">Copy</button>`
       }<span class="exp">${esc(note)}</span></div>`;
@@ -182,8 +182,12 @@
     .filter((row) => row.length)
     .map((row) => `<div>${row.map((d) => (d.label ? `<b>${esc(d.label)}:</b> ` : "") + bullets(d.value)).join("<br>")}</div>`)
     .join("");
+  // Region tags come from the data in sentence case ("Not in some countries"); show them in
+  // capital case like the rest of the labels, leaving short joining words lowercase.
+  const SMALL = new Set(["a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "by", "for", "as"]);
+  const capital = (s) => s.replace(/[A-Za-z][\w']*/g, (w, k) => (k && SMALL.has(w.toLowerCase()) ? w : w[0].toUpperCase() + w.slice(1)));
   const regionsHtml = (i) => i.regions.length
-    ? `<div class="regions">${i.regions.map((r) => `<span class="region" title="${r.partial ? "Applies to one of the ways to get this item" : "Stated restriction"}">${esc(r.label)}${r.partial ? " (one way)" : ""}</span>`).join("")}</div>`
+    ? `<div class="regions">${i.regions.map((r) => `<span class="region" title="${r.partial ? "Applies to one of the ways to get this item" : "Stated restriction"}">${esc(capital(r.label))}${r.partial ? " (One Way)" : ""}</span>`).join("")}</div>`
     : "";
   // Cards list only where else an item came from once there are several (the 100% Title
   // has one per Pick'Ems tournament); the item view always shows the details.
@@ -216,8 +220,8 @@
     const allExpired = i.codes && i.codes.every(codeExpired);
     return (label ? `<span class="status ${st}">${badgeText(label)}</span>` : "") +
       (allExpired ? `<span class="status expired">Expired</span>` : "") +
-      (i.unconfirmed ? `<span class="status unconfirmed" title="${esc(i.unconfirmed)}">Unconfirmed date</span>` : "") +
-      (isRecent(i) ? `<span class="added">${badgeText(`New · added ${fmtDay(i.firstSeen)}`)}</span>` : "");
+      (i.unconfirmed ? `<span class="status unconfirmed" title="${esc(i.unconfirmed)}">Unconfirmed Date</span>` : "") +
+      (isRecent(i) ? `<span class="added">${badgeText(`New · Added ${fmtDay(i.firstSeen)}`)}</span>` : "");
   };
 
   function card(i, { claim = false, context = false } = {}) {
@@ -230,10 +234,10 @@
       <button class="name" type="button" aria-haspopup="dialog">${esc(i.name)}</button><span class="type">${esc(i.type)}</span>
       ${context ? `<p class="ctx">${esc(contextOf(i))}</p>` : ""}
       ${regionsHtml(i)}
-      ${how ? `<p class="how"><b>How to claim:</b> ${how}</p>` : ""}
+      ${how ? `<p class="how"><b>How to Claim:</b> ${how}</p>` : ""}
       ${codesHtml(i)}
       ${details ? `<div class="details">${details}</div>` : ""}
-      ${also ? `<div class="also"><p class="also-h">Also from</p>${also}</div>` : ""}
+      ${also ? `<div class="also"><p class="also-h">Also From</p>${also}</div>` : ""}
       <div class="src">${sourcesHtml(i)}</div></div></article>`;
   }
 
@@ -269,13 +273,13 @@
       <p class="ctx">${esc(contextOf(i))}</p>
       ${regionsHtml(i)}
       ${i.groupNote ? `<p class="note group-note"><b>Note:</b> ${esc(i.groupNote)}</p>` : ""}
-      ${how ? `<p class="how"><b>How to claim:</b> ${how}</p>` : ""}
+      ${how ? `<p class="how"><b>How to Claim:</b> ${how}</p>` : ""}
       ${codesHtml(i)}
       ${detailsHtml(i) ? `<div class="details">${detailsHtml(i)}</div>` : ""}
-      ${i.unconfirmed ? `<p class="note"><b>Unconfirmed date:</b> ${esc(i.unconfirmed)}</p>` : ""}
-      ${also ? `<div class="also"><p class="also-h">Also from</p>${also}</div>` : ""}
+      ${i.unconfirmed ? `<p class="note"><b>Unconfirmed Date:</b> ${esc(i.unconfirmed)}</p>` : ""}
+      ${also ? `<div class="also"><p class="also-h">Also From</p>${also}</div>` : ""}
       <div class="src"><span class="lbl">Sources:</span> ${sourcesHtml(i)}</div>
-      <div class="d-actions"><button type="button" class="chip" id="copy-link">Copy link</button></div>
+      <div class="d-actions"><button type="button" class="chip" id="copy-link">Copy Link</button></div>
     </div>`;
     // If the large copy fails, fall back to the thumbnail; drop a missing banner.
     const main = $("#item-body .d-main");
@@ -284,7 +288,7 @@
     }
     $("#item-body .d-wide")?.addEventListener("error", (e) => e.target.remove());
     $("#copy-link").onclick = async (e) => {
-      e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link copied" : "Copy failed";
+      e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link Copied" : "Copy Failed";
     };
     if (push) history.pushState({ item: slug }, "", itemUrl(slug));
     document.title = `${i.name} · VAL DROPS`;
@@ -336,7 +340,7 @@
   document.addEventListener("click", async (e) => {
     const b = e.target.closest(".copy");
     if (!b) return;
-    b.textContent = (await copyText(b.dataset.code)) ? "Copied" : "Copy failed";
+    b.textContent = (await copyText(b.dataset.code)) ? "Copied" : "Copy Failed";
     setTimeout(() => (b.textContent = "Copy"), 1500);
   });
 
@@ -362,16 +366,16 @@
     if (!active.length && !upcoming.length && !maybe.length) return "";
     const grid = (list) => `<div class="grid">${list.map((i) => card(i, { claim: true })).join("")}</div>`;
     const head = (title, n) => `<h3>${title}${n ? `<span class="count">${n}</span>` : ""}</h3>`;
-    let html = `<section class="cat now" id="now"><h2><span class="live" aria-hidden="true"></span>Claimable now<span class="count">${active.length}</span></h2>
+    let html = `<section class="cat now" id="now"><h2><span class="live" aria-hidden="true"></span>Claimable Now<span class="count">${active.length}</span></h2>
       <p>Rewards you can still get, free ones first, then soonest-ending. Dates are in Pacific time and follow the wiki, so check the linked source before relying on them.</p>`;
     // Free first: a few paid bundles shouldn't bury the one free reward.
     html += `<div class="group">${head("Free", free.length)}${free.length ? grid(free) : `<p class="note">Nothing free to claim right now.</p>`}</div>`;
     // Public codes cost nothing to redeem, so they sit with the free rewards.
-    if (maybe.length) html += `<div class="group">${head("Free codes that may still work", maybe.length)}
+    if (maybe.length) html += `<div class="group">${head("Free Codes That May Still Work", maybe.length)}
       <p class="note">Public codes the wiki lists without an expiry date. They might still redeem.</p>${grid(maybe)}</div>`;
-    if (paid.length) html += `<div class="group">${head("Needs a subscription or purchase", paid.length)}
+    if (paid.length) html += `<div class="group">${head("Needs a Subscription or Purchase", paid.length)}
       <p class="note">These cost money: ${esc([...new Set(paid.map(paidNeed))].join(", "))}.</p>${grid(paid)}</div>`;
-    if (upcoming.length) html += `<div class="group">${head("Coming soon", upcoming.length)}${grid(upcoming)}</div>`;
+    if (upcoming.length) html += `<div class="group">${head("Coming Soon", upcoming.length)}${grid(upcoming)}</div>`;
     return html + `</section>`;
   }
 
@@ -392,7 +396,7 @@
   };
   const opensIn = (t) => {
     const m = Math.ceil((t - Date.now()) / 6e4);
-    if (m <= 0) return "Opening now";
+    if (m <= 0) return "Opening Now";
     const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
     return `Opens in ${d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`}`;
   };
@@ -420,7 +424,7 @@
     const local = new Date(t).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     if (!ndTimer) ndTimer = setInterval(ndTick, 30e3);
     return `<button type="button" class="next-drop" data-slug="${esc(first.slug)}">
-      <span class="nd-label"><span class="nd-dot" aria-hidden="true"></span>Next drop</span>
+      <span class="nd-label"><span class="nd-dot" aria-hidden="true"></span>Next Drop</span>
       <span class="nd-main"><span class="nd-event">${esc(first.group)}</span><span class="nd-what">${esc(what)}</span></span>
       <span class="nd-when"><b data-opens="${t}">${opensIn(t)}</b><time datetime="${esc(first.period.start)}" title="${esc(local)} your time">${fmtDay(first.period.start)}${first.unconfirmed ? " · unconfirmed" : ""}</time></span>
     </button>`;
@@ -451,7 +455,7 @@
     let html = "";
     for (const [k, list] of months) {
       const title = k === "undated"
-        ? "Date not listed"
+        ? "Date Not Listed"
         : new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, 1)).toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
       html += `<section class="cat month"><h2>${esc(title)}<span class="count">${list.length}</span></h2>`;
       if (k === "undated") html += `<p>The wiki doesn't give a date for these (most pro play and some promos).</p>`;
@@ -550,11 +554,11 @@
   const exact = new Date(lastCheck).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
   const newest = items.map((i) => i.firstSeen).filter(Boolean).sort().pop();
   $("#meta").innerHTML =
-    stat(items.length, "items tracked") +
-    stat(live, "claimable now", live ? "#now" : null) +
-    stat(new Set(items.map((i) => i.group)).size, "events & sources") +
+    stat(items.length, "Items Tracked") +
+    stat(live, "Claimable Now", live ? "#now" : null) +
+    stat(new Set(items.map((i) => i.group)).size, "Events & Sources") +
     stat(`<time datetime="${esc(lastCheck)}" title="Checked ${esc(exact)}">${ago}</time>`,
-      `last checked${newest ? `<span class="newest"> · newest item ${esc(fmtDay(newest))}</span>` : ""}`);
+      `Last Checked${newest ? `<span class="newest"> · Newest Item ${esc(fmtDay(newest))}</span>` : ""}`);
   render();
   if (params.get("item")) openItem(params.get("item"), { push: false });
 
@@ -566,4 +570,12 @@
     controls.style.setProperty("--controls-top", `${-Math.round(above)}px`);
   };
   new ResizeObserver(pin).observe(controls);
+
+  // Back to Top: appears once the hero has scrolled out of view.
+  const toTop = $("#to-top");
+  new IntersectionObserver(([e]) => toTop.classList.toggle("show", !e.isIntersecting)).observe($(".hero"));
+  toTop.addEventListener("click", () => {
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  });
 })();
