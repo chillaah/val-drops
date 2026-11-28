@@ -12,20 +12,20 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.webp">
-  <img src="docs/images/screenshot-light.webp" alt="VAL DROPS home page: freshness stats, filters and the Claimable now section split into free and paid rewards" width="800">
+  <img src="docs/images/screenshot-light.webp" alt="VAL DROPS home page: freshness stats, filters and the Claimable Now section split into free and paid rewards" width="800">
 </picture>
 
 </div>
 
 ## What it does
 
-- **Claimable now:** free rewards first, then ones that need PS Plus, Prime or a partner offer, each with a countdown and how to claim it.
+- **Claimable Now:** free rewards first, then ones that need PS Plus, Prime or a partner offer, each with a countdown and how to claim it.
 - **Everything else, searchable:** nearly 300 items from broadcast drops, Pick'Ems, challenge events, partner promos, codes, Prime Gaming, PS Plus, pro play and Closed Beta.
 - **One-click codes**, region tags, and a link to the original source for every item.
 - **Free JSON API** and **Discord alerts** for your own server.
 
 <div align="center">
-<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling Claimable now, opening an item and searching" width="800">
+<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling Claimable Now, opening an item and searching" width="800">
 </div>
 
 ## Use the data
