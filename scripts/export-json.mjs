@@ -20,7 +20,7 @@ export function toPublicJson(data) {
     schemaVersion: SCHEMA_VERSION,
     generated: data.generated,
     site: SITE,
-    docs: "https://github.com/chillaah/val-drops#public-data",
+    docs: "https://github.com/chillaah/val-drops#use-the-data",
     license: {
       data: "CC BY-SA 3.0 (item text from the VALORANT Wiki)",
       url: "https://creativecommons.org/licenses/by-sa/3.0/",
