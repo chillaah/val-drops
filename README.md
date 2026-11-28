@@ -42,7 +42,7 @@ A small workflow in a private GitHub repo of yours checks for new rewards every 
 
 ## How it works
 
-Every 6 hours a GitHub Actions job scrapes the community-run [VALORANT Wiki](https://wiki.playvalorant.com/en-us/), checks the result and redeploys the static site. If a scrape looks broken, or an edit looks like vandalism (a changed code, a new link domain), the site keeps its last good data until it's reviewed. No framework, no dependencies, no tracking.
+Several times a day a GitHub Actions job scrapes the community-run [VALORANT Wiki](https://wiki.playvalorant.com/en-us/), checks the result and redeploys the static site. If a scrape looks broken, or an edit looks like vandalism (a changed code, a new link domain), the site keeps its last good data until it's reviewed. No framework, no dependencies, no tracking.
 
 More: [features, data and sources](docs/data.md) · [development, pipeline and workflows](docs/development.md)
 
