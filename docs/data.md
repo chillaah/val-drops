@@ -4,8 +4,8 @@
 
 ## Features in detail
 
-- **Claimable now.** Rewards you can still get, free ones first, then those that need a subscription or purchase (PS Plus, Prime Gaming, a partner offer), each with a countdown and a "how to claim" line. Public codes that may still work and upcoming rewards are listed too.
-- **Next drop.** When a reward window is scheduled, a countdown to it sits above Claimable now.
+- **Claimable Now.** Rewards you can still get, free ones first, then those that need a subscription or purchase (PS Plus, Prime Gaming, a partner offer), each with a countdown and a "How to Claim" line. Public codes that may still work and upcoming rewards are listed too.
+- **Next Drop.** When a reward window is scheduled, a countdown to it sits above Claimable Now.
 - **Search and filters.** Search names, events, partners and codes. Filter by source, item type and region.
 - **Item pages.** Click any card for a larger image (plus the wide banner for player cards) and a shareable link such as [`?item=slime-mosh-buddy`](https://chillaah.github.io/val-drops/?item=slime-mosh-buddy).
 - **Redemption codes.** Every public code has a Copy button. Expired codes, and codes for Riot's old redemption site, are struck through.
@@ -15,7 +15,7 @@
 - **Light and dark themes.** Follows your system setting until you pick one with the toggle in the header.
 - **Discord alerts.** New items, and items whose claim window just opened, can be posted to a Discord channel automatically ([setup](development.md#discord-notifications)). Other servers can get the same alerts with one small workflow file ([how](discord-alerts.md)).
 - **Event end times.** Drops that end with an event's final go offline a couple of hours after it, not at midnight. The build reads the grand final's scheduled start from the [official schedule](https://valorantesports.com) and sets the end to that + a full best-of-five (about 6¼ hours) + 2 hours for co-streamers. Each event needs one line in `events` in [`site/data/curated.json`](../site/data/curated.json) with its tournament id. Without that line, or if the page can't be read, Drops from an event end at midnight in the host city. (vlr.gg has actual map times, but its terms forbid scripted access.)
-- **Co-streamer channels.** For co-streamer Drops, "How to claim" links the participating Twitch channels, copied by hand into `channels` in [`site/data/curated.json`](../site/data/curated.json) from Twitch's Drops page (Twitch has no public API for them).
+- **Co-streamer channels.** For co-streamer Drops, "How to Claim" links the participating Twitch channels, copied by hand into `channels` in [`site/data/curated.json`](../site/data/curated.json) from Twitch's Drops page (Twitch has no public API for them).
 
 ## What's tracked
 
