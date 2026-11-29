@@ -288,7 +288,7 @@
       <span class="type">${esc(i.type)}</span>
       <p class="ctx">${esc(contextOf(i))}</p>
       ${regionsHtml(i)}
-      ${i.groupNote ? `<p class="note group-note"><b>Note:</b> ${esc(i.groupNote)}</p>` : ""}
+      ${i.groupNote ? noteHtml(i.groupNote) : ""}
       ${how ? `<p class="how"><b>How to Claim:</b> ${how}</p>` : ""}
       ${codesHtml(i)}
       ${detailsHtml(i) ? `<div class="details">${detailsHtml(i)}</div>` : ""}
@@ -324,6 +324,9 @@
     if (window.goatcounter?.count) send();
     else $("#gc")?.addEventListener("load", send, { once: true });
   }
+
+  // A caveat about a whole event or source: a rounded callout with an info icon.
+  const noteHtml = (text) => `<div class="group-note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg><p><b>Note</b> ${bullets(text)}</p></div>`;
 
   const BASE_TITLE = document.title;
   function closed() {
@@ -548,7 +551,7 @@
         const gi = inCat.filter((i) => i.group === g);
         const showHead = g !== cat;
         html += `<div class="group">${showHead ? `<h3>${esc(capital(g))}</h3>` : ""}`;
-        if (gi[0].groupNote) html += `<p class="note group-note"><b>Note:</b> ${esc(gi[0].groupNote)}</p>`;
+        if (gi[0].groupNote) html += noteHtml(gi[0].groupNote);
         const subs = [...new Set(gi.map((i) => i.subgroup))];
         for (const s of subs) {
           if (s) html += `<div class="sub">${esc(s)}</div>`;
