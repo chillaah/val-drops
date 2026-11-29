@@ -180,20 +180,22 @@
   const detailsHtml = (i) => i.details
     .map((row) => (i.codes ? row.filter((d) => !/^code$|expir/i.test(d.label)) : row))
     .filter((row) => row.length)
-    .map((row) => `<div>${row.map((d) => (d.label ? `<b>${esc(d.label)}:</b> ` : "") + bullets(d.value)).join("<br>")}</div>`)
+    .map((row) => `<div>${row.map((d) => (d.label ? `<b>${esc(capital(d.label))}:</b> ` : "") + bullets(d.value)).join("<br>")}</div>`)
     .join("");
   // Region tags come from the data in sentence case ("Not in some countries"); show them in
   // capital case like the rest of the labels, leaving short joining words lowercase.
   const SMALL = new Set(["a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "by", "for", "as"]);
-  const capital = (s) => s.replace(/[A-Za-z][\w']*/g, (w, k) => (k && SMALL.has(w.toLowerCase()) ? w : w[0].toUpperCase() + w.slice(1)));
+  // Words may start with a digit ("1st"), and a plural "(s)" stays lowercase.
+  const capital = (s) => s.replace(/[\p{L}\p{N}][\p{L}\p{N}']*/gu, (w, k) =>
+    (k && SMALL.has(w.toLowerCase())) || (w === "s" && s[k - 1] === "(") ? w : w[0].toUpperCase() + w.slice(1));
   const regionsHtml = (i) => i.regions.length
     ? `<div class="regions">${i.regions.map((r) => `<span class="region" title="${r.partial ? "Applies to one of the ways to get this item" : "Stated restriction"}">${esc(capital(r.label))}${r.partial ? " (One Way)" : ""}</span>`).join("")}</div>`
     : "";
   // Cards list only where else an item came from once there are several (the 100% Title
   // has one per Pick'Ems tournament); the item view always shows the details.
   const alsoHtml = (i, { card = false } = {}) => i.alsoFrom.map((a) => {
-    const where = [a.category, a.group !== a.category ? a.group : null, a.subgroup].filter(Boolean).join(" · ");
-    const info = card && i.alsoFrom.length > 2 ? "" : a.details.map((row) => row.map((d) => (d.label ? `<b>${esc(d.label)}:</b> ` : "") + bullets(d.value)).join("<br>")).join("<br>");
+    const where = [a.category, a.group !== a.category ? capital(a.group) : null, a.subgroup].filter(Boolean).join(" · ");
+    const info = card && i.alsoFrom.length > 2 ? "" : a.details.map((row) => row.map((d) => (d.label ? `<b>${esc(capital(d.label))}:</b> ` : "") + bullets(d.value)).join("<br>")).join("<br>");
     const src = !card && a.sources?.length ? `<div class="src">${linksHtml(a.sources)}</div>` : "";
     return `<div><span class="where">${esc(where)}</span>${info ? `<br>${info}` : ""}${src}</div>`;
   }).join("");
@@ -208,7 +210,7 @@
     return own.length ? own : i.sources;
   };
   const sourcesHtml = (i) => linksHtml(ownSources(i));
-  const contextOf = (i) => [i.category, i.group !== i.category ? i.group : null, i.subgroup].filter(Boolean).join(" · ");
+  const contextOf = (i) => [i.category, i.group !== i.category ? capital(i.group) : null, i.subgroup].filter(Boolean).join(" · ");
   // The part after " · " is detail that phone cards drop, so the badge stays on one line.
   const badgeText = (s) => {
     const [main, ...more] = s.split(" · ");
@@ -529,7 +531,7 @@
       for (const g of groups) {
         const gi = inCat.filter((i) => i.group === g);
         const showHead = g !== cat;
-        html += `<div class="group">${showHead ? `<h3>${esc(g)}</h3>` : ""}`;
+        html += `<div class="group">${showHead ? `<h3>${esc(capital(g))}</h3>` : ""}`;
         if (gi[0].groupNote) html += `<p class="note group-note"><b>Note:</b> ${esc(gi[0].groupNote)}</p>`;
         const subs = [...new Set(gi.map((i) => i.subgroup))];
         for (const s of subs) {
