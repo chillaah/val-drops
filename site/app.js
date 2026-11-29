@@ -277,6 +277,38 @@
       <div class="src">${sourcesHtml(i)}</div></div></article>`;
   }
 
+  // ---------- add to calendar ----------
+  // The same events as each item's calendar.ics, which the deploy writes (calendarEvents in
+  // scripts/share-pages.mjs): keep the two in step. All-day, from the wiki's dates.
+  function calendarEvents(i) {
+    const p = i.period || {};
+    const list = [];
+    if (p.start && p.end) list.push({ title: `Claimable: ${i.name}`, start: p.start, last: p.end });
+    else if (p.end) list.push({ title: `Last Day to Claim: ${i.name}`, start: p.end, last: p.end });
+    else if (p.start) list.push({ title: `Opens: ${i.name}`, start: p.start, last: p.start });
+    // A code that expires the day its window ends goes in that event rather than its own.
+    for (const c of i.codes || []) {
+      if (c.expires && !c.defunct && c.expires === list[0]?.last) list[0].code ??= c.code;
+      else if (c.expires && !c.defunct) list.push({ title: `Code Expires: ${i.name}`, start: c.expires, last: c.expires, code: c.code });
+    }
+    return list;
+  }
+  // The first event that hasn't finished yet; none means no Add to Calendar.
+  const nextEvent = (i) => calendarEvents(i).find((e) => e.last >= (e.code ? TODAY : todayOf(i)));
+  const ymd = (s) => s.replaceAll("-", "");
+  const dayAfter = (s) => new Date(Date.parse(`${s}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  // Google Calendar takes one event in a link. Apple Calendar, Outlook and the rest open the .ics.
+  function googleCalendarUrl(i, e, link) {
+    const u = new URL("https://calendar.google.com/calendar/render");
+    u.searchParams.set("action", "TEMPLATE");
+    u.searchParams.set("text", e.title);
+    u.searchParams.set("dates", `${ymd(e.start)}/${ymd(dayAfter(e.last))}`);
+    u.searchParams.set("details", [e.code ? `Code: ${e.code}` : null, `${i.type} · ${contextOf(i)}`,
+      `Dates follow the VALORANT Wiki, in ${i.period?.tz ? "the event's local time" : "Pacific time"}.`, link].filter(Boolean).join("\n\n"));
+    return u.href;
+  }
+  const CAL = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>`;
+
   // ---------- claimed ----------
   const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
   const claimButton = (i) => {
@@ -352,6 +384,7 @@
     if (!i) return;
     const how = status(i) ? howToClaim(i) : "";
     const also = alsoHtml(i);
+    const event = nextEvent(i);
     $("#item-body").dataset.type = i.type;
     $("#item-body").innerHTML = `${bigImage(i)}<div class="d-info">
       <div class="d-badges">${badges(i)}</div>
@@ -368,9 +401,14 @@
       <div class="src"><span class="lbl">Sources:</span> ${sourcesHtml(i)}</div>
       <div class="d-actions">
         <button type="button" class="chip claim-chip" id="d-claim" data-slug="${esc(i.slug)}"></button>
+        ${event ? `<button type="button" class="chip cal-chip" id="cal" aria-expanded="false" aria-controls="cal-menu">${CAL}Add to Calendar</button>` : ""}
         ${navigator.share ? `<button type="button" class="chip" id="share">Share</button>` : ""}
         <button type="button" class="chip" id="copy-link">Copy Link</button>
       </div>
+      ${event ? `<div class="cal-menu" id="cal-menu" hidden>
+        <a class="chip" href="i/${encodeURIComponent(i.slug)}/calendar.ics" target="_blank" rel="noopener">Apple, Outlook &amp; Others</a>
+        <a class="chip" href="${esc(googleCalendarUrl(i, event, new URL(`i/${encodeURIComponent(i.slug)}/`, ROOT).href))}" target="_blank" rel="noopener">Google Calendar</a>
+      </div>` : ""}
     </div>`;
     // If the large copy fails, fall back to the thumbnail; drop a missing banner.
     const main = $("#item-body .d-main");
@@ -379,6 +417,11 @@
     }
     $("#item-body .d-wide")?.addEventListener("error", (e) => e.target.remove());
     claimChip($("#d-claim"), claimed.has(slug));
+    if ($("#cal")) $("#cal").onclick = (e) => {
+      const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+      e.currentTarget.setAttribute("aria-expanded", open);
+      $("#cal-menu").hidden = !open;
+    };
     $("#d-claim").onclick = () => setClaimed(slug, !claimed.has(slug));
     // The phone's own share sheet (Messages, Discord, WhatsApp…). Closing it without
     // picking anything rejects the promise; that's not an error.
