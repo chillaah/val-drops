@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "VAL DROPS",
+  "short_name": "VAL DROPS",
+  "description": "VALORANT rewards outside the store: drops, Pick'Ems, promos and codes, with what's claimable right now.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0b16",
+  "theme_color": "#0e0b16",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Claimable Now", "short_name": "Claimable", "url": "./#now", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Newest First", "short_name": "Newest", "url": "./?sort=newest", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

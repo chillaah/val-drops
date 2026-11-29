@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Syntax check
-        run: for f in scripts/*.mjs site/app.js site/theme.js; do node --check "$f"; done
+        run: for f in scripts/*.mjs site/app.js site/theme.js site/sw.js; do node --check "$f"; done
       - name: Build data (no image download)
         run: |
           cp site/data/items.js "$RUNNER_TEMP/items.old.js"
@@ -29,4 +29,4 @@ jobs:
         # --approve: CI only checks the scraper; reviewing wiki edits is the update job's call.
         run: node scripts/check-data.mjs site/data/items.js "$RUNNER_TEMP/items.old.js" --approve
       - name: Check site files exist
-        run: for f in index.html 404.html app.js theme.js styles.css robots.txt sitemap.xml data/items.json assets/favicon.svg assets/og.png; do f="site/$f"; test -f "$f" || { echo "::error::Missing $f"; exit 1; }; done
+        run: for f in index.html 404.html app.js theme.js styles.css robots.txt sitemap.xml data/items.json manifest.webmanifest sw.js assets/favicon.svg assets/og.png assets/icon-192.png assets/icon-512.png assets/icon-maskable-512.png; do f="site/$f"; test -f "$f" || { echo "::error::Missing $f"; exit 1; }; done

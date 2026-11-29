@@ -48,6 +48,8 @@ npm run serve   # serve site/ at http://localhost:8080
 
 `node scripts/build-data.mjs --no-images` skips image downloads and uses wiki image URLs instead. That's faster, and it's what CI runs.
 
+The service worker (`site/sw.js`) also runs locally. It loads pages and unversioned files from the network first, so edits show on a normal reload. If something looks stale, tick **Update on reload** under DevTools → Application → Service workers, or use a private window. On the live site the deploy adds a content hash to each asset link, and the service worker keeps each version until a newer one replaces it.
+
 ## How images are stored
 
 Thumbnails are requested from the wiki at display size (within 256×288) and saved as lossless WebP, so they look the same as the wiki's images at about a quarter of the size. The item view's 600px image (`*_600.webp`) and player-card banners (`*_Wide.webp`) are saved the same way and load only when an item is opened. Images that no item uses any more are deleted from `site/img/`.
@@ -58,9 +60,10 @@ Thumbnails are requested from the wiki at display size (within 256×288) and sav
 site/                            everything that's published to GitHub Pages, and nothing else
   index.html, app.js, styles.css   the site (no framework, no build step)
   theme.js                         light/dark theme, loaded in <head> so there's no flash
+  manifest.webmanifest, sw.js      installable app: name, icons and shortcuts; offline copy of the site
   404.html                         not-found page (GitHub Pages serves it for any missing path)
   robots.txt, sitemap.xml          for search engines
-  assets/                          favicon, touch icon, og.png preview image, no-JS stylesheet
+  assets/                          favicon, touch and app icons, og.png preview image, no-JS stylesheet
   assets/fonts/                    self-hosted Geist and Geist Mono (SIL OFL, see OFL.txt)
   data/items.js                    generated item data (window.VAL_DROPS)
   data/items.json                  the same data as public JSON (see docs/data.md)
@@ -75,6 +78,7 @@ scripts/share-pages.mjs          writes i/<slug>/ per item at deploy, so shared 
 scripts/event-times.mjs          end times for event Drops from the official schedule
 scripts/notify-discord.mjs       posts new items to a Discord webhook
 scripts/og-image.html            source for site/assets/og.png (screenshot #og at 1200×630)
+scripts/touch-icon.html          source for the touch and app icons (sizes and commands inside)
 examples/discord-alerts.yml      workflow other servers copy to get Discord alerts
 docs/                            these docs; images/ has the README screenshots and demo GIF
 .github/workflows/               CI, data updates, deploys

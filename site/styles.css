@@ -473,6 +473,43 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
+/* ---------- installable app ---------- */
+/* Install App: shown by app.js only where the site can be installed and isn't already. */
+.install {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer;
+  transition: color .15s, background .15s;
+}
+.install[hidden] { display: none; }
+.install:hover { color: var(--text); background: var(--surface-2); }
+.install svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Phones show just the icon; on the narrowest, Claimable Now leaves the bar to make room
+   (the hero's Claimable Now count links to the same place). */
+@media (max-width: 420px) { .install span { display: none; } }
+@media (max-width: 400px) { .links:has(.install:not([hidden])) a { display: none; } }
+
+#install-help {
+  width: min(380px, calc(100vw - 32px)); padding: 22px 22px 18px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--surface); color: var(--text); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45);
+}
+#install-help[open] { animation: pop .18s ease; }
+/* The box takes focus when it opens (autofocus), not the button, so no ring on a tap. */
+#install-help:focus-visible { outline: none; }
+#install-help::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#install-help h2 { margin: 0 0 12px; font-size: 18px; }
+#install-help ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
+#install-help p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+#install-help .chip { width: 100%; justify-content: center; margin-top: 6px; }
+.share-icon { width: 17px; height: 17px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Offline: the list is the last one this device saved. */
+.offline {
+  position: fixed; left: 50%; bottom: 20px; z-index: 20; transform: translateX(-50%); margin: 0; padding: 8px 14px;
+  border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--text);
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-hover); white-space: nowrap;
+}
+.offline[hidden] { display: none; }
+
 /* ---------- continuous corners ---------- */
 /* Apple-style rounded corners: a quintic superellipse (|x|^5 + |y|^5 = 1). CSS takes the
    curve as superellipse(K) with exponent 2^K, so K = log2(5) ≈ 2.32. The curve hugs the
@@ -482,11 +519,11 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 @supports (corner-shape: superellipse(2)) {
   :root { --radius: 16px; --radius-sm: 10px; }
   .links a, .theme-toggle, #q, .filters-toggle, .group-note, .cat, .card, .thumb.card-img img,
-  .how, .region, .also, .code-row code, .copy, #item, #item-close, .d-main.tall, .d-wide, .next-drop {
+  .how, .region, .also, .code-row code, .copy, #item, #item-close, .d-main.tall, .d-wide, .next-drop, .install, #install-help {
     corner-shape: superellipse(2.32);
   }
   #q, .filters-toggle { border-radius: 12px; }
-  .cat, #item { border-radius: 22px; }
+  .cat, #item, #install-help { border-radius: 22px; }
   .region, .code-row code, .copy, .d-main.tall { border-radius: 8px; }
   .thumb.card-img img { border-radius: 6px; }
   .d-wide { border-radius: 10px; }
