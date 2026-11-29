@@ -233,8 +233,10 @@
     const src = !card && a.sources?.length ? `<div class="src">${linksHtml(a.sources)}</div>` : "";
     return `<div><span class="where">${esc(where)}</span>${info ? `<br>${info}` : ""}${src}</div>`;
   }).join("");
+  // Riot-owned sources get a verified badge, the scalloped check Instagram and X use.
+  const VERIFIED = `<svg class="off" viewBox="0 0 24 24" role="img" aria-label="Riot-owned source"><title>Riot-owned source</title><path d="M12.0 0.5L12.7 0.6L13.4 1.0L14.1 1.6L14.6 2.2L15.2 2.7L15.7 3.0L16.3 3.2L17.1 3.2L17.9 3.2L18.7 3.2L19.5 3.4L20.1 3.9L20.6 4.5L20.8 5.3L20.8 6.1L20.8 6.9L20.8 7.7L21.0 8.3L21.3 8.8L21.8 9.4L22.4 9.9L23.0 10.6L23.4 11.3L23.5 12.0L23.4 12.7L23.0 13.4L22.4 14.1L21.8 14.6L21.3 15.2L21.0 15.7L20.8 16.3L20.8 17.1L20.8 17.9L20.8 18.7L20.6 19.5L20.1 20.1L19.5 20.6L18.7 20.8L17.9 20.8L17.1 20.8L16.3 20.8L15.7 21.0L15.2 21.3L14.6 21.8L14.1 22.4L13.4 23.0L12.7 23.4L12.0 23.5L11.3 23.4L10.6 23.0L9.9 22.4L9.4 21.8L8.8 21.3L8.3 21.0L7.7 20.8L6.9 20.8L6.1 20.8L5.3 20.8L4.5 20.6L3.9 20.1L3.4 19.5L3.2 18.7L3.2 17.9L3.2 17.1L3.2 16.3L3.0 15.7L2.7 15.2L2.2 14.6L1.6 14.1L1.0 13.4L0.6 12.7L0.5 12.0L0.6 11.3L1.0 10.6L1.6 9.9L2.2 9.4L2.7 8.8L3.0 8.3L3.2 7.7L3.2 6.9L3.2 6.1L3.2 5.3L3.4 4.5L3.9 3.9L4.5 3.4L5.3 3.2L6.1 3.2L6.9 3.2L7.7 3.2L8.3 3.0L8.8 2.7L9.4 2.2L9.9 1.6L10.6 1.0L11.3 0.6Z"/><path class="chk" d="m7.6 12.3 3 3 5.8-6.2"/></svg>`;
   const linksHtml = (list) => list.map((s) =>
-    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${s.official ? '<span class="off">✓</span> ' : ""}${esc(s.label)}</a>`
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${s.official ? `${VERIFIED} ` : ""}${esc(s.label)}</a>`
   ).join("");
   // An item's sources cover every way to get it. Each "also from" entry lists its own, so the
   // main listing shows only the rest (the ExpressVPN card shouldn't cite a 2024 watch party).
