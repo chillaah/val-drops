@@ -36,8 +36,11 @@ jobs:
           # Everything in site/ is published, nothing outside it.
           cp -r site _site
       - name: Item share pages
-        # One page per item at i/<slug>/ so shared links preview that item.
-        run: node scripts/share-pages.mjs _site
+        # One page per item at i/<slug>/ so shared links preview that item, each with a PNG
+        # copy of its image (the webp tools convert it): some apps don't show WebP previews.
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends webp >/dev/null
+          node scripts/share-pages.mjs _site
       - name: Stamp last checked time
         # A data refresh passes the time it checked the wiki. Any other deploy (a code
         # change) keeps the live site's last check, so the date doesn't fall back to

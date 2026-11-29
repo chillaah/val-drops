@@ -38,10 +38,13 @@
     get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
-  const claimed = new Set(store.get("claimed", []));
+  const saved = store.get("claimed", []);
+  const claimed = new Set(Array.isArray(saved) ? saved.filter((s) => typeof s === "string") : []);
   // Opened as an installed app (Home Screen, or Install in Chrome and Edge), and on iPhone or iPad.
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Apple's browsers: every iPhone and iPad browser, and Safari on a Mac (web apps in the Dock).
+  const apple = ios || (/Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent));
   // Items this device had seen before this visit, or null on a first visit. Kept for the
   // session, so a reload doesn't clear the New badges the visit started with.
   const known = (() => {
@@ -379,9 +382,11 @@
     $("#d-claim").onclick = () => setClaimed(slug, !claimed.has(slug));
     // The phone's own share sheet (Messages, Discord, WhatsApp…). Closing it without
     // picking anything rejects the promise; that's not an error.
-    if ($("#share")) $("#share").onclick = () => navigator.share({ title: `${i.name} · VAL DROPS`, url: itemUrl(slug).href }).catch(() => {});
+    // Shared links are the bare share page: no search or sort from this visit.
+    const link = new URL(`i/${encodeURIComponent(slug)}/`, ROOT).href;
+    if ($("#share")) $("#share").onclick = () => navigator.share({ title: `${i.name} · VAL DROPS`, url: link }).catch(() => {});
     $("#copy-link").onclick = async (e) => {
-      e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link Copied" : "Copy Failed";
+      e.target.textContent = (await copyText(link)) ? "Link Copied" : "Copy Failed";
     };
     if (push) history.pushState({ item: slug }, "", itemUrl(slug));
     // Arrived as ?item=<slug> (from a share page or an old link): show the share address instead.
@@ -602,7 +607,7 @@
     const el = $("#mine");
     const askBadge = canAskBadge();
     el.innerHTML = `<span class="lbl">Yours</span>` +
-      `<button class="chip" data-v="hide" aria-pressed="${state.hideClaimed}">Hide Claimed<small>${claimed.size}</small></button>` +
+      `<button class="chip" data-v="hide" aria-pressed="${state.hideClaimed}">Hide Claimed<small>${items.filter((i) => claimed.has(i.slug)).length}</small></button>` +
       (askBadge ? `<button class="chip" data-v="badge">Count on App Icon</button>` : "");
     el.onclick = async (e) => {
       const b = e.target.closest(".chip");
@@ -725,7 +730,7 @@
   const help = $("#install-help");
   // Chrome, Edge and Android offer their own install prompt; keep it for the button.
   let installPrompt = null;
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); if (installed) return; installPrompt = e; installBtn.hidden = false; });
   addEventListener("appinstalled", () => { installPrompt = null; installBtn.hidden = true; });
   // iPhone and iPad have no prompt: the button shows the Add to Home Screen steps instead.
   if (ios && !installed) installBtn.hidden = false;
@@ -747,10 +752,11 @@
   // An installed app shows how many free rewards are claimable now that you haven't ticked,
   // like an unread count. It's set whenever the app is open (there's no server to update it
   // in the background), so it's current as of the last time you opened it.
-  // iPhone and iPad show it only with notification permission (no notifications are sent),
-  // so they get a Count on App Icon chip to turn it on.
+  // Apple shows it only with notification permission (no notifications are sent), so an
+  // installed app on iPhone, iPad or a Mac's Safari gets a Count on App Icon chip to turn it on.
+  // Chrome and Edge show it without asking. Android shows icon badges only for notifications.
   function canAskBadge() {
-    return installed && ios && "setAppBadge" in navigator && "Notification" in window && Notification.permission === "default";
+    return installed && apple && "setAppBadge" in navigator && "Notification" in window && Notification.permission === "default";
   }
   function updateAppBadge() {
     if (!installed || !("setAppBadge" in navigator)) return;

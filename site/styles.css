@@ -300,6 +300,8 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--dim);
   transition: color .15s, background .15s, border-color .15s, transform .15s;
 }
+/* A 44px touch target (Apple's minimum) around the 30px circle. */
+.claim::before { content: ""; position: absolute; inset: -7px; }
 .claim:hover { color: var(--text); border-color: var(--text); }
 .claim:active { transform: scale(.92); }
 .claim svg, .claim-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
