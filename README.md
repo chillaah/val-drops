@@ -27,7 +27,7 @@
 - **Free JSON API** and **Discord alerts** for your own server.
 
 <div align="center">
-<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling Claimable Now, opening an item and searching" width="800">
+<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling to Claimable Now, ticking a reward as claimed, opening it with Share and Copy Link, and searching" width="800">
 </div>
 
 ## Use the data
