@@ -129,6 +129,10 @@ function clean(s) {
     .replace(/\{\{#tag:code\|([^}]*)\}\}/g, "$1")
     .replace(/\{\{VP\|([^}]*)\}\}/g, "$1 VP")
     .replace(/\{\{Playertitle\|([^}]*)\}\}/g, "$1")
+    // Bundle or team links ({{capsule|VCT x SEN|Sentinels}}): keep the shown text, the last part.
+    .replace(/\{\{capsule\|(?:[^|{}]*\|)*([^|{}]*)\}\}/gi, "$1")
+    .replace(/\{\{ai\|([^|{}]*)(?:\|[^{}]*)?\}\}/gi, "$1") // agent icon + name
+    .replace(/\{\{KC\|([^|{}]*)\}\}/g, "$1 Kingdom Credits")
     .replace(/\{\{[^{}]*\}\}/g, "")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
     .replace(/\[https?:\/\/\S+\s+([^\]]+)\]/g, "$1")
@@ -922,6 +926,15 @@ async function main() {
     }
   }
 
+  // Pro Play winners the wiki still lists as TBD, from the official results.
+  for (const t of curated.teams || []) {
+    const hits = raw.filter((it) => it.category === "Pro Play" && it.details.some((d) => /^tournament/i.test(d.label) && d.value === t.tournament));
+    if (!hits.length) console.warn(`  ! curated team for ${t.tournament} matches no item`);
+    for (const it of hits) {
+      it.details = it.details.map((d) => (/team/i.test(d.label) && /^tbd$/i.test(d.value.trim()) ? { ...d, value: t.team } : d));
+      it.refs.push(...t.refs);
+    }
+  }
   // Expiries the wiki lists as unknown, each with where the date comes from.
   for (const c of curated.codes || []) {
     const hits = raw.filter((it) => it.details.some((d) => /^code$/i.test(d.label) && d.value.split(/\s*•\s*/).includes(c.code)));
