@@ -177,8 +177,10 @@
   // Items dated only by leaks or estimates aren't announced, so they skip it too.
   const isRecent = (i) => i.firstSeen && !i.unconfirmed && daysFrom(i.firstSeen) > -RECENT_DAYS && ["active", "upcoming"].includes(status(i));
 
+  // The wiki fills cells that don't apply with a dash ("1st place team(s): —"); skip those.
+  const shown = (row) => row.filter((d) => !/^[—–-]$/.test(String(d.value).trim()));
   const detailsHtml = (i) => i.details
-    .map((row) => (i.codes ? row.filter((d) => !/^code$|expir/i.test(d.label)) : row))
+    .map((row) => shown(i.codes ? row.filter((d) => !/^code$|expir/i.test(d.label)) : row))
     .filter((row) => row.length)
     .map((row) => `<div>${row.map((d) => (d.label ? `<b>${esc(capital(d.label))}:</b> ` : "") + bullets(d.value)).join("<br>")}</div>`)
     .join("");
@@ -195,7 +197,7 @@
   // has one per Pick'Ems tournament); the item view always shows the details.
   const alsoHtml = (i, { card = false } = {}) => i.alsoFrom.map((a) => {
     const where = [a.category, a.group !== a.category ? capital(a.group) : null, a.subgroup].filter(Boolean).join(" · ");
-    const info = card && i.alsoFrom.length > 2 ? "" : a.details.map((row) => row.map((d) => (d.label ? `<b>${esc(capital(d.label))}:</b> ` : "") + bullets(d.value)).join("<br>")).join("<br>");
+    const info = card && i.alsoFrom.length > 2 ? "" : a.details.map((row) => shown(row).map((d) => (d.label ? `<b>${esc(capital(d.label))}:</b> ` : "") + bullets(d.value)).join("<br>")).join("<br>");
     const src = !card && a.sources?.length ? `<div class="src">${linksHtml(a.sources)}</div>` : "";
     return `<div><span class="where">${esc(where)}</span>${info ? `<br>${info}` : ""}${src}</div>`;
   }).join("");
