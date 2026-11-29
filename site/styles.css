@@ -218,9 +218,15 @@ main.wrap { padding-bottom: 20px; }
 /* same 8px gap to the count badge as the section headings */
 .group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .note { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-/* Notes copied from the wiki or written per source: a caveat, not the event's description. */
-.group-note { margin: 6px 0 12px; padding: 8px 12px; border-left: 3px solid var(--info); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2); }
-.group-note b { color: var(--text); font-weight: 600; }
+/* Notes copied from the wiki or written per source: a rounded callout, tinted blue for "info". */
+.group-note {
+  display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 14px; padding: 11px 14px;
+  border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--info) 20%, var(--border));
+  background: color-mix(in srgb, var(--info) 6%, var(--surface));
+}
+.group-note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--info); stroke-width: 1.7; stroke-linecap: round; }
+.group-note p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.group-note b { color: var(--text); font-weight: 600; margin-right: 2px; }
 .sub { margin: 16px 0 8px; font-size: 12px; font-weight: 500; color: var(--dim); }
 .month { margin-top: 32px; }
 .month > h2 { font-size: 19px; }
@@ -341,6 +347,7 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .d-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .d-badges:empty { display: none; }
 .d-info .details, .d-info .also, .d-info .how { font-size: 14px; }
+.d-info .group-note p { font-size: 14px; }
 .d-info .ctx { font-size: 13px; }
 .d-info .note { margin: 0; }
 .d-info .src { margin-top: 6px; }
