@@ -13,8 +13,9 @@ npm-debug.log*
 .env
 .env.*
 
-# Pages build output
+# Pages build output (share pages are generated at deploy)
 _site/
+site/i/
 
 # Local tooling
 .gstack/

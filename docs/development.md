@@ -71,6 +71,7 @@ scripts/build-data.mjs           wiki scraper
 scripts/export-json.mjs          writes site/data/items.json
 scripts/check-data.mjs           blocks publishing if a scrape looks broken or an edit needs review
 scripts/prerender.mjs            writes the plain item list into site/index.html
+scripts/share-pages.mjs          writes i/<slug>/ per item at deploy, so shared links preview that item
 scripts/event-times.mjs          end times for event Drops from the official schedule
 scripts/notify-discord.mjs       posts new items to a Discord webhook
 scripts/og-image.html            source for site/assets/og.png (screenshot #og at 1200×630)
@@ -100,7 +101,7 @@ Not a developer? [Open an issue](https://github.com/chillaah/val-drops/issues/ne
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | Pushes to `development`, pull requests | Syntax-checks the scripts, runs the scraper and the data check, and confirms the site files exist. Commits nothing. |
 | [Update data](../.github/workflows/update-data.yml) | Every 6 hours, or manually | Scrapes, checks and commits new data to `production`, posts to Discord, merges back into `development`. Run it manually with **approve** to publish changes the check held for review. |
-| [Deploy](../.github/workflows/deploy.yml) | Pushes to `production`, or manually | Publishes the site to GitHub Pages. |
+| [Deploy](../.github/workflows/deploy.yml) | Pushes to `production`, or manually | Generates the item share pages (`i/<slug>/`) and publishes the site to GitHub Pages. |
 | [Discord test](../.github/workflows/discord-test.yml) | Manually | Shows which channel the webhook posts to and can send one test message. |
 | [Discord alerts for other servers](../.github/workflows/discord-follow.yml) | Called from other people's repos | Posts new items from the live `data/items.json` to their own Discord channel. See [Get alerts in your Discord server](discord-alerts.md). |
 

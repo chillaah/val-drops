@@ -922,6 +922,19 @@ async function main() {
     }
   }
 
+  // Expiries the wiki lists as unknown, each with where the date comes from.
+  for (const c of curated.codes || []) {
+    const hits = raw.filter((it) => it.details.some((d) => /^code$/i.test(d.label) && d.value.split(/\s*•\s*/).includes(c.code)));
+    if (!hits.length) console.warn(`  ! curated expiry for ${c.code} matches no item`);
+    for (const it of hits) {
+      it.details = [
+        ...it.details.map((d) => (/expir/i.test(d.label) && /unknown/i.test(d.value) ? { ...d, value: c.expires } : d)),
+        { label: "Note", value: c.note },
+      ];
+      it.refs.push(...c.refs);
+    }
+  }
+
   // Merge duplicate rows (e.g. rowspan'd pro-play buddies) within the same group.
   const merged = new Map();
   for (const it of raw) {
