@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-11-29T05:23:46.951Z",
+ "generated": "2026-11-29T06:00:11.767Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -14010,6 +14010,10 @@ window.VAL_DROPS = {
      {
       "label": "1st place team(s)",
       "value": "—"
+     },
+     {
+      "label": "Given To",
+      "value": "Everyone present at a VCT Game Changers tournament: players, observers and broadcast talent. It doesn't need a win."
      }
     ]
    ],
