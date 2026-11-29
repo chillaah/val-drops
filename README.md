@@ -22,7 +22,8 @@
 - **Claimable Now:** free rewards first, then ones that need PS Plus, Prime or a partner offer, each with a countdown and how to claim it.
 - **Everything else, searchable:** nearly 300 items from broadcast drops, Pick'Ems, challenge events, partner promos, codes, Prime Gaming, PS Plus, pro play and Closed Beta.
 - **One-click codes**, region tags, and a link to the original source for every item.
-- **Installs like an app**, free: Add to Home Screen on iPhone, or Install in Chrome, Edge and Android. It opens full screen and still shows the last list it loaded when you're offline.
+- **Your own checklist:** tick what you've claimed and hide it, see what's new since your last visit, and share any item to Messages, Discord or WhatsApp. Saved on your device, no account.
+- **Installs like an app**, free: Add to Home Screen on iPhone, or Install in Chrome, Edge and Android. It opens full screen and still shows the last list it loaded when you're offline. The app icon shows how many free rewards you haven't claimed yet.
 - **Free JSON API** and **Discord alerts** for your own server.
 
 <div align="center">

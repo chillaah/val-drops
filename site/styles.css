@@ -180,7 +180,7 @@ a.stat:hover span { color: var(--text); text-decoration: underline; text-underli
 .chips:empty { min-height: 28px; }
 .stats:empty { min-height: 52px; }
 @media (min-width: 1100px) {
-  .filter-row .sort .lbl { min-width: 0; }
+  .filter-row .sort .lbl, .filter-row .mine .lbl { min-width: 0; }
 }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
@@ -292,6 +292,23 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .status.expired { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); text-decoration: line-through; }
 .added { background: linear-gradient(135deg, #c81e32, #6d28d9); color: #fff; } /* the premium gradient, darkened so small white text stays readable */
 
+/* Claimed: a tick in each card's corner, saved on this device. A ticked card fades back. */
+.claim {
+  position: absolute; top: 8px; right: 8px; z-index: 1; display: grid; place-items: center;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--dim);
+  transition: color .15s, background .15s, border-color .15s, transform .15s;
+}
+.claim:hover { color: var(--text); border-color: var(--text); }
+.claim:active { transform: scale(.92); }
+.claim svg, .claim-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.claim[aria-pressed="true"] { background: var(--go); border-color: var(--go); color: var(--bg); }
+.card.is-claimed .thumb, .card.is-claimed .body { opacity: .5; transition: opacity .15s; }
+.card.is-claimed:hover .thumb, .card.is-claimed:hover .body { opacity: .8; }
+.claim-chip svg { width: 14px; height: 14px; }
+.d-actions .claim-chip[aria-pressed="true"] { background: var(--go); border-color: var(--go); color: var(--bg); }
+
 .regions { display: flex; flex-wrap: wrap; gap: 4px; }
 .region { font-size: 11px; line-height: 1; padding: 4px 7px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--info) 35%, transparent); color: var(--info); }
 
@@ -344,7 +361,7 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .ptitle.big { font-size: 20px; padding: 14px 28px; }
 .d-info { padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 10px; }
 .d-info h2 { margin: 0; padding-right: 40px; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.03em; }
-.d-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.d-badges { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 40px; } /* clear of the × button */
 .d-badges:empty { display: none; }
 .d-info .details, .d-info .also, .d-info .how { font-size: 14px; }
 .d-info .group-note p { font-size: 14px; }
@@ -353,7 +370,7 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .d-info .src { margin-top: 6px; }
 .d-info .src .lbl { color: var(--dim); }
 .also .src { border-top: 0; padding-top: 4px; margin-top: 2px; }
-.d-actions { margin-top: 4px; }
+.d-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
 .d-actions .chip { color: var(--text); }
 
 /* ---------- footer ---------- */

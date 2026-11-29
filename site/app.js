@@ -31,7 +31,32 @@
   ];
   const regionTest = (v) => REGIONS.find((r) => r[0] === v)?.[2] || (() => true);
 
-  const state = { q: "", cat: null, type: null, region: null, sort: params.get("sort") === "newest" ? "newest" : "group" };
+  // ---------- saved on this device ----------
+  // No accounts: what someone ticks stays in this browser (or installed app). Storage can
+  // throw (private mode, blocked site data); everything still works for this visit.
+  const store = {
+    get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+  const claimed = new Set(store.get("claimed", []));
+  // Opened as an installed app (Home Screen, or Install in Chrome and Edge), and on iPhone or iPad.
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Items this device had seen before this visit, or null on a first visit. Kept for the
+  // session, so a reload doesn't clear the New badges the visit started with.
+  const known = (() => {
+    let before = null;
+    try { before = sessionStorage.getItem("known"); } catch {}
+    if (before === null) {
+      before = JSON.stringify(store.get("known", null));
+      try { sessionStorage.setItem("known", before); } catch {}
+    }
+    store.set("known", items.map((i) => i.slug));
+    const list = JSON.parse(before);
+    return Array.isArray(list) ? new Set(list) : null;
+  })();
+
+  const state = { q: "", cat: null, type: null, region: null, sort: params.get("sort") === "newest" ? "newest" : "group", hideClaimed: store.get("hideClaimed", false) === true };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -49,6 +74,7 @@
     if (ignore !== "cat" && state.cat && !categoriesOf(i).includes(state.cat)) return false;
     if (ignore !== "type" && state.type && i.type !== state.type) return false;
     if (ignore !== "region" && state.region && !regionTest(state.region)(i)) return false;
+    if (state.hideClaimed && claimed.has(i.slug)) return false;
     if (state.q && !state.q.split(/\s+/).every((w) => haystack.get(i).includes(w))) return false;
     return true;
   }
@@ -175,7 +201,10 @@
   // separate "Recently added" list: these are all already in Claimable now. Old items the wiki
   // only just listed (e.g. Closed Beta rewards) aren't news, so they skip the badge.
   // Items dated only by leaks or estimates aren't announced, so they skip it too.
-  const isRecent = (i) => i.firstSeen && !i.unconfirmed && daysFrom(i.firstSeen) > -RECENT_DAYS && ["active", "upcoming"].includes(status(i));
+  // Someone who's been here before sees New only on what's been added since their last visit;
+  // a first visit marks the last RECENT_DAYS of additions.
+  const newsworthy = (i) => i.firstSeen && !i.unconfirmed && ["active", "upcoming"].includes(status(i));
+  const isRecent = (i) => newsworthy(i) && (known ? !known.has(i.slug) : daysFrom(i.firstSeen) > -RECENT_DAYS);
 
   // The wiki fills cells that don't apply with a dash ("1st place team(s): —"); skip those.
   const shown = (row) => row.filter((d) => !/^[—–-]$/.test(String(d.value).trim()));
@@ -225,7 +254,7 @@
     return (label ? `<span class="status ${st}">${badgeText(label)}</span>` : "") +
       (allExpired ? `<span class="status expired">Expired</span>` : "") +
       (i.unconfirmed ? `<span class="status unconfirmed" title="${esc(i.unconfirmed)}">Unconfirmed Date</span>` : "") +
-      (isRecent(i) ? `<span class="added">${badgeText(`New · Added ${fmtDay(i.firstSeen)}`)}</span>` : "");
+      (isRecent(i) ? `<span class="added">${badgeText(`${known ? "New Since Last Visit" : "New"} · Added ${fmtDay(i.firstSeen)}`)}</span>` : "");
   };
 
   function card(i, { claim = false, context = false } = {}) {
@@ -233,7 +262,7 @@
     const also = alsoHtml(i, { card: true });
     const st = status(i);
     const how = claim ? howToClaim(i) : "";
-    return `<article class="card${st ? " is-" + st : ""}" data-slug="${esc(i.slug)}" data-type="${esc(i.type)}">${thumb(i)}<div class="body">
+    return `<article class="card${st ? " is-" + st : ""}${claimed.has(i.slug) ? " is-claimed" : ""}" data-slug="${esc(i.slug)}" data-type="${esc(i.type)}">${claimButton(i)}${thumb(i)}<div class="body">
       ${badges(i)}
       <button class="name" type="button" aria-haspopup="dialog">${esc(i.name)}</button><span class="type">${esc(i.type)}</span>
       ${context ? `<p class="ctx">${esc(contextOf(i))}</p>` : ""}
@@ -244,6 +273,43 @@
       ${also ? `<div class="also"><p class="also-h">Also From</p>${also}</div>` : ""}
       <div class="src">${sourcesHtml(i)}</div></div></article>`;
   }
+
+  // ---------- claimed ----------
+  const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+  const claimButton = (i) => {
+    const on = claimed.has(i.slug);
+    return `<button type="button" class="claim" aria-pressed="${on}" aria-label="Claimed: ${esc(i.name)}" title="${on ? "Claimed (Tap to Undo)" : "Mark as Claimed"}">${CHECK}</button>`;
+  };
+  // Ticking a card updates it where it is, so the page doesn't jump; with Hide Claimed on it
+  // leaves the list instead.
+  function setClaimed(slug, on) {
+    if (on) claimed.add(slug); else claimed.delete(slug);
+    store.set("claimed", [...claimed]);
+    if (state.hideClaimed) render();
+    else {
+      for (const c of document.querySelectorAll(`#list .card[data-slug="${CSS.escape(slug)}"]`)) {
+        c.classList.toggle("is-claimed", on);
+        const b = c.querySelector(".claim");
+        b.setAttribute("aria-pressed", on);
+        b.title = on ? "Claimed (Tap to Undo)" : "Mark as Claimed";
+      }
+      mineChips();
+    }
+    const d = $("#d-claim");
+    if (d && dlg.open && d.dataset.slug === slug) claimChip(d, on);
+    updateAppBadge();
+  }
+  const claimChip = (b, on) => {
+    b.setAttribute("aria-pressed", on);
+    b.innerHTML = `${CHECK}${on ? "Claimed" : "Mark as Claimed"}`;
+  };
+  $("#list").addEventListener("click", (e) => {
+    const b = e.target.closest(".claim");
+    if (!b) return;
+    e.stopPropagation(); // not an open-the-item click
+    const slug = b.closest(".card").dataset.slug;
+    setClaimed(slug, !claimed.has(slug));
+  }, true);
 
   // ---------- item detail dialog (?item=<slug>) ----------
   const bySlug = new Map(items.map((i) => [i.slug, i]));
@@ -297,7 +363,11 @@
       ${i.unconfirmed ? `<p class="note"><b>Unconfirmed Date:</b> ${esc(i.unconfirmed)}</p>` : ""}
       ${also ? `<div class="also"><p class="also-h">Also From</p>${also}</div>` : ""}
       <div class="src"><span class="lbl">Sources:</span> ${sourcesHtml(i)}</div>
-      <div class="d-actions"><button type="button" class="chip" id="copy-link">Copy Link</button></div>
+      <div class="d-actions">
+        <button type="button" class="chip claim-chip" id="d-claim" data-slug="${esc(i.slug)}"></button>
+        ${navigator.share ? `<button type="button" class="chip" id="share">Share</button>` : ""}
+        <button type="button" class="chip" id="copy-link">Copy Link</button>
+      </div>
     </div>`;
     // If the large copy fails, fall back to the thumbnail; drop a missing banner.
     const main = $("#item-body .d-main");
@@ -305,6 +375,11 @@
       main.addEventListener("error", () => { main.src = i.image; }, { once: true });
     }
     $("#item-body .d-wide")?.addEventListener("error", (e) => e.target.remove());
+    claimChip($("#d-claim"), claimed.has(slug));
+    $("#d-claim").onclick = () => setClaimed(slug, !claimed.has(slug));
+    // The phone's own share sheet (Messages, Discord, WhatsApp…). Closing it without
+    // picking anything rejects the promise; that's not an error.
+    if ($("#share")) $("#share").onclick = () => navigator.share({ title: `${i.name} · VAL DROPS`, url: itemUrl(slug).href }).catch(() => {});
     $("#copy-link").onclick = async (e) => {
       e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link Copied" : "Copy Failed";
     };
@@ -512,9 +587,30 @@
     };
   }
 
+  // Yours: Hide Claimed, and on an installed iPhone app the opt-in for the icon count.
+  function mineChips() {
+    const el = $("#mine");
+    const askBadge = canAskBadge();
+    el.innerHTML = `<span class="lbl">Yours</span>` +
+      `<button class="chip" data-v="hide" aria-pressed="${state.hideClaimed}">Hide Claimed<small>${claimed.size}</small></button>` +
+      (askBadge ? `<button class="chip" data-v="badge">Count on App Icon</button>` : "");
+    el.onclick = async (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      if (b.dataset.v === "badge") {
+        await Notification.requestPermission();
+        updateAppBadge();
+        return mineChips();
+      }
+      state.hideClaimed = !state.hideClaimed;
+      store.set("hideClaimed", state.hideClaimed);
+      render();
+    };
+  }
+
   // Phones hide the chip rows behind a Filters button; its badge shows how many are on.
   function filterCount() {
-    const n = [state.cat, state.type, state.region].filter(Boolean).length;
+    const n = [state.cat, state.type, state.region, state.hideClaimed].filter(Boolean).length;
     const badge = $("#filters-toggle .n");
     badge.textContent = n;
     badge.hidden = !n;
@@ -532,6 +628,7 @@
     chips($("#regions"), REGIONS.map(([v, label]) => [v, label]), "region", regionTest, `<span class="lbl">Region</span>`);
     const visible = items.filter((i) => matches(i));
     sortChips();
+    mineChips();
     filterCount();
     let html = nextDropBlock(visible) + nowSection(visible);
     if (state.sort === "newest") {
@@ -614,7 +711,6 @@
 
   // ---------- installable app (manifest.webmanifest, sw.js) ----------
   if ("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("sw.js", ROOT).href).catch(() => {});
-  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const installBtn = $("#install");
   const help = $("#install-help");
   // Chrome, Edge and Android offer their own install prompt; keep it for the button.
@@ -622,7 +718,6 @@
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
   addEventListener("appinstalled", () => { installPrompt = null; installBtn.hidden = true; });
   // iPhone and iPad have no prompt: the button shows the Add to Home Screen steps instead.
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (ios && !installed) installBtn.hidden = false;
   installBtn.addEventListener("click", async () => {
     if (!installPrompt) return help.showModal();
@@ -637,6 +732,24 @@
     const r = help.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) help.close();
   });
+
+  // ---------- app icon badge ----------
+  // An installed app shows how many free rewards are claimable now that you haven't ticked,
+  // like an unread count. It's set whenever the app is open (there's no server to update it
+  // in the background), so it's current as of the last time you opened it.
+  // iPhone and iPad show it only with notification permission (no notifications are sent),
+  // so they get a Count on App Icon chip to turn it on.
+  function canAskBadge() {
+    return installed && ios && "setAppBadge" in navigator && "Notification" in window && Notification.permission === "default";
+  }
+  function updateAppBadge() {
+    if (!installed || !("setAppBadge" in navigator)) return;
+    const n = items.filter((i) => status(i) === "active" && !isPaid(i) && !claimed.has(i.slug)).length;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  }
+  updateAppBadge();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateAppBadge(); });
+  mineChips(); // the badge chip depends on install state, known only now
 
   // Offline, the list is the one the app last saved.
   const offline = $("#offline");
