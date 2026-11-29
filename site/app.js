@@ -247,11 +247,22 @@
   const bySlug = new Map(items.map((i) => [i.slug, i]));
   const dlg = $("#item");
 
+  // An open item's address is its share page, i/<slug>/: deploys generate one per item
+  // (scripts/share-pages.mjs) carrying that item's link preview, and it redirects back
+  // here as ?item=<slug>. Other query params (sort, search) are kept as they are.
+  const ROOT = new URL(".", location.href);
   function itemUrl(slug) {
-    const u = new URL(location.href);
-    if (slug) u.searchParams.set("item", slug); else u.searchParams.delete("item");
+    const u = new URL(slug ? `i/${encodeURIComponent(slug)}/` : "", ROOT);
+    const q = new URLSearchParams(location.search);
+    q.delete("item");
+    u.search = q.toString();
     return u;
   }
+  // The item in the address bar: i/<slug>/, or ?item=<slug> from a share page or an old link.
+  const currentSlug = () => {
+    const m = location.pathname.match(/\/i\/([^/]+)\/?$/);
+    return m ? decodeURIComponent(m[1]) : new URLSearchParams(location.search).get("item");
+  };
 
   function bigImage(i) {
     if (i.type === "Title") return `<div class="d-media"><div class="ptitle big">${esc(i.title || i.name.replace(/ Title$/, ""))}</div></div>`;
@@ -293,6 +304,8 @@
       e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link Copied" : "Copy Failed";
     };
     if (push) history.pushState({ item: slug }, "", itemUrl(slug));
+    // Arrived as ?item=<slug> (from a share page or an old link): show the share address instead.
+    else if (new URLSearchParams(location.search).get("item") === slug) history.replaceState(null, "", itemUrl(slug));
     trackItem(slug, i.name);
     document.title = `${i.name} · VAL DROPS`;
     // Focus the dialog, not ×: a deep link would otherwise open with a focus ring on it.
@@ -301,7 +314,7 @@
   }
 
   // GoatCounter counts page loads as the home page (the canonical URL), so opened items are
-  // counted here, by their ?item= address. The script loads async: wait for it if needed.
+  // counted here, by their i/<slug>/ address. The script loads async: wait for it if needed.
   function trackItem(slug, name) {
     const u = itemUrl(slug);
     const send = () => window.goatcounter?.count?.({ path: u.pathname + u.search, title: name, event: false });
@@ -312,7 +325,7 @@
   const BASE_TITLE = document.title;
   function closed() {
     document.title = BASE_TITLE;
-    if (new URLSearchParams(location.search).has("item")) {
+    if (currentSlug()) {
       // Opened from the page: go back so Back doesn't reopen it. Opened from a shared link: just clear it.
       if (history.state?.item) history.back();
       else history.replaceState(null, "", itemUrl(null));
@@ -322,7 +335,7 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // backdrop
   $("#item-close").onclick = () => dlg.close();
   window.addEventListener("popstate", () => {
-    const slug = new URLSearchParams(location.search).get("item");
+    const slug = currentSlug();
     if (slug) openItem(slug, { push: false });
     else if (dlg.open) { dlg.removeEventListener("close", closed); dlg.close(); dlg.addEventListener("close", closed); document.title = BASE_TITLE; }
   });

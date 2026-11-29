@@ -35,6 +35,9 @@ jobs:
         run: |
           # Everything in site/ is published, nothing outside it.
           cp -r site _site
+      - name: Item share pages
+        # One page per item at i/<slug>/ so shared links preview that item.
+        run: node scripts/share-pages.mjs _site
       - name: Stamp last checked time
         # A data refresh passes the time it checked the wiki. Any other deploy (a code
         # change) keeps the live site's last check, so the date doesn't fall back to
