@@ -38,6 +38,7 @@ jobs:
       - name: Item share pages
         # One page per item at i/<slug>/ so shared links preview that item, each with a PNG
         # copy of its image (the webp tools convert it): some apps don't show WebP previews.
+        # Also each item's calendar.ics, and the X preview image for player cards.
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends webp >/dev/null
           node scripts/share-pages.mjs _site
