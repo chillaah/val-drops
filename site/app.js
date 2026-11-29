@@ -251,6 +251,9 @@
   // (scripts/share-pages.mjs) carrying that item's link preview, and it redirects back
   // here as ?item=<slug>. Other query params (sort, search) are kept as they are.
   const ROOT = new URL(".", location.href);
+  // Relative paths (img/…, data/…) must keep resolving from the site root while the
+  // address bar shows i/<slug>/, or images that load after an item opens break.
+  if (!document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: ROOT.href }));
   function itemUrl(slug) {
     const u = new URL(slug ? `i/${encodeURIComponent(slug)}/` : "", ROOT);
     const q = new URLSearchParams(location.search);
