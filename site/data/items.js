@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-11-25T15:36:00.914Z",
+ "generated": "2026-11-29T05:23:46.951Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -11343,7 +11343,7 @@ window.VAL_DROPS = {
      },
      {
       "label": "Team",
-      "value": "TBD"
+      "value": "KRÜ Blaze"
      }
     ]
    ],
@@ -11353,6 +11353,11 @@ window.VAL_DROPS = {
    "unconfirmed": null,
    "channels": null,
    "sources": [
+    {
+     "url": "https://valorantesports.com/en-US/results/117200126947483851/stage/117200188348360454",
+     "label": "VALORANT Esports",
+     "official": true
+    },
     {
      "url": "https://wiki.playvalorant.com/en-us/Buddies",
      "label": "VALORANT Wiki: Buddies",
@@ -11398,30 +11403,50 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2022 VALORANT Champions Istanbul"
+     },
+     {
+      "label": "Team",
+      "value": "LOUD"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2023 VALORANT Champions Los Angeles"
+     },
+     {
+      "label": "Team",
+      "value": "Evil Geniuses"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2024 VALORANT Champions Seoul"
+     },
+     {
+      "label": "Team",
+      "value": "EDward Gaming"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2025 VALORANT Champions Paris"
+     },
+     {
+      "label": "Team",
+      "value": "NRG Esports"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2026 VALORANT Champions Shanghai"
+     },
+     {
+      "label": "Team",
+      "value": "LOUD"
      }
     ]
    ],
@@ -11466,6 +11491,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2023 VCT LOCK//IN São Paulo"
+     },
+     {
+      "label": "Team",
+      "value": "Fnatic"
      }
     ]
    ],
@@ -11540,6 +11569,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2021 VALORANT Masters Stage 1"
+     },
+     {
+      "label": "Team",
+      "value": "FUT Esports"
      }
     ],
     [
@@ -11566,6 +11599,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2021 VALORANT Masters Stage 1"
+     },
+     {
+      "label": "Team",
+      "value": "Sentinels"
      }
     ],
     [
@@ -11602,6 +11639,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2021 VALORANT Masters Stage 2 Reykjavík"
+     },
+     {
+      "label": "Team",
+      "value": "Sentinels"
      }
     ],
     [
@@ -11628,48 +11669,80 @@ window.VAL_DROPS = {
      {
       "label": "Tournament Won",
       "value": "2022 VALORANT Masters Stage 2 Copenhagen"
+     },
+     {
+      "label": "Team",
+      "value": "FunPlus Phoenix"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2023 VALORANT Masters Tokyo"
+     },
+     {
+      "label": "Team",
+      "value": "Fnatic"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2024 VALORANT Masters Madrid"
+     },
+     {
+      "label": "Team",
+      "value": "Sentinels"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2024 VALORANT Masters Shanghai"
+     },
+     {
+      "label": "Team",
+      "value": "Gen.G"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2025 VALORANT Masters Bangkok"
+     },
+     {
+      "label": "Team",
+      "value": "T1"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2025 VALORANT Masters Toronto"
+     },
+     {
+      "label": "Team",
+      "value": "Paper Rex"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2026 VALORANT Masters Santiago"
+     },
+     {
+      "label": "Team",
+      "value": "Nongshim RedForce"
      }
     ],
     [
      {
       "label": "Tournament Won",
       "value": "2026 VALORANT Masters London"
+     },
+     {
+      "label": "Team",
+      "value": "Leviatán"
      }
     ]
    ],
@@ -13615,16 +13688,28 @@ window.VAL_DROPS = {
      },
      {
       "label": "Expiry Date",
-      "value": "Unknown"
+      "value": "June 30, 2026"
+     },
+     {
+      "label": "Note",
+      "value": "Riot's announcement gives no end date. The other two codes from the same 2026 Pride announcement expired June 30, 2026, and players report this one no longer redeems."
      }
     ]
    ],
-   "period": null,
+   "period": {
+    "start": null,
+    "end": "2026-06-30"
+   },
    "ongoing": null,
-   "maybeActive": true,
+   "maybeActive": false,
    "unconfirmed": null,
    "channels": null,
    "sources": [
+    {
+     "url": "https://playvalorant.com/en-us/news/community/happy-pride-month-valorant/",
+     "label": "PlayVALORANT.com",
+     "official": true
+    },
     {
      "url": "https://wiki.playvalorant.com/en-us/Player_Titles",
      "label": "VALORANT Wiki: Player Titles",
@@ -13636,7 +13721,7 @@ window.VAL_DROPS = {
    "codes": [
     {
      "code": "CC-VAL26-HOLDN-SPACE",
-     "expires": null,
+     "expires": "2026-06-30",
      "defunct": false
     }
    ],
@@ -13999,6 +14084,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2021 VALORANT Masters Stage 1"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "FUT Esports"
      }
     ],
     [
@@ -14025,6 +14114,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2021 VALORANT Masters Stage 1"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Sentinels"
      }
     ],
     [
@@ -14099,6 +14192,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2021 VALORANT Masters Stage 2 Reykjavík"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Sentinels"
      }
     ],
     [
@@ -14249,6 +14346,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2022 VALORANT Masters Stage 2 Copenhagen"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "FunPlus Phoenix"
      }
     ]
    ],
@@ -14293,6 +14394,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2022 VALORANT Champions Istanbul"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "LOUD"
      }
     ]
    ],
@@ -14385,6 +14490,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2023 VCT LOCK//IN São Paulo"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Fnatic"
      }
     ]
    ],
@@ -14429,6 +14538,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2023 VALORANT Masters Tokyo"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Fnatic"
      }
     ]
    ],
@@ -14473,6 +14586,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2023 VALORANT Champions Los Angeles"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Evil Geniuses"
      }
     ]
    ],
@@ -14565,6 +14682,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2024 VALORANT Masters Madrid"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Sentinels"
      }
     ]
    ],
@@ -14609,6 +14730,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2024 VALORANT Masters Shanghai"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Gen.G"
      }
     ]
    ],
@@ -14653,6 +14778,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2024 VALORANT Champions Seoul"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "EDward Gaming"
      }
     ]
    ],
@@ -14745,6 +14874,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2025 VALORANT Masters Bangkok"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "T1"
      }
     ]
    ],
@@ -14789,6 +14922,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2025 VALORANT Masters Toronto"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Paper Rex"
      }
     ]
    ],
@@ -14833,6 +14970,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2025 VALORANT Champions Paris"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "NRG"
      }
     ]
    ],
@@ -14925,6 +15066,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2026 VALORANT Masters Santiago"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Nongshim RedForce"
      }
     ]
    ],
@@ -14969,6 +15114,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2026 VALORANT Masters London"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "Leviatán"
      }
     ]
    ],
@@ -15013,6 +15162,10 @@ window.VAL_DROPS = {
      {
       "label": "Tournament",
       "value": "2026 VALORANT Champions Shanghai"
+     },
+     {
+      "label": "1st place team(s)",
+      "value": "LOUD"
      }
     ]
    ],
@@ -15060,7 +15213,7 @@ window.VAL_DROPS = {
      },
      {
       "label": "1st place team(s)",
-      "value": "TBD"
+      "value": "KRÜ Blaze"
      }
     ]
    ],
@@ -15070,6 +15223,11 @@ window.VAL_DROPS = {
    "unconfirmed": null,
    "channels": null,
    "sources": [
+    {
+     "url": "https://valorantesports.com/en-US/results/117200126947483851/stage/117200188348360454",
+     "label": "VALORANT Esports",
+     "official": true
+    },
     {
      "url": "https://wiki.playvalorant.com/en-us/Player_Titles",
      "label": "VALORANT Wiki: Player Titles",
