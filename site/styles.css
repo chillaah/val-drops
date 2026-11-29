@@ -498,8 +498,8 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 #install-help::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 #install-help h2 { margin: 0 0 12px; font-size: 18px; }
 #install-help ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
-#install-help p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-#install-help .chip { width: 100%; justify-content: center; }
+#install-help p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+#install-help .chip { width: 100%; justify-content: center; margin-top: 6px; }
 .share-icon { width: 17px; height: 17px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Offline: the list is the last one this device saved. */
