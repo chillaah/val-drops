@@ -5,6 +5,7 @@
 //
 // Usage: node scripts/share-pages.mjs [site folder, default site/]
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,6 +40,28 @@ function summary(i) {
   return clip([`${i.type} · ${where}.`, standing(i), facts.join(" · ")].filter(Boolean).join(" "), 200);
 }
 
+// Link previews: Discord, iMessage, Telegram and X show WebP, but LinkedIn and some WhatsApp
+// versions don't, so each page gets a PNG copy of its image (preview.png). It needs the webp
+// tools (dwebp, webpmux; apt install webp). Without them, pages point at the WebP instead.
+let tools = true;
+try { execFileSync("dwebp", ["-version"], { stdio: "ignore" }); } catch { tools = false; }
+async function toPng(webp, png) {
+  if (!tools || !webp.endsWith(".webp")) return null;
+  try {
+    execFileSync("dwebp", ["-quiet", webp, "-o", png], { stdio: "ignore" });
+  } catch {
+    // Animated (some sprays): dwebp can't read those, so take the first frame.
+    try {
+      const frame = `${png}.frame.webp`;
+      execFileSync("webpmux", ["-get", "frame", "1", webp, "-o", frame], { stdio: "ignore" });
+      execFileSync("dwebp", ["-quiet", frame, "-o", png], { stdio: "ignore" });
+      await rm(frame, { force: true });
+    } catch { return null; }
+  }
+  const head = await readFile(png);
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) }; // the PNG's IHDR
+}
+
 async function main() {
   const src = await readFile(path.join(DIR, "data/items.js"), "utf8");
   const { items } = JSON.parse(src.slice(src.indexOf("{"), src.lastIndexOf("}") + 1));
@@ -49,14 +72,23 @@ async function main() {
 
   const out = path.join(DIR, "i");
   await rm(out, { recursive: true, force: true });
+  if (!tools) console.warn("No dwebp: link previews will use the WebP images.");
+  let pngs = 0;
   for (const i of items) {
+    await mkdir(path.join(out, i.slug), { recursive: true });
     const url = new URL(`i/${encodeURIComponent(i.slug)}/`, site).href;
     // Player cards have a wide banner that fills a large preview; other art is a thumbnail.
     // Titles have no art, so they use the site's preview image.
     const [img, card] = i.imageWide ? [i.imageWide, "summary_large_image"]
       : i.imageLarge || i.image ? [i.imageLarge || i.image, "summary"]
       : ["assets/og.png", "summary_large_image"];
-    const image = new URL(img, site).href;
+    // A PNG copy where the art is a local WebP; otherwise the image as it is.
+    const size = /^https?:/.test(img) ? null : await toPng(path.join(DIR, img), path.join(out, i.slug, "preview.png"));
+    if (size) pngs++;
+    const image = size ? new URL(`i/${encodeURIComponent(i.slug)}/preview.png`, site).href : new URL(img, site).href;
+    const imageTags = size
+      ? `\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:width" content="${size.width}">\n  <meta property="og:image:height" content="${size.height}">`
+      : "";
     const title = `${i.name} · VAL DROPS`;
     const desc = summary(i);
     const page = `<!doctype html>
@@ -74,7 +106,7 @@ async function main() {
   <meta property="og:title" content="${esc(i.name)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${esc(url)}">
-  <meta property="og:image" content="${esc(image)}">
+  <meta property="og:image" content="${esc(image)}">${imageTags}
   <meta property="og:image:alt" content="${esc(i.name)}">
   <meta name="twitter:card" content="${card}">
   <meta name="theme-color" content="#7c3aed">
@@ -85,10 +117,9 @@ async function main() {
 </body>
 </html>
 `;
-    await mkdir(path.join(out, i.slug), { recursive: true });
     await writeFile(path.join(out, i.slug, "index.html"), page);
   }
-  console.log(`Wrote ${items.length} share pages to ${path.relative(process.cwd(), out) || out}`);
+  console.log(`Wrote ${items.length} share pages (${pngs} with PNG previews) to ${path.relative(process.cwd(), out) || out}`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
