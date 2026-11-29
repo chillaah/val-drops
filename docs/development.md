@@ -74,7 +74,8 @@ scripts/build-data.mjs           wiki scraper
 scripts/export-json.mjs          writes site/data/items.json
 scripts/check-data.mjs           blocks publishing if a scrape looks broken or an edit needs review
 scripts/prerender.mjs            writes the plain item list into site/index.html
-scripts/share-pages.mjs          writes i/<slug>/ per item at deploy, so shared links preview that item (with a PNG image)
+scripts/share-pages.mjs          writes i/<slug>/ per item at deploy: a page so shared links preview that item (PNG image,
+                                 plus a 1200×630 one for X on player cards) and calendar.ics for Add to Calendar
 scripts/event-times.mjs          end times for event Drops from the official schedule
 scripts/notify-discord.mjs       posts new items to a Discord webhook
 scripts/og-image.html            source for site/assets/og.png (screenshot #og at 1200×630)

@@ -277,7 +277,9 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .src { margin-top: auto; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; border-top: 1px solid var(--border); }
 .src a { color: var(--accent); text-decoration: none; transition: color .15s; }
 .src a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.off { color: var(--ok); }
+/* Verified badge on Riot-owned sources: verified-account blue in both themes, white check. */
+.off { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em; fill: #1d9bf0; }
+.off .chk { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* badges */
 .status, .added {
@@ -373,6 +375,12 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .d-info .src .lbl { color: var(--dim); }
 .also .src { border-top: 0; padding-top: 4px; margin-top: 2px; }
 .d-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-chip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cal-chip[aria-expanded="true"] { border-color: var(--border-strong); color: var(--text); }
+/* Add to Calendar's two choices, on their own line under the buttons. */
+.cal-menu { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.cal-menu[hidden] { display: none; }
+.cal-menu .chip { color: var(--accent); text-decoration: none; }
 .d-actions .chip { color: var(--text); }
 
 /* ---------- footer ---------- */

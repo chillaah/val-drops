@@ -23,11 +23,12 @@
 - **Everything else, searchable:** nearly 300 items from broadcast drops, Pick'Ems, challenge events, partner promos, codes, Prime Gaming, PS Plus, pro play and Closed Beta.
 - **One-click codes**, region tags, and a link to the original source for every item.
 - **Your own checklist:** tick what you've claimed and hide it, see what's new since your last visit, and share any item to Messages, Discord or WhatsApp. Saved on your device, no account.
+- **Add to Calendar:** put a Drops window or a code's expiry date in Apple Calendar, Google Calendar or Outlook, with a reminder.
 - **Installs like an app**, free: Add to Home Screen on iPhone, or Install in Chrome, Edge and Android. It opens full screen and still shows the last list it loaded when you're offline. The app icon shows how many free rewards you haven't claimed yet.
 - **Free JSON API** and **Discord alerts** for your own server.
 
 <div align="center">
-<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling Claimable Now, opening an item and searching" width="800">
+<img src="docs/images/demo.gif" alt="VAL DROPS in use: scrolling to Claimable Now, ticking a reward as claimed, opening it with Share and Copy Link, and searching" width="800">
 </div>
 
 ## Use the data

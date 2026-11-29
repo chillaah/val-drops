@@ -41,7 +41,8 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
-  if (req.mode === "navigate") return event.respondWith(page(req, url));
+  // Pages only: a link to a file (calendar.ics, items.json) is a navigation too.
+  if (req.mode === "navigate" && /(\/|\.html)$/.test(url.pathname)) return event.respondWith(page(req, url));
   if (url.searchParams.has("v")) return event.respondWith(versioned(req, url));
   if (/\/(img|assets\/fonts)\//.test(url.pathname)) return event.respondWith(savedFirst(req));
   event.respondWith(networkFirst(req));
