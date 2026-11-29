@@ -19,17 +19,26 @@
     if (b) { b.setAttribute("aria-label", label); b.title = label; }
   }
 
+  // Switch like iOS does: the whole page cross-fades from one theme to the other, so every
+  // colour changes together. Browsers without View Transitions, and visitors who ask for
+  // reduced motion, get an instant switch.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function switchTo(theme) {
+    if (!document.startViewTransition || still.matches || document.visibilityState !== "visible") return apply(theme);
+    document.startViewTransition(() => apply(theme));
+  }
+
   const pick = saved();
   apply(pick === "light" || pick === "dark" ? pick : system.matches ? "dark" : "light");
   // Keep following the system until the visitor chooses.
-  system.addEventListener("change", (e) => { if (!saved()) apply(e.matches ? "dark" : "light"); });
+  system.addEventListener("change", (e) => { if (!saved()) switchTo(e.matches ? "dark" : "light"); });
 
   document.addEventListener("DOMContentLoaded", () => {
     apply(root.dataset.theme); // the toggle didn't exist yet on the first apply
     document.getElementById("theme")?.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       save(next);
-      apply(next);
+      switchTo(next);
     });
   });
 })();
