@@ -446,6 +446,13 @@ button.name:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
   .nd-when { flex-basis: 100%; flex-direction: row; align-items: baseline; gap: 8px; text-align: left; }
 }
 
+/* ---------- theme switch ---------- */
+/* theme.js cross-fades the whole page between themes (View Transitions), like iOS. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
 /* ---------- back to top ---------- */
 /* Shows once you've scrolled past the hero (app.js toggles .show). */
 .to-top {
