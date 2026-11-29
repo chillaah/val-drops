@@ -434,12 +434,22 @@
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      const ta = Object.assign(document.createElement("textarea"), { value: text });
-      ta.style.cssText = "position:fixed;opacity:0";
-      document.body.append(ta);
+      // Plain http and some in-app browsers have no Clipboard API: copy from a hidden text box.
+      // It goes inside the open item view, if any (a modal makes the rest of the page inert, so
+      // a box there can't be selected). iOS needs contentEditable and setSelectionRange to select
+      // it, readOnly keeps the keyboard away, and 16px text stops it zooming in.
+      const host = document.querySelector("dialog[open]") || document.body;
+      const back = document.activeElement;
+      const ta = Object.assign(document.createElement("textarea"), { value: text, readOnly: true, contentEditable: "true" });
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+      host.append(ta);
+      ta.focus({ preventScroll: true });
       ta.select();
-      const ok = document.execCommand("copy");
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
       ta.remove();
+      back?.focus({ preventScroll: true });
       return ok;
     }
   }
