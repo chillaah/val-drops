@@ -291,10 +291,20 @@
       e.target.textContent = (await copyText(itemUrl(slug).href)) ? "Link Copied" : "Copy Failed";
     };
     if (push) history.pushState({ item: slug }, "", itemUrl(slug));
+    trackItem(slug, i.name);
     document.title = `${i.name} · VAL DROPS`;
     // Focus the dialog, not ×: a deep link would otherwise open with a focus ring on it.
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }
     $("#item-body").scrollTop = 0;
+  }
+
+  // GoatCounter counts page loads as the home page (the canonical URL), so opened items are
+  // counted here, by their ?item= address. The script loads async: wait for it if needed.
+  function trackItem(slug, name) {
+    const u = itemUrl(slug);
+    const send = () => window.goatcounter?.count?.({ path: u.pathname + u.search, title: name, event: false });
+    if (window.goatcounter?.count) send();
+    else $("#gc")?.addEventListener("load", send, { once: true });
   }
 
   const BASE_TITLE = document.title;
