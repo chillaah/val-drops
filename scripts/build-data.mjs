@@ -673,6 +673,8 @@ const RIOT_HANDLES = /^(valorant|playvalorant|valorantjp|valorantbrasil|valorant
 function describeSource(url) {
   let host;
   try { host = new URL(url).hostname; } catch { return null; }
+  // The community wiki lives under playvalorant.com but isn't Riot: never label it official.
+  if (host === "wiki.playvalorant.com") return { url, label: "VALORANT Wiki", official: false, wiki: true };
   for (const [re, label, official] of SOURCE_LABELS) {
     if (!re.test(host)) continue;
     if (label === "X" || label === "Instagram") {
@@ -914,6 +916,15 @@ async function main() {
       if (d.unconfirmed) it.unconfirmed = d.unconfirmed;
       it.details = [...it.details, d.detail];
       it.refs.push(...d.refs);
+    }
+  }
+  // Extra lines for an item, e.g. who a pro play title goes to when the table doesn't say.
+  for (const x of curated.details || []) {
+    const hits = raw.filter((it) => it.type === x.type && normName(it.name) === normName(x.name));
+    if (!hits.length) console.warn(`  ! curated detail for ${x.name} matches no item`);
+    for (const it of hits) {
+      it.details = [...it.details, x.detail];
+      it.refs.push(...x.refs);
     }
   }
   // Channels a co-streamer Drop can be earned on, e.g. from the campaign on Twitch's Drops page.

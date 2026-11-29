@@ -34,7 +34,7 @@ function standing(i) {
 function summary(i) {
   const where = [i.category, i.group !== i.category ? i.group : null].filter(Boolean).join(" · ");
   const facts = i.details.flat()
-    .filter((d) => d.label && !/^code$|expir|^note$/i.test(d.label))
+    .filter((d) => d.label && !/^code$|expir|^note$/i.test(d.label) && !/^[—–-]$/.test(d.value.trim()))
     .map((d) => `${d.label}: ${d.value.replace(/\s*•\s*/g, "; ")}`);
   return clip([`${i.type} · ${where}.`, standing(i), facts.join(" · ")].filter(Boolean).join(" "), 200);
 }
