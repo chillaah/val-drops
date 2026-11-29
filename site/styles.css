@@ -158,9 +158,14 @@ a.stat:hover span { color: var(--text); text-decoration: underline; text-underli
 .controls {
   position: sticky; top: var(--controls-top, 0); z-index: 5; padding: 4px 0 10px;
   background: var(--header-bg); backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-.controls > .wrap { display: flex; flex-direction: column; }
+.controls > .wrap { position: relative; display: flex; flex-direction: column; }
+/* One short divider under the bar, the width of the content and fading at both ends,
+   instead of hairlines across the whole window. */
+.controls > .wrap::after {
+  content: ""; position: absolute; left: 16px; right: 16px; bottom: -10px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent);
+}
 .search-row { display: flex; gap: 8px; order: 1; margin-top: 10px; }
 .search { position: relative; display: block; flex: 1; min-width: 0; }
 .search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); fill: none; stroke: var(--dim); stroke-width: 2; stroke-linecap: round; }
