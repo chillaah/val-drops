@@ -611,4 +611,47 @@
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
   });
+
+  // ---------- installable app (manifest.webmanifest, sw.js) ----------
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("sw.js", ROOT).href).catch(() => {});
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const installBtn = $("#install");
+  const help = $("#install-help");
+  // Chrome, Edge and Android offer their own install prompt; keep it for the button.
+  let installPrompt = null;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
+  addEventListener("appinstalled", () => { installPrompt = null; installBtn.hidden = true; });
+  // iPhone and iPad have no prompt: the button shows the Add to Home Screen steps instead.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios && !installed) installBtn.hidden = false;
+  installBtn.addEventListener("click", async () => {
+    if (!installPrompt) return help.showModal();
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    installPrompt = null; // a prompt can be shown once; the browser offers a new one later
+    if (outcome === "accepted") installBtn.hidden = true;
+  });
+  $("#install-ok").addEventListener("click", () => help.close());
+  // A click on the backdrop (outside the box) closes it too.
+  help.addEventListener("click", (e) => {
+    const r = help.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) help.close();
+  });
+
+  // Offline, the list is the one the app last saved.
+  const offline = $("#offline");
+  const net = () => { offline.hidden = navigator.onLine; };
+  addEventListener("online", net);
+  addEventListener("offline", net);
+  net();
+
+  // An installed app can sit in the background for days (iOS has no pull to refresh there),
+  // so reload for the latest list when it comes back after an hour away.
+  if (installed) {
+    let away = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) away = Date.now();
+      else if (away && Date.now() - away > 36e5 && navigator.onLine) location.reload();
+    });
+  }
 })();

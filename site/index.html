@@ -12,6 +12,9 @@
   <link rel="canonical" href="https://chillaah.github.io/val-drops/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- Installable as an app (Add to Home Screen, or Install in Chrome and Edge); sw.js keeps it working offline. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="VAL DROPS">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VAL DROPS">
   <meta property="og:title" content="VALORANT Rewards Outside the Store">
@@ -49,6 +52,7 @@
         <a href="#now">Claimable Now</a>
         <a href="#sources">Sources</a>
         <a href="https://github.com/chillaah/val-drops" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="install" id="install" aria-label="Install App" title="Install VAL DROPS as an app" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Install App</span></button>
         <button type="button" class="theme-toggle" id="theme" aria-label="Switch theme">
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -404,6 +408,19 @@
   </footer>
 
   <button type="button" class="to-top" id="to-top" aria-label="Back to Top" title="Back to Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <p class="offline" id="offline" role="status" hidden>Offline · Showing Saved Data</p>
+
+  <!-- iPhone and iPad have no install prompt, so the Install button shows these steps. -->
+  <dialog id="install-help" aria-labelledby="install-title" tabindex="-1" autofocus>
+    <h2 id="install-title">Install VAL DROPS</h2>
+    <ol>
+      <li>In Safari, tap <b>Share</b> <svg class="share-icon" viewBox="0 0 24 24" aria-label="(the square with an arrow)"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> (it may be under <b>⋯</b>).</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+    </ol>
+    <p>It opens full screen from your Home Screen like an app, and shows the last list it loaded when you're offline.</p>
+    <button type="button" class="chip" id="install-ok">Got It</button>
+  </dialog>
 
   <dialog id="item" aria-labelledby="item-title" tabindex="-1">
     <button type="button" id="item-close" aria-label="Close">×</button>
