@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-03T11:44:47.156Z",
+ "generated": "2026-12-03T13:44:18.149Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -13225,6 +13225,148 @@ window.VAL_DROPS = {
   },
   {
    "id": 246,
+   "name": "Dozens, Then Hundreds Card",
+   "type": "Player Card",
+   "category": "Events & Partnerships",
+   "group": "2026 VALORANT Flashback",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/Dozens_Then_Hundreds_Card_Large.webp",
+   "imageLarge": "img/Dozens_Then_Hundreds_Card_Large_600.webp",
+   "imageWide": "img/Dozens_Then_Hundreds_Card_Wide.webp",
+   "details": [
+    [
+     {
+      "label": "Acquisition",
+      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+     }
+    ]
+   ],
+   "period": null,
+   "ongoing": {
+    "since": "2026-12-02",
+    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+   },
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": null,
+   "sources": [
+    {
+     "url": "https://flashback.playvalorant.com/en-US",
+     "label": "PlayVALORANT.com",
+     "official": true
+    },
+    {
+     "url": "https://wiki.playvalorant.com/en-us/Player_Cards",
+     "label": "VALORANT Wiki: Player Cards",
+     "official": false,
+     "wiki": true
+    }
+   ],
+   "firstSeen": "2026-12-03",
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [
+    {
+     "category": "Events & Partnerships",
+     "group": "Other promotions & rewards",
+     "subgroup": null,
+     "details": [
+      [
+       {
+        "label": "Acquisition",
+        "value": "Redeem a private code after viewing 2026 VALORANT Flashback"
+       }
+      ]
+     ],
+     "period": null,
+     "regions": [],
+     "sources": [
+      {
+       "url": "https://wiki.playvalorant.com/en-us/Player_Cards",
+       "label": "VALORANT Wiki: Player Cards",
+       "official": false,
+       "wiki": true
+      }
+     ]
+    }
+   ],
+   "slug": "dozens-then-hundreds-card"
+  },
+  {
+   "id": 247,
+   "name": "Drag Path Card",
+   "type": "Player Card",
+   "category": "Events & Partnerships",
+   "group": "2026 VALORANT Flashback",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/drag_path_Card_Large.webp",
+   "imageLarge": "img/drag_path_Card_Large_600.webp",
+   "imageWide": "img/drag_path_Card_Wide.webp",
+   "details": [
+    [
+     {
+      "label": "Acquisition",
+      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+     }
+    ]
+   ],
+   "period": null,
+   "ongoing": {
+    "since": "2026-12-02",
+    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+   },
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": null,
+   "sources": [
+    {
+     "url": "https://flashback.playvalorant.com/en-US",
+     "label": "PlayVALORANT.com",
+     "official": true
+    },
+    {
+     "url": "https://wiki.playvalorant.com/en-us/Player_Cards",
+     "label": "VALORANT Wiki: Player Cards",
+     "official": false,
+     "wiki": true
+    }
+   ],
+   "firstSeen": "2026-12-03",
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [
+    {
+     "category": "Events & Partnerships",
+     "group": "Other promotions & rewards",
+     "subgroup": null,
+     "details": [
+      [
+       {
+        "label": "Acquisition",
+        "value": "Redeem a private code after viewing 2026 VALORANT Flashback"
+       }
+      ]
+     ],
+     "period": null,
+     "regions": [],
+     "sources": [
+      {
+       "url": "https://wiki.playvalorant.com/en-us/Player_Cards",
+       "label": "VALORANT Wiki: Player Cards",
+       "official": false,
+       "wiki": true
+      }
+     ]
+    }
+   ],
+   "slug": "drag-path-card"
+  },
+  {
+   "id": 248,
    "name": "Seoul Night Jett Card",
    "type": "Player Card",
    "category": "Events & Partnerships",
@@ -13276,7 +13418,7 @@ window.VAL_DROPS = {
    "slug": "seoul-night-jett-card"
   },
   {
-   "id": 247,
+   "id": 249,
    "name": "Sloth Slugs Card",
    "type": "Player Card",
    "category": "Events & Partnerships",
@@ -13332,7 +13474,7 @@ window.VAL_DROPS = {
    "slug": "sloth-slugs-card"
   },
   {
-   "id": 248,
+   "id": 250,
    "name": "2024 Championship Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13384,7 +13526,7 @@ window.VAL_DROPS = {
    "slug": "2024-championship-card"
   },
   {
-   "id": 249,
+   "id": 251,
    "name": "Best Memories Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13441,7 +13583,7 @@ window.VAL_DROPS = {
    "slug": "best-memories-card"
   },
   {
-   "id": 250,
+   "id": 252,
    "name": "Blissful Burn Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13498,7 +13640,7 @@ window.VAL_DROPS = {
    "slug": "blissful-burn-card"
   },
   {
-   "id": 251,
+   "id": 253,
    "name": "Count To Three Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13555,7 +13697,7 @@ window.VAL_DROPS = {
    "slug": "count-to-three-card"
   },
   {
-   "id": 252,
+   "id": 254,
    "name": "Land of Heaven Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13612,7 +13754,7 @@ window.VAL_DROPS = {
    "slug": "land-of-heaven-card"
   },
   {
-   "id": 253,
+   "id": 255,
    "name": "My Place Card",
    "type": "Player Card",
    "category": "China Exclusive",
@@ -13669,7 +13811,7 @@ window.VAL_DROPS = {
    "slug": "my-place-card"
   },
   {
-   "id": 254,
+   "id": 256,
    "name": "Holding Space Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13730,7 +13872,7 @@ window.VAL_DROPS = {
    "slug": "holding-space-title"
   },
   {
-   "id": 255,
+   "id": 257,
    "name": "Ate Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13782,7 +13924,7 @@ window.VAL_DROPS = {
    "slug": "ate-title"
   },
   {
-   "id": 256,
+   "id": 258,
    "name": "Better Together Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13834,7 +13976,7 @@ window.VAL_DROPS = {
    "slug": "better-together-title"
   },
   {
-   "id": 257,
+   "id": 259,
    "name": "Ally Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13886,7 +14028,7 @@ window.VAL_DROPS = {
    "slug": "ally-title"
   },
   {
-   "id": 258,
+   "id": 260,
    "name": "Proud Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13938,7 +14080,7 @@ window.VAL_DROPS = {
    "slug": "proud-title"
   },
   {
-   "id": 259,
+   "id": 261,
    "name": "Pioneer Title",
    "type": "Title",
    "category": "Code Redemption",
@@ -13990,7 +14132,7 @@ window.VAL_DROPS = {
    "slug": "pioneer-title"
   },
   {
-   "id": 260,
+   "id": 262,
    "name": "VCT Game Changer Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14042,7 +14184,7 @@ window.VAL_DROPS = {
    "slug": "vct-game-changer-title"
   },
   {
-   "id": 261,
+   "id": 263,
    "name": "2021 VCT Regional Masters Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14180,7 +14322,7 @@ window.VAL_DROPS = {
    "slug": "2021-vct-regional-masters-winner-title"
   },
   {
-   "id": 262,
+   "id": 264,
    "name": "VCT Masters Reykjavik Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14238,7 +14380,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-reykjavik-winner-title"
   },
   {
-   "id": 263,
+   "id": 265,
    "name": "VCT Masters Berlin Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14286,7 +14428,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-berlin-winner-title"
   },
   {
-   "id": 264,
+   "id": 266,
    "name": "2021 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14334,7 +14476,7 @@ window.VAL_DROPS = {
    "slug": "2021-vct-champion-title"
   },
   {
-   "id": 265,
+   "id": 267,
    "name": "VCT Masters Copenhagen Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14382,7 +14524,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-copenhagen-winner-title"
   },
   {
-   "id": 266,
+   "id": 268,
    "name": "2022 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14430,7 +14572,7 @@ window.VAL_DROPS = {
    "slug": "2022-vct-champion-title"
   },
   {
-   "id": 267,
+   "id": 269,
    "name": "2022 Game Changers Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14478,7 +14620,7 @@ window.VAL_DROPS = {
    "slug": "2022-game-changers-winner-title"
   },
   {
-   "id": 268,
+   "id": 270,
    "name": "VCT LOCK//IN Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14526,7 +14668,7 @@ window.VAL_DROPS = {
    "slug": "vct-lock-in-winner-title"
   },
   {
-   "id": 269,
+   "id": 271,
    "name": "VCT Masters Tokyo Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14574,7 +14716,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-tokyo-winner-title"
   },
   {
-   "id": 270,
+   "id": 272,
    "name": "2023 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14622,7 +14764,7 @@ window.VAL_DROPS = {
    "slug": "2023-vct-champion-title"
   },
   {
-   "id": 271,
+   "id": 273,
    "name": "2023 Game Changers Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14670,7 +14812,7 @@ window.VAL_DROPS = {
    "slug": "2023-game-changers-winner-title"
   },
   {
-   "id": 272,
+   "id": 274,
    "name": "VCT Masters Madrid Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14718,7 +14860,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-madrid-winner-title"
   },
   {
-   "id": 273,
+   "id": 275,
    "name": "VCT Masters Shanghai Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14766,7 +14908,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-shanghai-winner-title"
   },
   {
-   "id": 274,
+   "id": 276,
    "name": "2024 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14814,7 +14956,7 @@ window.VAL_DROPS = {
    "slug": "2024-vct-champion-title"
   },
   {
-   "id": 275,
+   "id": 277,
    "name": "2024 Game Changers Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14862,7 +15004,7 @@ window.VAL_DROPS = {
    "slug": "2024-game-changers-winner-title"
   },
   {
-   "id": 276,
+   "id": 278,
    "name": "VCT Masters Bangkok Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14910,7 +15052,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-bangkok-winner-title"
   },
   {
-   "id": 277,
+   "id": 279,
    "name": "VCT Masters Toronto Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -14958,7 +15100,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-toronto-winner-title"
   },
   {
-   "id": 278,
+   "id": 280,
    "name": "2025 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15006,7 +15148,7 @@ window.VAL_DROPS = {
    "slug": "2025-vct-champion-title"
   },
   {
-   "id": 279,
+   "id": 281,
    "name": "2025 Game Changers Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15054,7 +15196,7 @@ window.VAL_DROPS = {
    "slug": "2025-game-changers-winner-title"
   },
   {
-   "id": 280,
+   "id": 282,
    "name": "VCT Masters Santiago Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15102,7 +15244,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-santiago-winner-title"
   },
   {
-   "id": 281,
+   "id": 283,
    "name": "VCT Masters London Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15150,7 +15292,7 @@ window.VAL_DROPS = {
    "slug": "vct-masters-london-winner-title"
   },
   {
-   "id": 282,
+   "id": 284,
    "name": "2026 VCT Champion Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15198,7 +15340,7 @@ window.VAL_DROPS = {
    "slug": "2026-vct-champion-title"
   },
   {
-   "id": 283,
+   "id": 285,
    "name": "2026 Game Changers Winner Title",
    "type": "Title",
    "category": "Pro Play",
@@ -15251,7 +15393,7 @@ window.VAL_DROPS = {
    "slug": "2026-game-changers-winner-title"
   },
   {
-   "id": 284,
+   "id": 286,
    "name": "Gajeua Title",
    "type": "Title",
    "category": "Events & Partnerships",
@@ -15303,7 +15445,7 @@ window.VAL_DROPS = {
    "slug": "gajeua-title"
   },
   {
-   "id": 285,
+   "id": 287,
    "name": "ONE // 2022 Title",
    "type": "Title",
    "category": "Events & Partnerships",
@@ -15364,7 +15506,7 @@ window.VAL_DROPS = {
    "slug": "one-2022-title"
   },
   {
-   "id": 286,
+   "id": 288,
    "name": "VALORANT Partner Title",
    "type": "Title",
    "category": "Events & Partnerships",
@@ -15415,7 +15557,7 @@ window.VAL_DROPS = {
    "slug": "valorant-partner-title"
   },
   {
-   "id": 287,
+   "id": 289,
    "name": "Armchair IGL Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -15461,7 +15603,7 @@ window.VAL_DROPS = {
    "slug": "armchair-igl-title"
   },
   {
-   "id": 288,
+   "id": 290,
    "name": "Not Today Spray",
    "type": "Spray",
    "category": "Events & Partnerships",
@@ -15512,7 +15654,7 @@ window.VAL_DROPS = {
    "slug": "not-today-spray"
   },
   {
-   "id": 289,
+   "id": 291,
    "name": "Lightning Kicks Buddy",
    "type": "Gun Buddy",
    "category": "Events & Partnerships",
@@ -15561,88 +15703,6 @@ window.VAL_DROPS = {
    ],
    "alsoFrom": [],
    "slug": "lightning-kicks-buddy"
-  },
-  {
-   "id": 290,
-   "name": "Dozens, Then Hundreds Card",
-   "type": "Player Card",
-   "category": "Events & Partnerships",
-   "group": "2026 VALORANT Flashback",
-   "subgroup": null,
-   "groupNote": null,
-   "title": null,
-   "image": "img/Dozens_Then_Hundreds_Card_Large.webp",
-   "imageLarge": "img/Dozens_Then_Hundreds_Card_Large_600.webp",
-   "imageWide": "img/Dozens_Then_Hundreds_Card_Wide.webp",
-   "details": [
-    [
-     {
-      "label": "Acquisition",
-      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
-     }
-    ]
-   ],
-   "period": null,
-   "ongoing": {
-    "since": "2026-12-02",
-    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
-   },
-   "maybeActive": false,
-   "unconfirmed": null,
-   "channels": null,
-   "sources": [
-    {
-     "url": "https://flashback.playvalorant.com/en-US",
-     "label": "PlayVALORANT.com",
-     "official": true
-    }
-   ],
-   "firstSeen": "2026-12-03",
-   "codes": null,
-   "regions": [],
-   "alsoFrom": [],
-   "slug": "dozens-then-hundreds-card"
-  },
-  {
-   "id": 291,
-   "name": "drag path Card",
-   "type": "Player Card",
-   "category": "Events & Partnerships",
-   "group": "2026 VALORANT Flashback",
-   "subgroup": null,
-   "groupNote": null,
-   "title": null,
-   "image": "img/drag_path_Card_Large.webp",
-   "imageLarge": "img/drag_path_Card_Large_600.webp",
-   "imageWide": "img/drag_path_Card_Wide.webp",
-   "details": [
-    [
-     {
-      "label": "Acquisition",
-      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
-     }
-    ]
-   ],
-   "period": null,
-   "ongoing": {
-    "since": "2026-12-02",
-    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
-   },
-   "maybeActive": false,
-   "unconfirmed": null,
-   "channels": null,
-   "sources": [
-    {
-     "url": "https://flashback.playvalorant.com/en-US",
-     "label": "PlayVALORANT.com",
-     "official": true
-    }
-   ],
-   "firstSeen": "2026-12-03",
-   "codes": null,
-   "regions": [],
-   "alsoFrom": [],
-   "slug": "drag-path-card"
   }
  ]
 };
