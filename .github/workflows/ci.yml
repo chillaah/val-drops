@@ -19,7 +19,9 @@ jobs:
         with:
           node-version: 22
       - name: Syntax check
-        run: for f in scripts/*.mjs site/app.js site/theme.js site/sw.js; do node --check "$f"; done
+        run: for f in scripts/*.mjs site/app.js site/theme.js site/sw.js ops/scheduler/worker.js; do node --check "$f"; done
+      - name: Backup scheduler tests
+        run: node ops/scheduler/test.mjs
       - name: Build data (no image download)
         run: |
           cp site/data/items.js "$RUNNER_TEMP/items.old.js"

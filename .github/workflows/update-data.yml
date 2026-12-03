@@ -5,7 +5,9 @@ name: Update data
 # merges production back into development.
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Off the hour: GitHub delays or drops more scheduled runs at :00. Runs it still
+    # misses are started by the backup scheduler in ops/scheduler (docs/scheduler.md).
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       approve:
