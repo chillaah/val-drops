@@ -81,6 +81,46 @@
           "label": "Not in some countries"
         }
       ]
+    },
+    {
+      "name": "Dozens, Then Hundreds Card",
+      "type": "Player Card",
+      "category": "Events & Partnerships",
+      "group": "2026 VALORANT Flashback",
+      "file": "Dozens, Then Hundreds Card Large.png",
+      "details": [
+        {
+          "label": "Acquisition",
+          "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+        }
+      ],
+      "refs": [
+        "https://flashback.playvalorant.com/en-US"
+      ],
+      "ongoing": {
+        "since": "2026-12-02",
+        "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+      }
+    },
+    {
+      "name": "drag path Card",
+      "type": "Player Card",
+      "category": "Events & Partnerships",
+      "group": "2026 VALORANT Flashback",
+      "file": "drag path Card Large.png",
+      "details": [
+        {
+          "label": "Acquisition",
+          "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+        }
+      ],
+      "refs": [
+        "https://flashback.playvalorant.com/en-US"
+      ],
+      "ongoing": {
+        "since": "2026-12-02",
+        "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+      }
     }
   ],
   "dates": [
