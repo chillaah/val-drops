@@ -22,6 +22,8 @@ Each run:
 3. Commits to `production` only if something changed, which redeploys the site.
 4. Posts new items, and items whose claim window opened since the last successful run, to Discord, then merges `production` back into `development`.
 
+GitHub starts scheduled runs late or skips them when it's busy. A [backup scheduler](scheduler.md) on Cloudflare Workers starts any run GitHub misses and posts to the maintainer Discord channel if the site goes 12 hours without a check.
+
 New rewards usually reach the wiki within hours of Riot announcing them. They appear on the site at the next run, or right away if you start **Update data** from the Actions tab.
 
 ## Quality
@@ -81,6 +83,7 @@ scripts/notify-discord.mjs       posts new items to a Discord webhook
 scripts/og-image.html            source for site/assets/og.png (screenshot #og at 1200×630)
 scripts/touch-icon.html          source for the touch and app icons (sizes and commands inside)
 examples/discord-alerts.yml      workflow other servers copy to get Discord alerts
+ops/scheduler/                   Cloudflare Worker that starts Update data when GitHub misses a run
 docs/                            these docs; images/ has the README screenshots and demo GIF
 .github/workflows/               CI, data updates, deploys
 ```
@@ -105,7 +108,7 @@ Not a developer? [Open an issue](https://github.com/chillaah/val-drops/issues/ne
 | Workflow | Runs | What it does |
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | Pushes to `development`, pull requests | Syntax-checks the scripts, runs the scraper and the data check, and confirms the site files exist. Commits nothing. |
-| [Update data](../.github/workflows/update-data.yml) | Every 6 hours, or manually | Scrapes, checks and commits new data to `production`, posts to Discord, merges back into `development`. Run it manually with **approve** to publish changes the check held for review. |
+| [Update data](../.github/workflows/update-data.yml) | Every 6 hours (plus the [backup scheduler](scheduler.md) when GitHub misses a run), or manually | Scrapes, checks and commits new data to `production`, posts to Discord, merges back into `development`. Run it manually with **approve** to publish changes the check held for review. |
 | [Deploy](../.github/workflows/deploy.yml) | Pushes to `production`, or manually | Generates the item share pages (`i/<slug>/`) and publishes the site to GitHub Pages. |
 | [Discord test](../.github/workflows/discord-test.yml) | Manually | Shows which channel the webhook posts to and can send one test message. |
 | [Discord alerts for other servers](../.github/workflows/discord-follow.yml) | Called from other people's repos | Posts new items from the live `data/items.json` to their own Discord channel. See [Get alerts in your Discord server](discord-alerts.md). |
