@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-11-29T06:00:11.767Z",
+ "generated": "2026-12-03T11:44:47.156Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -15561,6 +15561,88 @@ window.VAL_DROPS = {
    ],
    "alsoFrom": [],
    "slug": "lightning-kicks-buddy"
+  },
+  {
+   "id": 290,
+   "name": "Dozens, Then Hundreds Card",
+   "type": "Player Card",
+   "category": "Events & Partnerships",
+   "group": "2026 VALORANT Flashback",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/Dozens_Then_Hundreds_Card_Large.webp",
+   "imageLarge": "img/Dozens_Then_Hundreds_Card_Large_600.webp",
+   "imageWide": "img/Dozens_Then_Hundreds_Card_Wide.webp",
+   "details": [
+    [
+     {
+      "label": "Acquisition",
+      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+     }
+    ]
+   ],
+   "period": null,
+   "ongoing": {
+    "since": "2026-12-02",
+    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+   },
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": null,
+   "sources": [
+    {
+     "url": "https://flashback.playvalorant.com/en-US",
+     "label": "PlayVALORANT.com",
+     "official": true
+    }
+   ],
+   "firstSeen": "2026-12-03",
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [],
+   "slug": "dozens-then-hundreds-card"
+  },
+  {
+   "id": 291,
+   "name": "drag path Card",
+   "type": "Player Card",
+   "category": "Events & Partnerships",
+   "group": "2026 VALORANT Flashback",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/drag_path_Card_Large.webp",
+   "imageLarge": "img/drag_path_Card_Large_600.webp",
+   "imageWide": "img/drag_path_Card_Wide.webp",
+   "details": [
+    [
+     {
+      "label": "Acquisition",
+      "value": "Sign in at flashback.playvalorant.com and go through your 2026 Flashback to the end. The last page gives you one code for both cards: redeem it at shop.riotgames.com/redeem or in-game. Only accounts that played enough VALORANT in 2026 get a Flashback."
+     }
+    ]
+   ],
+   "period": null,
+   "ongoing": {
+    "since": "2026-12-02",
+    "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
+   },
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": null,
+   "sources": [
+    {
+     "url": "https://flashback.playvalorant.com/en-US",
+     "label": "PlayVALORANT.com",
+     "official": true
+    }
+   ],
+   "firstSeen": "2026-12-03",
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [],
+   "slug": "drag-path-card"
   }
  ]
 };
