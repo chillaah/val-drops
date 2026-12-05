@@ -11,23 +11,24 @@ A run it starts is an ordinary **Update data** run: it publishes only data that 
 
 ## Setup
 
-You need a free Cloudflare account and Node 18 or newer.
+You need Node 18 or newer and the val-drops Cloudflare account (free). Its ID is set in `wrangler.toml`, so wrangler refuses to deploy to any other account.
 
 1. **Create a GitHub token.** In GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
    - **Repository access:** Only select repositories → `val-drops`
    - **Permissions:** Actions → **Read and write**. Leave everything else at No access.
    - Set an expiry (a year is fine) and note the date: the Worker can't start runs after it expires, and the stale alert will say so.
-2. **Deploy the Worker.** From `ops/scheduler/`:
+2. **Create a Cloudflare API token.** In the val-drops Cloudflare account, open **My Profile → API Tokens → Create Token** and use the **Edit Cloudflare Workers** template, with **Account Resources** set to the val-drops account only. Using a token instead of `wrangler login` leaves any other Cloudflare login on your machine as it is.
+3. **Deploy the Worker.** From `ops/scheduler/`:
 
    ```sh
-   npx wrangler login
+   export CLOUDFLARE_API_TOKEN=...               # the token from step 2
    npx wrangler deploy
    npx wrangler secret put GITHUB_TOKEN          # paste the token from step 1
    npx wrangler secret put DISCORD_WEBHOOK_URL   # optional: the maintainer channel's webhook
    ```
 
    Use the same webhook as the repo's `DISCORD_ADMIN_WEBHOOK_URL`. Without it the Worker still starts missed runs, but doesn't alert.
-3. **Check it.** In the Cloudflare dashboard, open **Workers & Pages → val-drops-scheduler → Settings → Trigger events** and confirm the hourly schedule. **Logs** shows each run's result as one line, for example `{"checked":"…","ageHours":3.1,"dispatched":false,…}`.
+4. **Check it.** In the Cloudflare dashboard, open **Workers & Pages → val-drops-scheduler → Settings → Trigger events** and confirm the hourly schedule. **Logs** shows each run's result as one line, for example `{"checked":"…","ageHours":3.1,"dispatched":false,…}`.
 
 The Worker has no public URL (`workers_dev = false`); it only runs on its schedule. Hourly runs are well inside the Workers free plan.
 
