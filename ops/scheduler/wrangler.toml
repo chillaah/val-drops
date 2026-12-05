@@ -3,6 +3,9 @@
 name = "val-drops-scheduler"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+# The val-drops Cloudflare account. Pinned so a deploy with a login or token for
+# any other account fails instead of landing there.
+account_id = "5e4e6bac3e3800c08838b011e99fabc9"
 
 # No public URL: the Worker only runs on its schedule.
 workers_dev = false
