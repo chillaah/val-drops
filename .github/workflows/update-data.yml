@@ -55,12 +55,19 @@ jobs:
       - name: Check data before publishing
         # Stops a broken scrape (wiki layout change) or a suspicious wiki edit from going live.
         run: node scripts/check-data.mjs site/data/items.js "$RUNNER_TEMP/items.old.js" ${{ inputs.approve && '--approve' || '' }}
+      - name: Post wiki leads to the maintainer channel
+        # Items on the wiki's type pages the site doesn't list (mostly its "Unobtainable"
+        # tables), posted once each for a human to check. Never published.
+        continue-on-error: true
+        env:
+          DISCORD_ADMIN_WEBHOOK_URL: ${{ secrets.DISCORD_ADMIN_WEBHOOK_URL }}
+        run: node scripts/find-leads.mjs site/data/items.js
       - name: Commit to production
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A site/data site/img site/index.html
+          git add -A site/data site/img site/index.html ops/leads.json
           # Ignore the "generated" timestamp so unchanged data doesn't create commits.
           if git diff --cached --quiet -I '"generated"'; then
             echo "No new items."
