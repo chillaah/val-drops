@@ -1053,4 +1053,9 @@ async function main() {
   console.log(`Wrote ${out.items.length} items (${items.length - out.items.length} duplicates merged)`, counts);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// Run only when called directly: scripts/find-leads.mjs imports the wiki helpers above.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
+
+export { UA, WIKI, TYPE_PAGES, wikitext, clean, findTables, parseGalleries, itemsFromTable, pageUrl };
