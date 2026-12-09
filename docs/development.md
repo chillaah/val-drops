@@ -22,6 +22,8 @@ Each run:
 3. Commits to `production` only if something changed, which redeploys the site.
 4. Posts new items, and items whose claim window opened since the last successful run, to Discord, then merges `production` back into `development`.
 
+Before committing, it also looks for leads: items the site doesn't cover yet. See [Leads](#leads).
+
 GitHub starts scheduled runs late or skips them when it's busy. A [backup scheduler](scheduler.md) on Cloudflare Workers starts any run GitHub misses and posts to the maintainer Discord channel if the site goes 12 hours without a check.
 
 New rewards usually reach the wiki within hours of Riot announcing them. They appear on the site at the next run, or right away if you start **Update data** from the Actions tab.
@@ -80,9 +82,11 @@ scripts/share-pages.mjs          writes i/<slug>/ per item at deploy: a page so 
                                  plus a 1200×630 one for X on player cards) and calendar.ics for Add to Calendar
 scripts/event-times.mjs          end times for event Drops from the official schedule
 scripts/notify-discord.mjs       posts new items to a Discord webhook
+scripts/find-leads.mjs           posts wiki items the site doesn't list yet to the maintainer channel
 scripts/og-image.html            source for site/assets/og.png (screenshot #og at 1200×630)
 scripts/touch-icon.html          source for the touch and app icons (sizes and commands inside)
 examples/discord-alerts.yml      workflow other servers copy to get Discord alerts
+ops/leads.json                   wiki rows already posted as leads
 ops/scheduler/                   Cloudflare Worker that starts Update data when GitHub misses a run
 docs/                            these docs; images/ has the README screenshots and demo GIF
 .github/workflows/               CI, data updates, deploys
@@ -124,3 +128,11 @@ When the update job finds new items, or an item's claim window has opened since 
 When a co-streamer Drop goes live with no channels listed, or an event's Drops go live with no `events` line for exact end times, a reminder is posted too. Set `DISCORD_ADMIN_WEBHOOK_URL` to send those reminders to a separate (private) channel; without it they go to the main one.
 
 If the secret isn't set, the step is skipped. A run with more than 25 new items posts one summary message instead of flooding the channel. To preview messages without posting, run `PREV_CHECK=<ISO time> node scripts/notify-discord.mjs <old-items.js> site/data/items.js --dry-run`.
+
+## Leads
+
+The scraper reads only the wiki sections that list out-of-game rewards, so a reward the wiki files somewhere else is missed. The 2026 Flashback cards are the example: they sat in the wiki's "Unobtainable player cards" table from the patch that added them until Riot announced how to get them.
+
+Each run, `scripts/find-leads.mjs` reads every section of the Player Cards, Sprays, Buddies and Player Titles pages except the plainly in-game ones (store bundles, battle passes, Agent Mastery, Competitive, Premier, Login Bonus, Closed Beta). Any item there that the site doesn't list, and that hasn't been posted before, goes to `DISCORD_ADMIN_WEBHOOK_URL` as a lead. Leads are never published. Most are rows the wiki adds to an "Unobtainable" table when a patch puts an item in the game files: when Riot announces how to get one, add it to `site/data/curated.json` with an official source, or wait for the wiki to move it into a section the scraper reads.
+
+`ops/leads.json` records the rows already posted, so each is posted once; the run commits it with the data. Delete a line to post that row again. Without the webhook secret, leads are printed in the run log and not recorded. A run with more than 10 new leads posts one message saying the wiki layout probably changed. To preview, run `node scripts/find-leads.mjs site/data/items.js --dry-run`.
