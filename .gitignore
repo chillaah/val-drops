@@ -22,3 +22,6 @@ site/i/
 .claude/
 .agents/
 skills-lock.json
+
+# Wrangler local cache (ops/scheduler)
+.wrangler/
