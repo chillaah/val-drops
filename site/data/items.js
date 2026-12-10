@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-10T02:23:48.465Z",
+ "generated": "2026-12-10T18:32:03.737Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -15750,6 +15750,63 @@ window.VAL_DROPS = {
    ],
    "alsoFrom": [],
    "slug": "lightning-kicks-buddy"
+  },
+  {
+   "id": 293,
+   "name": "Fresh Set Card",
+   "type": "Player Card",
+   "category": "Broadcast Drops",
+   "group": "Red Bull Home Ground 2026",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/Fresh_Set_Card_Large.webp",
+   "imageLarge": "img/Fresh_Set_Card_Large_600.webp",
+   "imageWide": "img/Fresh_Set_Card_Wide.webp",
+   "details": [
+    [
+     {
+      "label": "Eligible Dates",
+      "value": "December 10-13, 2026"
+     },
+     {
+      "label": "Acquisition",
+      "value": "Watch 2 hours of Red Bull Home Ground 2026 on Twitch with Drops enabled."
+     }
+    ]
+   ],
+   "period": {
+    "start": "2026-12-10",
+    "end": "2026-12-13"
+   },
+   "ongoing": null,
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": {
+    "platform": "twitch",
+    "logins": [
+     "redbull",
+     "redbulljp"
+    ],
+    "partial": true
+   },
+   "sources": [
+    {
+     "url": "https://www.twitch.tv/drops/campaigns",
+     "label": "Twitch",
+     "official": false
+    },
+    {
+     "url": "https://www.redbull.com/int-en/events/red-bull-home-ground",
+     "label": "redbull.com",
+     "official": false
+    }
+   ],
+   "firstSeen": "2026-12-10",
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [],
+   "slug": "fresh-set-card"
   }
  ]
 };
