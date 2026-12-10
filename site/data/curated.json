@@ -121,6 +121,31 @@
         "since": "2026-12-02",
         "note": "Live since Riot's 2026 Flashback opened on December 2, 2026. No end date announced."
       }
+    },
+    {
+      "name": "Fresh Set Card",
+      "type": "Player Card",
+      "category": "Broadcast Drops",
+      "group": "Red Bull Home Ground 2026",
+      "file": "Fresh Set Card Large.png",
+      "details": [
+        {
+          "label": "Eligible Dates",
+          "value": "December 10-13, 2026"
+        },
+        {
+          "label": "Acquisition",
+          "value": "Watch 2 hours of Red Bull Home Ground 2026 on Twitch with Drops enabled."
+        }
+      ],
+      "period": {
+        "start": "2026-12-10",
+        "end": "2026-12-13"
+      },
+      "refs": [
+        "https://www.twitch.tv/drops/campaigns",
+        "https://www.redbull.com/int-en/events/red-bull-home-ground"
+      ]
     }
   ],
   "dates": [
@@ -538,6 +563,19 @@
         "frttt",
         "Loupiote3",
         "melhssn_"
+      ],
+      "partial": true,
+      "refs": [
+        "https://www.twitch.tv/drops/campaigns"
+      ]
+    },
+    {
+      "name": "Fresh Set Card",
+      "type": "Player Card",
+      "platform": "twitch",
+      "logins": [
+        "redbull",
+        "redbulljp"
       ],
       "partial": true,
       "refs": [
