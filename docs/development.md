@@ -20,7 +20,7 @@ Each run:
 2. Checks the result. The scraper fails if a wiki page it reads suddenly yields no items (a renamed or restructured page), and `scripts/check-data.mjs` requires at least 200 items, no more than a 10% drop from the previous run, required fields and unique slugs. **If a wiki change breaks the scraper, the run fails and the live site keeps its last good data.**
    It also holds back the kinds of edit a wiki vandal would make: a changed code on an existing item, or a link to a site the data has never linked before. Check those on the wiki, then rerun **Update data** with **approve** ticked to publish them.
 3. Commits to `production` only if something changed, which redeploys the site.
-4. Posts new items, and items whose claim window opened since the last successful run, to Discord, then merges `production` back into `development`.
+4. Posts new items, listed items that are claimable again, and items whose claim window opened since the last successful run, to Discord, then merges `production` back into `development`.
 
 Before committing, it also looks for leads: items the site doesn't cover yet. See [Leads](#leads).
 
@@ -119,7 +119,7 @@ Not a developer? [Open an issue](https://github.com/chillaah/val-drops/issues/ne
 
 ## Discord notifications
 
-When the update job finds new items, or an item's claim window has opened since the last successful run (like a Drop that starts on a set day), it posts each one to a Discord channel with its image, dates or how to get it, primary source, and a link to the item on the site. Only items claimable now or soon are posted (the same rule as the "New" badge), so old or undated items the wiki only just listed, China-only items and items with an unconfirmed date are left out, and an item the wiki only moved to another section doesn't count as new. Image links point at the exact commit, so they keep working after later runs convert or prune images.
+When the update job finds new items, or an item's claim window has opened since the last successful run (like a Drop that starts on a set day), it posts each one to a Discord channel with its image, dates or how to get it, primary source, and a link to the item on the site. Only items claimable now or soon are posted (the same rule as the "New" badge), so old or undated items the wiki only just listed, China-only items and items with an unconfirmed date are left out, and an item the wiki only moved to another section doesn't count as new. An item already on the site is posted again when an update makes it claimable now or soon and it wasn't before: as "returning" if it had dates (an old Prime Gaming buddy given out again as a Drop), or as "now has dates" if it had none. Date edits to an item that was still claimable aren't posted. Image links point at the exact commit, so they keep working after later runs convert or prune images.
 
 1. In Discord, open **Server Settings → Integrations → Webhooks → New Webhook**, pick the channel and copy the webhook URL.
 2. In this repo, add it under **Settings → Secrets and variables → Actions** as `DISCORD_WEBHOOK_URL`.
