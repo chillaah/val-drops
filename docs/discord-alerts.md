@@ -12,7 +12,7 @@ Want new rewards posted in your own server? You don't need to copy this project.
 
 Good to know:
 - **Use a private repo.** GitHub turns off scheduled workflows in public repos with no activity for 60 days. Each run takes well under a minute, far inside the free Actions allowance.
-- **What gets posted:** the same items as this project's own alerts. That means new rewards you can claim now or soon, and rewards whose claim window just opened. Items you can't claim (ended, China only, unconfirmed dates) are left out.
+- **What gets posted:** the same items as this project's own alerts. That means new rewards you can claim now or soon, older rewards that are coming back or just got their dates, and rewards whose claim window just opened. Items you can't claim (ended, China only, unconfirmed dates) are left out.
 - **Flood guard:** more than 10 new items at once are posted as one summary. If the list suddenly shrinks, nothing is posted.
 - **To stop alerts,** delete the webhook in Discord or disable the workflow.
 
