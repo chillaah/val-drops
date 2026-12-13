@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-10T23:02:59.478Z",
+ "generated": "2026-12-13T12:23:49.179Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -7,6 +7,92 @@ window.VAL_DROPS = {
  "items": [
   {
    "id": 1,
+   "name": "Slay Ride Buddy",
+   "type": "Gun Buddy",
+   "category": "Broadcast Drops",
+   "group": "Valkyrae & Abe Tournament",
+   "subgroup": null,
+   "groupNote": null,
+   "title": null,
+   "image": "img/Slay_Ride_Buddy.webp",
+   "imageLarge": "img/Slay_Ride_Buddy.webp",
+   "imageWide": null,
+   "details": [
+    [
+     {
+      "label": "Eligible Dates",
+      "value": "December 16, 2026"
+     }
+    ]
+   ],
+   "period": {
+    "start": "2026-12-16",
+    "end": "2026-12-16"
+   },
+   "ongoing": null,
+   "maybeActive": false,
+   "unconfirmed": null,
+   "channels": null,
+   "sources": [
+    {
+     "url": "https://x.com/Valkyrae/status/2131847350708834496",
+     "label": "X @Valkyrae",
+     "official": false
+    },
+    {
+     "url": "https://wiki.playvalorant.com/en-us/Broadcast_Drops",
+     "label": "VALORANT Wiki: Broadcast Drops",
+     "official": false,
+     "wiki": true
+    },
+    {
+     "url": "https://wiki.playvalorant.com/en-us/Prime_Gaming_Drops",
+     "label": "VALORANT Wiki: Prime Gaming Drops",
+     "official": false,
+     "wiki": true
+    }
+   ],
+   "firstSeen": null,
+   "codes": null,
+   "regions": [],
+   "alsoFrom": [
+    {
+     "category": "Prime Gaming",
+     "group": "Prime Gaming Drops (2020–2024)",
+     "subgroup": null,
+     "details": [
+      [
+       {
+        "label": "Date",
+        "value": "December 2022"
+       }
+      ],
+      [
+       {
+        "label": "Date",
+        "value": "January 2023"
+       }
+      ]
+     ],
+     "period": {
+      "start": "2023-01-01",
+      "end": "2023-01-31"
+     },
+     "regions": [],
+     "sources": [
+      {
+       "url": "https://wiki.playvalorant.com/en-us/Prime_Gaming_Drops",
+       "label": "VALORANT Wiki: Prime Gaming Drops",
+       "official": false,
+       "wiki": true
+      }
+     ]
+    }
+   ],
+   "slug": "slay-ride-buddy"
+  },
+  {
+   "id": 2,
    "name": "Night Ride Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -53,7 +139,7 @@ window.VAL_DROPS = {
    "slug": "night-ride-card"
   },
   {
-   "id": 2,
+   "id": 3,
    "name": "Fresh Set Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -127,7 +213,7 @@ window.VAL_DROPS = {
    "slug": "fresh-set-card"
   },
   {
-   "id": 3,
+   "id": 4,
    "name": "MIGA Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -175,7 +261,7 @@ window.VAL_DROPS = {
    "slug": "miga-title"
   },
   {
-   "id": 4,
+   "id": 5,
    "name": "Mais que amigas, friends Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -224,7 +310,7 @@ window.VAL_DROPS = {
    "slug": "mais-que-amigas-friends-spray"
   },
   {
-   "id": 5,
+   "id": 6,
    "name": "Braba Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -288,7 +374,7 @@ window.VAL_DROPS = {
    "slug": "braba-title"
   },
   {
-   "id": 6,
+   "id": 7,
    "name": "Prepared Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -341,7 +427,7 @@ window.VAL_DROPS = {
    "slug": "prepared-title"
   },
   {
-   "id": 7,
+   "id": 8,
    "name": "Stamp of Approval Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -394,7 +480,7 @@ window.VAL_DROPS = {
    "slug": "stamp-of-approval-spray"
   },
   {
-   "id": 8,
+   "id": 9,
    "name": "Frag or Die: Trophy Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -447,7 +533,7 @@ window.VAL_DROPS = {
    "slug": "frag-or-die-trophy-card"
   },
   {
-   "id": 9,
+   "id": 10,
    "name": "The Catch Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -500,7 +586,7 @@ window.VAL_DROPS = {
    "slug": "the-catch-title"
   },
   {
-   "id": 10,
+   "id": 11,
    "name": "Crab Mentality Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -553,7 +639,7 @@ window.VAL_DROPS = {
    "slug": "crab-mentality-buddy"
   },
   {
-   "id": 11,
+   "id": 12,
    "name": "Zestify Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -595,7 +681,7 @@ window.VAL_DROPS = {
    "slug": "zestify-title"
   },
   {
-   "id": 12,
+   "id": 13,
    "name": "Versus // Yoru + Phoenix Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -703,7 +789,7 @@ window.VAL_DROPS = {
    "slug": "versus-yoru-phoenix-card"
   },
   {
-   "id": 13,
+   "id": 14,
    "name": "Slime Mosh Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -808,7 +894,7 @@ window.VAL_DROPS = {
    "slug": "slime-mosh-buddy"
   },
   {
-   "id": 14,
+   "id": 15,
    "name": "Gutted Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -856,7 +942,7 @@ window.VAL_DROPS = {
    "slug": "gutted-title"
   },
   {
-   "id": 15,
+   "id": 16,
    "name": "Rubbish Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -904,7 +990,7 @@ window.VAL_DROPS = {
    "slug": "rubbish-title"
   },
   {
-   "id": 16,
+   "id": 17,
    "name": "Party of 1 Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -952,7 +1038,7 @@ window.VAL_DROPS = {
    "slug": "party-of-1-spray"
   },
   {
-   "id": 17,
+   "id": 18,
    "name": "Sakura // Tokyo Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -1055,7 +1141,7 @@ window.VAL_DROPS = {
    "slug": "sakura-tokyo-card"
   },
   {
-   "id": 18,
+   "id": 19,
    "name": "Bakán Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1103,7 +1189,7 @@ window.VAL_DROPS = {
    "slug": "bakan-title"
   },
   {
-   "id": 19,
+   "id": 20,
    "name": "Visionario Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1151,7 +1237,7 @@ window.VAL_DROPS = {
    "slug": "visionario-title"
   },
   {
-   "id": 20,
+   "id": 21,
    "name": "¡Barrida! Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -1199,7 +1285,7 @@ window.VAL_DROPS = {
    "slug": "barrida-spray"
   },
   {
-   "id": 21,
+   "id": 22,
    "name": "Go Off Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1252,7 +1338,7 @@ window.VAL_DROPS = {
    "slug": "go-off-title"
   },
   {
-   "id": 22,
+   "id": 23,
    "name": "KAY/O Punch Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -1305,7 +1391,7 @@ window.VAL_DROPS = {
    "slug": "kay-o-punch-spray"
   },
   {
-   "id": 23,
+   "id": 24,
    "name": "^>.<^ Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1358,7 +1444,7 @@ window.VAL_DROPS = {
    "slug": "title"
   },
   {
-   "id": 24,
+   "id": 25,
    "name": "Melting Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1411,7 +1497,7 @@ window.VAL_DROPS = {
    "slug": "melting-title"
   },
   {
-   "id": 25,
+   "id": 26,
    "name": "Unnie Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1464,7 +1550,7 @@ window.VAL_DROPS = {
    "slug": "unnie-title"
   },
   {
-   "id": 26,
+   "id": 27,
    "name": "CLUUUTCH Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -1511,7 +1597,7 @@ window.VAL_DROPS = {
    "slug": "cluuutch-spray"
   },
   {
-   "id": 27,
+   "id": 28,
    "name": "CLUUUTCH Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1558,7 +1644,7 @@ window.VAL_DROPS = {
    "slug": "cluuutch-title"
   },
   {
-   "id": 28,
+   "id": 29,
    "name": "Oui Chef Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1611,7 +1697,7 @@ window.VAL_DROPS = {
    "slug": "oui-chef-title"
   },
   {
-   "id": 29,
+   "id": 30,
    "name": "Breadshot Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -1664,7 +1750,7 @@ window.VAL_DROPS = {
    "slug": "breadshot-spray"
   },
   {
-   "id": 30,
+   "id": 31,
    "name": "No Fly Zone Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -1717,7 +1803,7 @@ window.VAL_DROPS = {
    "slug": "no-fly-zone-card"
   },
   {
-   "id": 31,
+   "id": 32,
    "name": "Just Business Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -1813,7 +1899,7 @@ window.VAL_DROPS = {
    "slug": "just-business-spray"
   },
   {
-   "id": 32,
+   "id": 33,
    "name": "Ping Pong Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -1866,7 +1952,7 @@ window.VAL_DROPS = {
    "slug": "ping-pong-buddy"
   },
   {
-   "id": 33,
+   "id": 34,
    "name": "My Table, My Rules Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -1919,7 +2005,7 @@ window.VAL_DROPS = {
    "slug": "my-table-my-rules-card"
   },
   {
-   "id": 34,
+   "id": 35,
    "name": "Fam Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -1967,7 +2053,7 @@ window.VAL_DROPS = {
    "slug": "fam-title"
   },
   {
-   "id": 35,
+   "id": 36,
    "name": "Sorry, Bro! Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -2015,7 +2101,7 @@ window.VAL_DROPS = {
    "slug": "sorry-bro-spray"
   },
   {
-   "id": 36,
+   "id": 37,
    "name": "Crispy Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2063,7 +2149,7 @@ window.VAL_DROPS = {
    "slug": "crispy-title"
   },
   {
-   "id": 37,
+   "id": 38,
    "name": "TukTuk Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -2111,7 +2197,7 @@ window.VAL_DROPS = {
    "slug": "tuktuk-spray"
   },
   {
-   "id": 38,
+   "id": 39,
    "name": "Clutch Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -2221,7 +2307,7 @@ window.VAL_DROPS = {
    "slug": "clutch-spray"
   },
   {
-   "id": 39,
+   "id": 40,
    "name": "Polar Clutch Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2268,7 +2354,7 @@ window.VAL_DROPS = {
    "slug": "polar-clutch-title"
   },
   {
-   "id": 40,
+   "id": 41,
    "name": "Icebreaker Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -2315,7 +2401,7 @@ window.VAL_DROPS = {
    "slug": "icebreaker-spray"
   },
   {
-   "id": 41,
+   "id": 42,
    "name": "Frosty Freestyle Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -2362,7 +2448,7 @@ window.VAL_DROPS = {
    "slug": "frosty-freestyle-card"
   },
   {
-   "id": 42,
+   "id": 43,
    "name": "Horrors I've Seen Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -2409,7 +2495,7 @@ window.VAL_DROPS = {
    "slug": "horrors-i-ve-seen-card"
   },
   {
-   "id": 43,
+   "id": 44,
    "name": "From My Perspective Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -2456,7 +2542,7 @@ window.VAL_DROPS = {
    "slug": "from-my-perspective-card"
   },
   {
-   "id": 44,
+   "id": 45,
    "name": "Main Character Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2504,7 +2590,7 @@ window.VAL_DROPS = {
    "slug": "main-character-title"
   },
   {
-   "id": 45,
+   "id": 46,
    "name": "2024 Game Changers Championship Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -2552,7 +2638,7 @@ window.VAL_DROPS = {
    "slug": "2024-game-changers-championship-card"
   },
   {
-   "id": 46,
+   "id": 47,
    "name": "Ribbit Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2600,7 +2686,7 @@ window.VAL_DROPS = {
    "slug": "ribbit-title"
   },
   {
-   "id": 47,
+   "id": 48,
    "name": "I am her Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2648,7 +2734,7 @@ window.VAL_DROPS = {
    "slug": "i-am-her-title"
   },
   {
-   "id": 48,
+   "id": 49,
    "name": "13-0 Club Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2696,7 +2782,7 @@ window.VAL_DROPS = {
    "slug": "13-0-club-title"
   },
   {
-   "id": 49,
+   "id": 50,
    "name": "Queen Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2744,7 +2830,7 @@ window.VAL_DROPS = {
    "slug": "queen-title"
   },
   {
-   "id": 50,
+   "id": 51,
    "name": "Dan the Champ Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -2792,7 +2878,7 @@ window.VAL_DROPS = {
    "slug": "dan-the-champ-spray"
   },
   {
-   "id": 51,
+   "id": 52,
    "name": "Agents on Leave Seoul Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -2840,7 +2926,7 @@ window.VAL_DROPS = {
    "slug": "agents-on-leave-seoul-card"
   },
   {
-   "id": 52,
+   "id": 53,
    "name": "Jiāyóu Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2888,7 +2974,7 @@ window.VAL_DROPS = {
    "slug": "jiayou-title"
   },
   {
-   "id": 53,
+   "id": 54,
    "name": "Sheng Jian Bao Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -2936,7 +3022,7 @@ window.VAL_DROPS = {
    "slug": "sheng-jian-bao-buddy"
   },
   {
-   "id": 54,
+   "id": 55,
    "name": "Ñ Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -2984,7 +3070,7 @@ window.VAL_DROPS = {
    "slug": "n-title"
   },
   {
-   "id": 55,
+   "id": 56,
    "name": "VCT Push Up Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3032,7 +3118,7 @@ window.VAL_DROPS = {
    "slug": "vct-push-up-card"
   },
   {
-   "id": 56,
+   "id": 57,
    "name": "Louder Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3080,7 +3166,7 @@ window.VAL_DROPS = {
    "slug": "louder-title"
   },
   {
-   "id": 57,
+   "id": 58,
    "name": "Game Changers Trophy Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -3128,7 +3214,7 @@ window.VAL_DROPS = {
    "slug": "game-changers-trophy-buddy"
   },
   {
-   "id": 58,
+   "id": 59,
    "name": "Clutch Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3175,7 +3261,7 @@ window.VAL_DROPS = {
    "slug": "clutch-card"
   },
   {
-   "id": 59,
+   "id": 60,
    "name": "Lowrider Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3222,7 +3308,7 @@ window.VAL_DROPS = {
    "slug": "lowrider-title"
   },
   {
-   "id": 60,
+   "id": 61,
    "name": "Gekko Diff Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -3269,7 +3355,7 @@ window.VAL_DROPS = {
    "slug": "gekko-diff-spray"
   },
   {
-   "id": 61,
+   "id": 62,
    "name": "Champions 2023 Lowrider Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3316,7 +3402,7 @@ window.VAL_DROPS = {
    "slug": "champions-2023-lowrider-card"
   },
   {
-   "id": 62,
+   "id": 63,
    "name": "Unpredictable Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3364,7 +3450,7 @@ window.VAL_DROPS = {
    "slug": "unpredictable-title"
   },
   {
-   "id": 63,
+   "id": 64,
    "name": "Rank Up! // Masters Tokyo 2023 Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3412,7 +3498,7 @@ window.VAL_DROPS = {
    "slug": "rank-up-masters-tokyo-2023-card"
   },
   {
-   "id": 64,
+   "id": 65,
    "name": "Locked In Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3460,7 +3546,7 @@ window.VAL_DROPS = {
    "slug": "locked-in-title"
   },
   {
-   "id": 65,
+   "id": 66,
    "name": "VCT LOCK//IN Dad Hat Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -3508,7 +3594,7 @@ window.VAL_DROPS = {
    "slug": "vct-lock-in-dad-hat-buddy"
   },
   {
-   "id": 66,
+   "id": 67,
    "name": "Clutch Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3550,7 +3636,7 @@ window.VAL_DROPS = {
    "slug": "clutch-title"
   },
   {
-   "id": 67,
+   "id": 68,
    "name": "Game Changer Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3598,7 +3684,7 @@ window.VAL_DROPS = {
    "slug": "game-changer-title"
   },
   {
-   "id": 68,
+   "id": 69,
    "name": "2022 Game Changers Championship Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3646,7 +3732,7 @@ window.VAL_DROPS = {
    "slug": "2022-game-changers-championship-card"
   },
   {
-   "id": 69,
+   "id": 70,
    "name": "Shreddy Teddy Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -3688,7 +3774,7 @@ window.VAL_DROPS = {
    "slug": "shreddy-teddy-spray"
   },
   {
-   "id": 70,
+   "id": 71,
    "name": "Fire Title",
    "type": "Title",
    "category": "Broadcast Drops",
@@ -3736,7 +3822,7 @@ window.VAL_DROPS = {
    "slug": "fire-title"
   },
   {
-   "id": 71,
+   "id": 72,
    "name": "Champions 2022 Curse Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -3784,7 +3870,7 @@ window.VAL_DROPS = {
    "slug": "champions-2022-curse-spray"
   },
   {
-   "id": 72,
+   "id": 73,
    "name": "Champions 2022 Hero Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -3832,7 +3918,7 @@ window.VAL_DROPS = {
    "slug": "champions-2022-hero-card"
   },
   {
-   "id": 73,
+   "id": 74,
    "name": "VCT 2021 Spark Spray",
    "type": "Spray",
    "category": "Broadcast Drops",
@@ -3880,7 +3966,7 @@ window.VAL_DROPS = {
    "slug": "vct-2021-spark-spray"
   },
   {
-   "id": 74,
+   "id": 75,
    "name": "VCT 2021 Spark Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -3928,7 +4014,7 @@ window.VAL_DROPS = {
    "slug": "vct-2021-spark-buddy"
   },
   {
-   "id": 75,
+   "id": 76,
    "name": "Fishbones Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -3975,7 +4061,7 @@ window.VAL_DROPS = {
    "slug": "fishbones-buddy"
   },
   {
-   "id": 76,
+   "id": 77,
    "name": "High Top Heat Buddy",
    "type": "Gun Buddy",
    "category": "Broadcast Drops",
@@ -4017,7 +4103,7 @@ window.VAL_DROPS = {
    "slug": "high-top-heat-buddy"
   },
   {
-   "id": 77,
+   "id": 78,
    "name": "Showdown Watch Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -4059,7 +4145,7 @@ window.VAL_DROPS = {
    "slug": "showdown-watch-card"
   },
   {
-   "id": 78,
+   "id": 79,
    "name": "Beta Watch Card",
    "type": "Player Card",
    "category": "Broadcast Drops",
@@ -4148,7 +4234,7 @@ window.VAL_DROPS = {
    "slug": "beta-watch-card"
   },
   {
-   "id": 79,
+   "id": 80,
    "name": "Netter Treter Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4190,7 +4276,7 @@ window.VAL_DROPS = {
    "slug": "netter-treter-buddy"
   },
   {
-   "id": 80,
+   "id": 81,
    "name": "Pay Respects Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4232,7 +4318,7 @@ window.VAL_DROPS = {
    "slug": "pay-respects-buddy"
   },
   {
-   "id": 81,
+   "id": 82,
    "name": "Clip It Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4274,7 +4360,7 @@ window.VAL_DROPS = {
    "slug": "clip-it-spray"
   },
   {
-   "id": 82,
+   "id": 83,
    "name": "Zoomer Pop Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4316,7 +4402,7 @@ window.VAL_DROPS = {
    "slug": "zoomer-pop-buddy"
   },
   {
-   "id": 83,
+   "id": 84,
    "name": "Lovebyte Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4358,7 +4444,7 @@ window.VAL_DROPS = {
    "slug": "lovebyte-buddy"
   },
   {
-   "id": 84,
+   "id": 85,
    "name": "Hot Take Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4400,7 +4486,7 @@ window.VAL_DROPS = {
    "slug": "hot-take-buddy"
   },
   {
-   "id": 85,
+   "id": 86,
    "name": "200 IQ Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4442,7 +4528,7 @@ window.VAL_DROPS = {
    "slug": "200-iq-spray"
   },
   {
-   "id": 86,
+   "id": 87,
    "name": "Pity Party Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4484,7 +4570,7 @@ window.VAL_DROPS = {
    "slug": "pity-party-spray"
   },
   {
-   "id": 87,
+   "id": 88,
    "name": "Nice Smile Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4526,7 +4612,7 @@ window.VAL_DROPS = {
    "slug": "nice-smile-buddy"
   },
   {
-   "id": 88,
+   "id": 89,
    "name": "EP 2 // FORMATION Card",
    "type": "Player Card",
    "category": "Prime Gaming",
@@ -4568,7 +4654,7 @@ window.VAL_DROPS = {
    "slug": "ep-2-formation-card"
   },
   {
-   "id": 89,
+   "id": 90,
    "name": "Can't Teach That Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4610,7 +4696,7 @@ window.VAL_DROPS = {
    "slug": "can-t-teach-that-spray"
   },
   {
-   "id": 90,
+   "id": 91,
    "name": "Tower of Power Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4652,7 +4738,7 @@ window.VAL_DROPS = {
    "slug": "tower-of-power-buddy"
   },
   {
-   "id": 91,
+   "id": 92,
    "name": "Flames in my Veins Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4694,7 +4780,7 @@ window.VAL_DROPS = {
    "slug": "flames-in-my-veins-spray"
   },
   {
-   "id": 92,
+   "id": 93,
    "name": "Outta This World Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4736,7 +4822,7 @@ window.VAL_DROPS = {
    "slug": "outta-this-world-buddy"
   },
   {
-   "id": 93,
+   "id": 94,
    "name": "Arcane Jinx Card",
    "type": "Player Card",
    "category": "Prime Gaming",
@@ -4778,7 +4864,7 @@ window.VAL_DROPS = {
    "slug": "arcane-jinx-card"
   },
   {
-   "id": 94,
+   "id": 95,
    "name": "Bruno Coin Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4820,7 +4906,7 @@ window.VAL_DROPS = {
    "slug": "bruno-coin-spray"
   },
   {
-   "id": 95,
+   "id": 96,
    "name": "Wayfinder Shorty",
    "type": "Gun Skin",
    "category": "Prime Gaming",
@@ -4862,7 +4948,7 @@ window.VAL_DROPS = {
    "slug": "wayfinder-shorty"
   },
   {
-   "id": 96,
+   "id": 97,
    "name": "Dance of Luck Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -4904,7 +4990,7 @@ window.VAL_DROPS = {
    "slug": "dance-of-luck-buddy"
   },
   {
-   "id": 97,
+   "id": 98,
    "name": "Wayfinder Card",
    "type": "Player Card",
    "category": "Prime Gaming",
@@ -4946,7 +5032,7 @@ window.VAL_DROPS = {
    "slug": "wayfinder-card"
   },
   {
-   "id": 98,
+   "id": 99,
    "name": "Googly Moogly Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -4988,7 +5074,7 @@ window.VAL_DROPS = {
    "slug": "googly-moogly-spray"
   },
   {
-   "id": 99,
+   "id": 100,
    "name": "Prime Time Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -5030,7 +5116,7 @@ window.VAL_DROPS = {
    "slug": "prime-time-buddy"
   },
   {
-   "id": 100,
+   "id": 101,
    "name": "On The Case Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -5072,7 +5158,7 @@ window.VAL_DROPS = {
    "slug": "on-the-case-buddy"
   },
   {
-   "id": 101,
+   "id": 102,
    "name": "Eco or Ego Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -5114,7 +5200,7 @@ window.VAL_DROPS = {
    "slug": "eco-or-ego-spray"
   },
   {
-   "id": 102,
+   "id": 103,
    "name": "Up in Arms Card",
    "type": "Player Card",
    "category": "Prime Gaming",
@@ -5156,7 +5242,7 @@ window.VAL_DROPS = {
    "slug": "up-in-arms-card"
   },
   {
-   "id": 103,
+   "id": 104,
    "name": "Runnin' on Empty Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -5198,7 +5284,7 @@ window.VAL_DROPS = {
    "slug": "runnin-on-empty-spray"
   },
   {
-   "id": 104,
+   "id": 105,
    "name": "Ready to Roll Buddy",
    "type": "Gun Buddy",
    "category": "Prime Gaming",
@@ -5240,7 +5326,7 @@ window.VAL_DROPS = {
    "slug": "ready-to-roll-buddy"
   },
   {
-   "id": 105,
+   "id": 106,
    "name": "Sic' Em Spray",
    "type": "Spray",
    "category": "Prime Gaming",
@@ -5280,54 +5366,6 @@ window.VAL_DROPS = {
    "regions": [],
    "alsoFrom": [],
    "slug": "sic-em-spray"
-  },
-  {
-   "id": 106,
-   "name": "Slay Ride Buddy",
-   "type": "Gun Buddy",
-   "category": "Prime Gaming",
-   "group": "Prime Gaming Drops (2020–2024)",
-   "subgroup": null,
-   "groupNote": null,
-   "title": null,
-   "image": "img/Slay_Ride_Buddy.webp",
-   "imageLarge": "img/Slay_Ride_Buddy.webp",
-   "imageWide": null,
-   "details": [
-    [
-     {
-      "label": "Date",
-      "value": "December 2022"
-     }
-    ],
-    [
-     {
-      "label": "Date",
-      "value": "January 2023"
-     }
-    ]
-   ],
-   "period": {
-    "start": "2023-01-01",
-    "end": "2023-01-31"
-   },
-   "ongoing": null,
-   "maybeActive": false,
-   "unconfirmed": null,
-   "channels": null,
-   "sources": [
-    {
-     "url": "https://wiki.playvalorant.com/en-us/Prime_Gaming_Drops",
-     "label": "VALORANT Wiki: Prime Gaming Drops",
-     "official": false,
-     "wiki": true
-    }
-   ],
-   "firstSeen": null,
-   "codes": null,
-   "regions": [],
-   "alsoFrom": [],
-   "slug": "slay-ride-buddy"
   },
   {
    "id": 107,
