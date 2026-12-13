@@ -1,5 +1,6 @@
-// Posts newly added items, and items whose claim window opened since the last check,
-// to a Discord channel via webhook.
+// Posts newly added items, listed items that can be claimed again (or just got their
+// dates), and items whose claim window opened since the last check, to a Discord
+// channel via webhook.
 //
 // Usage: node scripts/notify-discord.mjs <old-items.js> <new-items.js> [--dry-run]
 //        node scripts/notify-discord.mjs --item <slug> <items.js> [--dry-run]   post one item as now claimable
@@ -63,17 +64,17 @@ const PREV = PREV_CHECK && !isNaN(PREV_CHECK) ? PREV_CHECK : null;
 // A window that started after the last check's day and is still open. Comparing with the
 // last check, not "starts today", means a skipped or late run doesn't lose the post.
 // Drops that end with an event's final have an exact time (period.endsAt) instead of a date.
-const notEnded = (p, today) => (p.endsAt ? NOW < new Date(p.endsAt) : !p.end || p.end >= today);
+const notEnded = (p, today, at = NOW) => (p.endsAt ? at < new Date(p.endsAt) : !p.end || p.end >= today);
 const opened = (i) => {
   const p = i.period;
   if (!PREV || !p?.start) return false;
   const today = dayIn(NOW, p.tz);
   return p.start > dayIn(PREV, p.tz) && p.start <= today && notEnded(p, today);
 };
-const claimable = (i) => {
+const claimable = (i, at = NOW) => {
   const p = i.period;
-  const today = dayIn(NOW, p?.tz);
-  if (p?.end && notEnded(p, today) && (!p.start || p.start <= today)) return true;
+  const today = dayIn(at, p?.tz);
+  if (p?.end && notEnded(p, today, at) && (!p.start || p.start <= today)) return true;
   return Boolean(p?.start && p.start > today) || Boolean(i.ongoing);
 };
 // China-exclusive items can't be claimed on other servers.
@@ -149,7 +150,8 @@ async function main() {
     await postItems([item], "out-of-game reward now claimable");
     return;
   }
-  const before = new Set((await loadItems(oldPath)).map(key));
+  const before = new Map();
+  for (const i of await loadItems(oldPath)) before.set(key(i), [...(before.get(key(i)) || []), i]);
   const items = await loadItems(newPath);
   if (FOLLOW && !before.size) {
     console.log(`First run: saved ${items.length} items. New ones will be posted from the next run.`);
@@ -167,17 +169,28 @@ async function main() {
   const added = fresh.filter((i) => claimable(i) && !chinaOnly(i) && !unconfirmed(i));
   console.log(`${fresh.length} new item(s), ${added.length} worth posting.`);
   for (const i of fresh.filter((i) => !added.includes(i))) console.log(`  skipped (${chinaOnly(i) ? "China only" : unconfirmed(i) ? "unconfirmed date" : i.period?.end ? `ended ${i.period.end}` : "not claimable now or soon"}): ${i.name}`);
-  // New items are posted as new, so don't post them twice.
-  const opening = items.filter((i) => opened(i) && before.has(key(i)) && !chinaOnly(i) && !unconfirmed(i));
+  // Items already listed but not claimable until this update, such as an old Prime Gaming
+  // buddy given out again as a Drop. One that was still claimable at the last check only
+  // had its dates edited (an extension, say), so it stays quiet.
+  const wasClaimable = (i) => claimable(i) || (PREV && claimable(i, PREV));
+  const revived = items.filter((i) => before.has(key(i)) && !before.get(key(i)).some(wasClaimable) && claimable(i) && !chinaOnly(i) && !unconfirmed(i));
+  // With no dates before, it isn't known to have been available, so don't call it returning.
+  const returning = revived.filter((i) => before.get(key(i)).some((o) => o.period));
+  const dated = revived.filter((i) => !returning.includes(i));
+  console.log(`${returning.length} returning item(s), ${dated.length} listed item(s) with new dates.`);
+  // Anything posted above isn't posted again as now claimable in the same run.
+  const opening = items.filter((i) => opened(i) && before.has(key(i)) && !revived.includes(i) && !chinaOnly(i) && !unconfirmed(i));
   console.log(PREV ? `${opening.length} item(s) claimable since ${PREV.toISOString()}.` : "PREV_CHECK not set; skipping now-claimable posts.");
 
   // On the first run there's nothing to compare with, so post one summary.
   await postItems(added, "new out-of-game reward", "new out-of-game rewards", !before.size);
+  await postItems(returning, "returning out-of-game reward", "returning out-of-game rewards");
+  await postItems(dated, "out-of-game reward now has dates", "out-of-game rewards now have dates");
   await postItems(opening, "out-of-game reward now claimable", "out-of-game rewards now claimable");
 
   if (FOLLOW) return; // the reminders below are for the maintainer only
 
-  const missing = [...added, ...opening].filter((i) => coStream(i) && !i.channels && !(i.period?.start > dayIn(NOW, i.period?.tz)));
+  const missing = [...added, ...revived, ...opening].filter((i) => coStream(i) && !i.channels && !(i.period?.start > dayIn(NOW, i.period?.tz)));
   if (missing.length) {
     await post({
       username: "VAL Drops",
@@ -188,7 +201,7 @@ async function main() {
   }
 
   // Event Drops (those with a venue time zone) without exact times end at midnight there.
-  const untimed = [...new Set([...added, ...opening].filter((i) => i.category === "Broadcast Drops" && i.period?.tz && !i.period.endsAt).map((i) => i.group))];
+  const untimed = [...new Set([...added, ...revived, ...opening].filter((i) => i.category === "Broadcast Drops" && i.period?.tz && !i.period.endsAt).map((i) => i.group))];
   if (untimed.length) {
     await post({
       username: "VAL Drops",
