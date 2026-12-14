@@ -1,5 +1,5 @@
 {
-  "_comment": "Out-of-game items not (yet) covered by the VALORANT Wiki. Every entry must cite an official source (Riot, VCT, or the partner's own page). 'file' is a VALORANT Wiki file name used for the image. Set 'ongoing' for offers without an end date so they show under Claimable now. 'regions' lists stated restrictions, e.g. {\"code\":\"EXCL\",\"label\":\"Not in some countries\"}. 'dates' adds a claim window the wiki doesn't give to an existing item (matched by type and name): 'period' {start, end} (end null if not known), or 'ongoing' {since, note}, plus the detail row shown on the card and the source(s) for it. Set 'unconfirmed' to a one-line reason when the date comes from leaks, game files or an estimate rather than an announcement: the site marks it and leaves it out of Recently added and Discord. 'channels' lists the channels a co-streamer Drop can be earned on (matched by type and name): 'platform' (\"twitch\"), 'logins', 'partial' true when the source names only some of them (Twitch's Drops page says \"including\"), and the source(s) in 'refs'. 'events' gives end times to Drops that end with an event's final (matched by group): 'official' is the tournament id in its valorantesports.com/en-US/tournament/<id> link. See scripts/event-times.mjs. 'codes' sets an expiry the wiki lists as unknown (matched by code): 'expires' in the wiki's date format, a one-line 'note' saying where the date comes from (shown on the item), and the source(s) in 'refs'. 'teams' fills in a Pro Play winner the wiki still lists as TBD (matched by tournament name), with the official result in 'refs'. 'details' adds a line to an existing item (matched by type and name), e.g. who a pro play title goes to, with its source in 'refs' (leave it empty when the line comes from the item's own wiki page, which is already cited).",
+  "_comment": "Out-of-game items not (yet) covered by the VALORANT Wiki. Every entry must cite an official source (Riot, VCT, or the partner's own page). 'file' is a VALORANT Wiki file name used for the image. Set 'ongoing' for offers without an end date so they show under Claimable now. 'regions' lists stated restrictions, e.g. {\"code\":\"EXCL\",\"label\":\"Not in some countries\"}. 'dates' adds a claim window the wiki doesn't give to an existing item (matched by type and name): 'period' {start, end} (end null if not known), or 'ongoing' {since, note}, plus the detail row shown on the card and the source(s) for it. Set 'unconfirmed' to a one-line reason when the date comes from leaks, game files or an estimate rather than an announcement: the site marks it and leaves it out of Recently added and Discord. 'channels' lists the channels a co-streamer Drop can be earned on (matched by type and name): 'platform' (\"twitch\"), 'logins', 'partial' true when the source names only some of them (Twitch's Drops page says \"including\"), and the source(s) in 'refs'. 'events' gives end times to Drops that end with an event's final (matched by group): 'official' is the tournament id in its valorantesports.com/en-US/tournament/<id> link. See scripts/event-times.mjs. 'codes' sets an expiry the wiki lists as unknown (matched by code): 'expires' in the wiki's date format, a one-line 'note' saying where the date comes from (shown on the item), and the source(s) in 'refs'. 'teams' fills in a Pro Play winner the wiki still lists as TBD (matched by tournament name), with the official result in 'refs'. 'details' adds a line to an existing item (matched by type and name), e.g. who a pro play title goes to, optionally only its listing in one 'category', with its source in 'refs' (leave it empty when the line comes from the item's own wiki page, which is already cited).",
   "items": [
     {
       "name": "Not Today Spray",
@@ -123,28 +123,27 @@
       }
     },
     {
-      "name": "Fresh Set Card",
+      "name": "Night Ride Card",
       "type": "Player Card",
-      "category": "Broadcast Drops",
-      "group": "Red Bull Home Ground 2026",
-      "file": "Fresh Set Card Large.png",
+      "category": "Code Redemption",
+      "group": "Code Redemption",
+      "file": "Night Ride Card Large.png",
       "details": [
         {
-          "label": "Eligible Dates",
-          "value": "December 10-13, 2026"
+          "label": "Code",
+          "value": "CC-NEVER-SLEEP-AGAIN"
         },
         {
-          "label": "Acquisition",
-          "value": "Watch 2 hours of Red Bull Home Ground 2026 on Twitch with Drops enabled."
+          "label": "Expiry Date",
+          "value": "January 21, 2027"
+        },
+        {
+          "label": "Note",
+          "value": "Riot's announcement gives no end date. The expiry is from the VALORANT Wiki."
         }
       ],
-      "period": {
-        "start": "2026-12-10",
-        "end": "2026-12-13"
-      },
       "refs": [
-        "https://www.twitch.tv/drops/campaigns",
-        "https://www.redbull.com/int-en/events/red-bull-home-ground"
+        "https://playvalorant.com/en-us/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card/"
       ]
     }
   ],
@@ -617,6 +616,31 @@
         "value": "Everyone present at a VCT Game Changers tournament: players, observers and broadcast talent. It doesn't need a win."
       },
       "refs": []
+    },
+    {
+      "name": "Fresh Set Card",
+      "type": "Player Card",
+      "category": "Broadcast Drops",
+      "detail": {
+        "label": "Acquisition",
+        "value": "Watch 2 hours of Red Bull Home Ground 2026 on Twitch with Drops enabled."
+      },
+      "refs": [
+        "https://www.redbull.com/int-en/events/red-bull-home-ground"
+      ]
+    },
+    {
+      "name": "Slay Ride Buddy",
+      "type": "Gun Buddy",
+      "category": "Broadcast Drops",
+      "detail": {
+        "label": "Acquisition",
+        "value": "Watch any tournament participant's Twitch stream for 30 minutes. The tournament starts at 1 PM PT."
+      },
+      "refs": [
+        "https://x.com/Valkyrae/status/2131847350708834496",
+        "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/"
+      ]
     }
   ]
 }

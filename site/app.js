@@ -189,6 +189,8 @@
       if (/shotcall/i.test(i.subgroup || "")) return "Make predictions with the Shotcall extension on the official VALORANT Twitch stream.";
       if (i.channels) return channelsHow(i.channels);
       if (/co-?stream/i.test(i.subgroup || "")) return "Watch eligible co-streamers on Twitch or Kick with your Riot account linked.";
+      // Creator events aren't on the official broadcast; their details say what to watch.
+      if (i.details.flat().some((d) => /^acquisition$/i.test(d.label))) return "Link your Riot account to the streaming platform first, then follow the steps below.";
       return "Link your Riot account to Twitch or Kick, then watch the official broadcast during the eligible dates.";
     }
     if (i.category === "PlayStation Plus") return "With PlayStation Plus, claim the VALORANT bundle in the PlayStation Store, then log in to VALORANT on PS5.";

@@ -12,6 +12,10 @@
 // table: that usually means the item just became obtainable (Night Ride Card moved
 // to Broadcast Drops), and once the build lists it there is no other signal.
 //
+// And it posts redemption codes ("CC-…") that appear anywhere on those pages but not on
+// the site. The build reads codes only from code tables, so it misses one in a footnote
+// (Night Ride Card's was in a reference).
+//
 // Leads are never published. Each one is posted once; ops/leads.json records them.
 // With no ops/leads.json yet, the first run records what's there and posts nothing.
 //
@@ -29,6 +33,7 @@ const DRY_RUN = process.argv.includes("--dry-run");
 const WEBHOOK = process.env.DISCORD_ADMIN_WEBHOOK_URL;
 // More than this in one run means the wiki changed its layout, not a wave of new rewards.
 const MAX_LEADS = 10;
+const CODE = /\bCC(?:-[A-Z0-9]+){2,}/g;
 
 // Sections whose items are earned in game. A section under one of these is skipped too.
 const IN_GAME = new Set([
@@ -61,8 +66,7 @@ function headingTree(text) {
 }
 
 // Rows on one type page that aren't in an in-game section.
-async function pageRows({ page, type }) {
-  const text = await wikitext(page);
+function pageRows({ page, type, text }) {
   const rows = [];
   for (const { path, body } of headingTree(text)) {
     if (path.some((t) => IN_GAME.has(t))) continue;
@@ -78,6 +82,19 @@ async function pageRows({ page, type }) {
   if (!rows.length) throw new Error(`No rows found on ${page}. The wiki may have changed its layout.`);
   return rows;
 }
+
+// Codes in the page's text, footnotes included, with the line each one is on.
+function pageCodes({ page, text }) {
+  return text.split("\n").flatMap((line) => [...new Set(line.match(CODE) || [])].map((code) => ({
+    id: `${page}|code|${code}`,
+    page,
+    code,
+    // Keep the footnote's words: clean() would drop the whole reference.
+    context: clean(line.replace(/<\/?ref[^>]*>/g, " ").replace(/^[|!]\s*/, "")),
+  })));
+}
+
+const describeCode = (c) => `• **${c.code}** on <${pageUrl(c.page)}>: ${c.context.length > 300 ? c.context.slice(0, 299) + "…" : c.context}`;
 
 const leadId = (r) => `${r.page}|${norm(r.section)}|${norm(r.name)}`;
 const UNOBTAINABLE = "unobtainable";
@@ -117,8 +134,10 @@ async function post(content) {
 
 async function main() {
   if (!itemsPath) throw new Error("Usage: find-leads.mjs <items.js> [--dry-run]");
-  const listed = new Set((await loadItems(itemsPath)).map((i) => key(i.type, i.name)));
-  const allRows = (await Promise.all(TYPE_PAGES.map(pageRows))).flat();
+  const items = await loadItems(itemsPath);
+  const listed = new Set(items.map((i) => key(i.type, i.name)));
+  const pages = await Promise.all(TYPE_PAGES.map(async (p) => ({ ...p, text: await wikitext(p.page) })));
+  const allRows = pages.flatMap(pageRows);
   const rows = allRows.filter((r) => !listed.has(key(r.type, r.name)));
 
   const state = await readFile(STATE, "utf8").then(JSON.parse).catch(() => null);
@@ -136,15 +155,23 @@ async function main() {
 
   const fresh = [...new Map(rows.filter((r) => !seen.has(leadId(r))).map((r) => [leadId(r), r])).values()];
   const moved = movedOut(seen, allRows, listed);
-  console.log(`${rows.length} wiki rows not on the site, ${fresh.length} new, ${moved.length} moved out of Unobtainable.`);
+  const onSite = new Set(JSON.stringify(items).match(CODE) || []);
+  const codes = [...new Map(pages.flatMap(pageCodes).filter((c) => !onSite.has(c.code) && !seen.has(c.id)).map((c) => [c.id, c])).values()];
+  console.log(`${rows.length} wiki rows not on the site, ${fresh.length} new, ${moved.length} moved out of Unobtainable, ${codes.length} new codes.`);
   for (const r of fresh) console.log("  " + describe(r));
   for (const m of moved) console.log("  " + describeMove(m));
-  if (!fresh.length && !moved.length) return;
+  for (const c of codes) console.log("  " + describeCode(c));
+  if (!fresh.length && !moved.length && !codes.length) return;
 
   // Many rows leaving Unobtainable at once means the wiki renamed or split the table.
   // Warn, and keep them recorded so the warning repeats until the script is fixed.
   const movedFlood = moved.length > MAX_LEADS;
   const parts = [];
+  // First, since a code can be redeemed right away and a long message gets cut at the end.
+  if (codes.length) {
+    parts.push("**Code on the wiki that the site doesn't list.** Check Riot's announcement, then add it to site/data/curated.json as a Code Redemption item.\n" +
+      codes.slice(0, 5).map(describeCode).join("\n") + (codes.length > 5 ? `\n…and ${codes.length - 5} more, in the run log.` : ""));
+  }
   if (movedFlood) {
     parts.push(`**${moved.length} Unobtainable rows disappeared at once.** The wiki probably renamed the table: check scripts/find-leads.mjs. First few:\n` +
       moved.slice(0, 5).map(describeMove).join("\n"));
@@ -169,7 +196,7 @@ async function main() {
   // A moved row is posted once: drop it from the record. If it goes back to
   // Unobtainable it's posted again as a new lead.
   const gone = new Set(movedFlood ? [] : moved.map((m) => m.id));
-  await save([...[...seen].filter((id) => !gone.has(id)), ...fresh.map(leadId)]);
+  await save([...[...seen].filter((id) => !gone.has(id)), ...fresh.map(leadId), ...codes.map((c) => c.id)]);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
