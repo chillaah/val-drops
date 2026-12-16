@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-13T12:23:49.179Z",
+ "generated": "2026-12-16T04:12:44.465Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -22,6 +22,10 @@ window.VAL_DROPS = {
      {
       "label": "Eligible Dates",
       "value": "December 16, 2026"
+     },
+     {
+      "label": "Acquisition",
+      "value": "Watch any tournament participant's Twitch stream for 30 minutes. The tournament starts at 1 PM PT."
      }
     ]
    ],
@@ -37,6 +41,11 @@ window.VAL_DROPS = {
     {
      "url": "https://x.com/Valkyrae/status/2131847350708834496",
      "label": "X @Valkyrae",
+     "official": false
+    },
+    {
+     "url": "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/",
+     "label": "strafe.com",
      "official": false
     },
     {
@@ -95,8 +104,8 @@ window.VAL_DROPS = {
    "id": 2,
    "name": "Night Ride Card",
    "type": "Player Card",
-   "category": "Broadcast Drops",
-   "group": "The Game Awards 2026",
+   "category": "Code Redemption",
+   "group": "Code Redemption",
    "subgroup": null,
    "groupNote": null,
    "title": null,
@@ -106,20 +115,33 @@ window.VAL_DROPS = {
    "details": [
     [
      {
-      "label": "Eligible Dates",
-      "value": "December 10, 2026"
+      "label": "Code",
+      "value": "CC-NEVER-SLEEP-AGAIN"
+     },
+     {
+      "label": "Expiry Date",
+      "value": "January 21, 2027"
+     },
+     {
+      "label": "Note",
+      "value": "Riot's announcement gives no end date. The expiry is from the VALORANT Wiki."
      }
     ]
    ],
    "period": {
-    "start": "2026-12-10",
-    "end": "2026-12-10"
+    "start": null,
+    "end": "2027-01-21"
    },
    "ongoing": null,
    "maybeActive": false,
    "unconfirmed": null,
    "channels": null,
    "sources": [
+    {
+     "url": "https://playvalorant.com/en-us/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card/",
+     "label": "PlayVALORANT.com",
+     "official": true
+    },
     {
      "url": "https://x.com/Twitch/status/2130785312360280347",
      "label": "X @Twitch",
@@ -133,9 +155,47 @@ window.VAL_DROPS = {
     }
    ],
    "firstSeen": "2026-12-09",
-   "codes": null,
+   "codes": [
+    {
+     "code": "CC-NEVER-SLEEP-AGAIN",
+     "expires": "2027-01-21",
+     "defunct": false
+    }
+   ],
    "regions": [],
-   "alsoFrom": [],
+   "alsoFrom": [
+    {
+     "category": "Broadcast Drops",
+     "group": "The Game Awards 2026",
+     "subgroup": null,
+     "details": [
+      [
+       {
+        "label": "Eligible Dates",
+        "value": "December 10, 2026"
+       }
+      ]
+     ],
+     "period": {
+      "start": "2026-12-10",
+      "end": "2026-12-10"
+     },
+     "regions": [],
+     "sources": [
+      {
+       "url": "https://x.com/Twitch/status/2130785312360280347",
+       "label": "X @Twitch",
+       "official": false
+      },
+      {
+       "url": "https://wiki.playvalorant.com/en-us/Broadcast_Drops",
+       "label": "VALORANT Wiki: Broadcast Drops",
+       "official": false,
+       "wiki": true
+      }
+     ]
+    }
+   ],
    "slug": "night-ride-card"
   },
   {
@@ -155,12 +215,6 @@ window.VAL_DROPS = {
      {
       "label": "Eligible Dates",
       "value": "December 10 - 13, 2026"
-     }
-    ],
-    [
-     {
-      "label": "Eligible Dates",
-      "value": "December 10-13, 2026"
      },
      {
       "label": "Acquisition",
@@ -190,13 +244,13 @@ window.VAL_DROPS = {
      "official": false
     },
     {
-     "url": "https://www.twitch.tv/drops/campaigns",
-     "label": "Twitch",
+     "url": "https://www.redbull.com/int-en/events/red-bull-home-ground",
+     "label": "redbull.com",
      "official": false
     },
     {
-     "url": "https://www.redbull.com/int-en/events/red-bull-home-ground",
-     "label": "redbull.com",
+     "url": "https://www.twitch.tv/drops/campaigns",
+     "label": "Twitch",
      "official": false
     },
     {
