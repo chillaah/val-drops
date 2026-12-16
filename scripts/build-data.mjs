@@ -920,7 +920,7 @@ async function main() {
   }
   // Extra lines for an item, e.g. who a pro play title goes to when the table doesn't say.
   for (const x of curated.details || []) {
-    const hits = raw.filter((it) => it.type === x.type && normName(it.name) === normName(x.name));
+    const hits = raw.filter((it) => it.type === x.type && normName(it.name) === normName(x.name) && (!x.category || it.category === x.category));
     if (!hits.length) console.warn(`  ! curated detail for ${x.name} matches no item`);
     for (const it of hits) {
       it.details = [...it.details, x.detail];
