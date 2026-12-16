@@ -580,6 +580,24 @@
       "refs": [
         "https://www.twitch.tv/drops/campaigns"
       ]
+    },
+    {
+      "name": "Slay Ride Buddy",
+      "type": "Gun Buddy",
+      "platform": "twitch",
+      "logins": [
+        "Valkyrae",
+        "jasontheween",
+        "Kyedae",
+        "iiTzTimmy",
+        "pokimane",
+        "tarik"
+      ],
+      "partial": true,
+      "refs": [
+        "https://www.twitch.tv/drops/campaigns/91bc58de-9758-4b7b-a0dd-b994e91e09c1",
+        "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/"
+      ]
     }
   ],
   "events": [
@@ -635,11 +653,12 @@
       "category": "Broadcast Drops",
       "detail": {
         "label": "Acquisition",
-        "value": "Watch any tournament participant's Twitch stream for 30 minutes. The tournament starts at 1 PM PT."
+        "value": "Watch any tournament participant's Twitch stream for 30 minutes before the campaign ends at 11:59 PM PT on December 16. The tournament starts at 1 PM PT."
       },
       "refs": [
         "https://x.com/Valkyrae/status/2131847350708834496",
-        "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/"
+        "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/",
+        "https://www.twitch.tv/drops/campaigns/91bc58de-9758-4b7b-a0dd-b994e91e09c1"
       ]
     }
   ]
