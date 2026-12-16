@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-16T04:44:06.184Z",
+ "generated": "2026-12-16T21:31:30.939Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
@@ -25,7 +25,7 @@ window.VAL_DROPS = {
      },
      {
       "label": "Acquisition",
-      "value": "Watch any tournament participant's Twitch stream for 30 minutes. The tournament starts at 1 PM PT."
+      "value": "Watch any tournament participant's Twitch stream for 30 minutes before the campaign ends at 11:59 PM PT on December 16. The tournament starts at 1 PM PT."
      }
     ]
    ],
@@ -36,7 +36,18 @@ window.VAL_DROPS = {
    "ongoing": null,
    "maybeActive": false,
    "unconfirmed": null,
-   "channels": null,
+   "channels": {
+    "platform": "twitch",
+    "logins": [
+     "Valkyrae",
+     "jasontheween",
+     "Kyedae",
+     "iiTzTimmy",
+     "pokimane",
+     "tarik"
+    ],
+    "partial": true
+   },
    "sources": [
     {
      "url": "https://x.com/Valkyrae/status/2131847350708834496",
@@ -46,6 +57,11 @@ window.VAL_DROPS = {
     {
      "url": "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/",
      "label": "strafe.com",
+     "official": false
+    },
+    {
+     "url": "https://www.twitch.tv/drops/campaigns/91bc58de-9758-4b7b-a0dd-b994e91e09c1",
+     "label": "Twitch",
      "official": false
     },
     {
@@ -89,6 +105,16 @@ window.VAL_DROPS = {
      },
      "regions": [],
      "sources": [
+      {
+       "url": "https://www.twitch.tv/drops/campaigns/91bc58de-9758-4b7b-a0dd-b994e91e09c1",
+       "label": "Twitch",
+       "official": false
+      },
+      {
+       "url": "https://www.strafe.com/news/read/valkyrae-and-abe-unveil-valorant-tournament-with-in-game-drops/",
+       "label": "strafe.com",
+       "official": false
+      },
       {
        "url": "https://wiki.playvalorant.com/en-us/Prime_Gaming_Drops",
        "label": "VALORANT Wiki: Prime Gaming Drops",
