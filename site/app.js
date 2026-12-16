@@ -134,22 +134,71 @@
     return null;
   }
 
+  // Wiki dates have no time of day, so a window opens at midnight on its start date in the
+  // item's zone (Pacific unless the event gives its venue's) and closes at the next midnight
+  // after its end date. Find that instant by shifting UTC midnight by the zone's offset;
+  // twice, in case a DST change falls in between.
+  const midnightIn = (s, tz = "America/Los_Angeles") => {
+    const day = Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
+    let t = day;
+    for (let k = 0; k < 2; k++) {
+      const p = Object.fromEntries(fmt.formatToParts(t).map((x) => [x.type, x.value]));
+      t += day - Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute);
+    }
+    return t;
+  };
+  const nextDay = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + 1)).toISOString().slice(0, 10);
+  const opensAt = (i) => midnightIn(i.period.start, i.period.tz);
+  const closesAt = (i) => (i.period.endsAt ? Date.parse(i.period.endsAt) : midnightIn(nextDay(i.period.end), i.period.tz));
+
+  // Labels count to those instants in the visitor's own time zone, like the Next Drop
+  // countdown. Counting Pacific calendar days said "Starts Tomorrow · Dec 16" in Asia
+  // while the countdown showed a few hours to go.
+  const localDate = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const localTime = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const localDays = (t) => {
+    const a = new Date(t), b = new Date(NOW);
+    return Math.round((new Date(a.getFullYear(), a.getMonth(), a.getDate()) - new Date(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5);
+  };
+  // The day of an opening or closing instant, with the time when it isn't midnight here:
+  // a Pacific end date closes in Asia the next afternoon ("Dec 21, 1:30 PM", not "Dec 21").
+  const localWhen = (t, { closing = false } = {}) => {
+    const d = new Date(t);
+    if (d.getHours() || d.getMinutes()) return `${localDate(t)}, ${localTime(t)}`;
+    return localDate(closing ? t - 1 : t);
+  };
+  // Under a day away, the badge is a live countdown (see countdown() and tickCountdowns()).
+  const SOON = 864e5;
+  const soon = (i) => {
+    const st = status(i);
+    if (st === "upcoming" && opensAt(i) - NOW < SOON) return { verb: "Opens", t: opensAt(i) };
+    // Event ends are estimates, so they keep "Ends About <time>".
+    if (st === "active" && i.period && !i.period.endsAt && isOpen(i.period, todayOf(i)) && closesAt(i) - NOW < SOON) return { verb: "Ends", t: closesAt(i) };
+    return null;
+  };
+
   function statusLabel(i) {
     const st = status(i);
     const today = todayOf(i);
+    const s = soon(i);
+    if (s) return `${countdown(s.t, s.verb)} · ${localTime(s.t)}`;
     if (st === "active" && i.period && isOpen(i.period, today)) {
       // An estimate (final + game time + grace), so round to the quarter hour.
       if (i.period.endsAt && Date.parse(i.period.endsAt) - NOW < 864e5) {
         const at = new Date(Math.round(Date.parse(i.period.endsAt) / 9e5) * 9e5);
-        return `Ends About ${at.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+        return `Ends About ${localTime(at)}`;
       }
-      const n = daysFrom(i.period.end, today);
-      return n === 0 ? "Ends Today" : n === 1 ? "Ends Tomorrow" : `Ends in ${n} Days · ${fmtDay(i.period.end)}`;
+      // The last day it can be claimed, in the visitor's zone.
+      const last = closesAt(i) - 1;
+      const n = localDays(last);
+      return n <= 0 ? "Ends Today" : n === 1 ? `Ends Tomorrow · ${localTime(last + 1)}` : `Ends in ${n} Days · ${localWhen(last + 1, { closing: true })}`;
     }
     if (st === "active") return "Available Now · No End Date";
     if (st === "upcoming") {
-      const n = daysFrom(i.period.start, today);
-      return n === 1 ? `Starts Tomorrow · ${fmtDay(i.period.start)}` : `Starts in ${n} Days · ${fmtDay(i.period.start)}`;
+      const t = opensAt(i);
+      const n = localDays(t);
+      return n <= 1 ? `Starts Tomorrow · ${localTime(t)}` : `Starts in ${n} Days · ${localWhen(t)}`;
     }
     if (st === "maybe") return "Code May Still Work";
     return null;
@@ -256,7 +305,11 @@
     const st = status(i);
     const label = statusLabel(i);
     const allExpired = i.codes && i.codes.every(codeExpired);
-    return (label ? `<span class="status ${st}">${badgeText(label)}</span>` : "") +
+    // A countdown's text is ticked in place; the rest of the label stays as rendered.
+    const s = soon(i);
+    if (s) startTicking();
+    const text = !label ? "" : s ? badgeText(label).replace(esc(countdown(s.t, s.verb)), `<b data-until="${s.t}" data-verb="${s.verb}">$&</b>`) : badgeText(label);
+    return (label ? `<span class="status ${st}">${text}</span>` : "") +
       (allExpired ? `<span class="status expired">Expired</span>` : "") +
       (i.unconfirmed ? `<span class="status unconfirmed" title="${esc(i.unconfirmed)}">Unconfirmed Date</span>` : "") +
       (isRecent(i) ? `<span class="added">${badgeText(`${known ? "New Since Last Visit" : "New"} · Added ${fmtDay(i.firstSeen)}`)}</span>` : "");
@@ -547,36 +600,23 @@
     return html + `</section>`;
   }
 
-  // ---------- next drop countdown ----------
-  // Wiki dates have no time of day, so a window "opens" at midnight on its start date in the
-  // item's zone (Pacific unless the event gives its venue's). Find that instant by shifting UTC
-  // midnight by the zone's offset; twice, in case a DST change falls in between.
-  const opensAt = (i) => {
-    const tz = i.period.tz || "America/Los_Angeles";
-    const day = Date.UTC(+i.period.start.slice(0, 4), +i.period.start.slice(5, 7) - 1, +i.period.start.slice(8, 10));
-    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
-    let t = day;
-    for (let k = 0; k < 2; k++) {
-      const p = Object.fromEntries(fmt.formatToParts(t).map((x) => [x.type, x.value]));
-      t += day - Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute);
-    }
-    return t;
-  };
-  const opensIn = (t) => {
+  // ---------- countdowns ----------
+  function countdown(t, verb = "Opens") {
     const m = Math.ceil((t - Date.now()) / 6e4);
-    if (m <= 0) return "Opening Now";
+    if (m <= 0) return verb === "Opens" ? "Opening Now" : "Ending Now";
     const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
-    return `Opens in ${d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`}`;
-  };
+    return `${verb} in ${d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`}`;
+  }
 
-  // Ticks only the countdown text; stops once the block is gone (filtered out) or it hits zero.
+  // Ticks only the countdown text (Next Drop and badges under a day away); stops once none
+  // are left on the page or all have hit zero.
   let ndTimer = null;
   const ndTick = () => {
-    const el = document.querySelector(".next-drop [data-opens]");
-    if (!el) { clearInterval(ndTimer); ndTimer = null; return; }
-    el.textContent = opensIn(+el.dataset.opens);
-    if (+el.dataset.opens <= Date.now()) { clearInterval(ndTimer); ndTimer = null; }
+    const els = [...document.querySelectorAll("[data-until]")].filter((el) => +el.dataset.until > Date.now() - 6e4);
+    for (const el of els) el.textContent = countdown(+el.dataset.until, el.dataset.verb);
+    if (!els.length) { clearInterval(ndTimer); ndTimer = null; }
   };
+  const startTicking = () => { if (!ndTimer) ndTimer = setInterval(ndTick, 30e3); };
 
   // The soonest upcoming reward window, with everything from the same event opening that day.
   function nextDropBlock(visible) {
@@ -590,11 +630,11 @@
       : names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
     const t = opensAt(first);
     const local = new Date(t).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-    if (!ndTimer) ndTimer = setInterval(ndTick, 30e3);
+    startTicking();
     return `<button type="button" class="next-drop" data-slug="${esc(first.slug)}">
       <span class="nd-label"><span class="nd-dot" aria-hidden="true"></span>Next Drop</span>
       <span class="nd-main"><span class="nd-event">${esc(first.group)}</span><span class="nd-what">${esc(what)}</span></span>
-      <span class="nd-when"><b data-opens="${t}">${opensIn(t)}</b><time datetime="${esc(first.period.start)}" title="${esc(local)} your time">${fmtDay(first.period.start)}${first.unconfirmed ? " · unconfirmed" : ""}</time></span>
+      <span class="nd-when"><b data-until="${t}" data-verb="Opens">${countdown(t)}</b><time datetime="${esc(first.period.start)}" title="${esc(local)} your time">${localDate(t)}${first.unconfirmed ? " · unconfirmed" : ""}</time></span>
     </button>`;
   }
 
