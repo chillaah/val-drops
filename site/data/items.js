@@ -1,5 +1,5 @@
 window.VAL_DROPS = {
- "generated": "2026-12-16T04:12:44.465Z",
+ "generated": "2026-12-16T04:44:06.184Z",
  "primarySource": {
   "label": "VALORANT Wiki",
   "url": "https://wiki.playvalorant.com/en-us/"
