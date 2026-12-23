@@ -7,11 +7,8 @@
 ```
  every 6 hours      ┌───────────────────────┐   data-only commit   ┌────────────┐
  (cron) ──────────▶ │ update-data workflow  │ ───────────────────▶ │ production │ ──▶ GitHub Pages
-                    │ scrape → check → save │                      └─────┬──────┘
-                    └───────────────────────┘                            │ merged back
-                                                                   ┌─────▼───────┐
-                                                                   │ development │
-                                                                   └─────────────┘
+                    │ scrape → check → save │                      └────────────┘
+                    └───────────────────────┘
 ```
 
 Each run:
@@ -20,7 +17,7 @@ Each run:
 2. Checks the result. The scraper fails if a wiki page it reads suddenly yields no items (a renamed or restructured page), and `scripts/check-data.mjs` requires at least 200 items, no more than a 10% drop from the previous run, required fields and unique slugs. **If a wiki change breaks the scraper, the run fails and the live site keeps its last good data.**
    It also holds back the kinds of edit a wiki vandal would make: a changed code on an existing item, or a link to a site the data has never linked before. Check those on the wiki, then rerun **Update data** with **approve** ticked to publish them.
 3. Commits to `production` only if something changed, which redeploys the site.
-4. Posts new items, listed items that are claimable again, and items whose claim window opened since the last successful run, to Discord, then merges `production` back into `development`.
+4. Posts new items, listed items that are claimable again, and items whose claim window opened since the last successful run, to Discord.
 
 Before committing, it also looks for leads: items the site doesn't cover yet. See [Leads](#leads).
 
@@ -98,21 +95,18 @@ Not a developer? [Open an issue](https://github.com/chillaah/val-drops/issues/ne
 
 1. Add an entry to [`site/data/curated.json`](../site/data/curated.json) with `name`, `type`, `category`, `group`, `file` (the wiki image file name) and `refs` (official links).
 2. Run `npm run build` and check the result locally.
-3. Open a pull request into `development`.
+3. Open a pull request into `production`.
 
 ## Releases and workflows
 
-| Branch | Purpose |
-|---|---|
-| `development` | Default branch. All work and pull requests go here. |
-| `production` | The live site. Every push deploys to GitHub Pages. The data bot commits new items here and merges them back into `development`. |
+`production` is the default and only long-lived branch, and it's the live site: every push deploys to GitHub Pages, and the data bot commits new items straight to it.
 
-**To release,** open a pull request from `development` into `production` and merge it.
+**To release a change,** branch from `production`, open a pull request back into it and merge once CI passes. Merging publishes it.
 
 | Workflow | Runs | What it does |
 |---|---|---|
-| [CI](../.github/workflows/ci.yml) | Pushes to `development`, pull requests | Syntax-checks the scripts, runs the scraper and the data check, and confirms the site files exist. Commits nothing. |
-| [Update data](../.github/workflows/update-data.yml) | Every 6 hours (plus the [backup scheduler](scheduler.md) when GitHub misses a run), or manually | Scrapes, checks and commits new data to `production`, posts to Discord, merges back into `development`. Run it manually with **approve** to publish changes the check held for review. |
+| [CI](../.github/workflows/ci.yml) | Pushes to `production`, pull requests | Syntax-checks the scripts, runs the scraper and the data check, and confirms the site files exist. Commits nothing. |
+| [Update data](../.github/workflows/update-data.yml) | Every 6 hours (plus the [backup scheduler](scheduler.md) when GitHub misses a run), or manually | Scrapes, checks and commits new data to `production`, then posts to Discord. Run it manually with **approve** to publish changes the check held for review. |
 | [Deploy](../.github/workflows/deploy.yml) | Pushes to `production`, or manually | Generates the item share pages (`i/<slug>/`) and publishes the site to GitHub Pages. |
 | [Discord test](../.github/workflows/discord-test.yml) | Manually | Shows which channel the webhook posts to and can send one test message. |
 | [Discord alerts for other servers](../.github/workflows/discord-follow.yml) | Called from other people's repos | Posts new items from the live `data/items.json` to their own Discord channel. See [Get alerts in your Discord server](discord-alerts.md). |
