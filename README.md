@@ -51,7 +51,7 @@ More: [features, data and sources](docs/data.md) · [development, pipeline and w
 
 ## Contributing
 
-Missing an item? [Open an issue](https://github.com/chillaah/val-drops/issues/new/choose) with its name and a link. Code changes go in pull requests to `development`; see [docs/development.md](docs/development.md).
+Missing an item? [Open an issue](https://github.com/chillaah/val-drops/issues/new/choose) with its name and a link. Code changes go in pull requests to `production`; see [docs/development.md](docs/development.md).
 
 ## License
 

@@ -3,9 +3,9 @@ name: CI
 # Checks that the scraper still parses the wiki. Doesn't commit anything.
 on:
   push:
-    branches: [development]
+    branches: [production]
   pull_request:
-    branches: [development, production]
+    branches: [production]
 
 permissions:
   contents: read

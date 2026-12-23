@@ -7,7 +7,7 @@ const NOW = Date.parse("2026-12-03T04:23:00Z");
 const env = {
   REPO: "owner/repo",
   WORKFLOW: "update-data.yml",
-  REF: "development",
+  REF: "production",
   SITE_DATA_URL: "https://example.test/data/items.js",
   GITHUB_TOKEN: "t",
   DISCORD_WEBHOOK_URL: "https://discord.test/hook",
@@ -43,7 +43,7 @@ const cases = [
   }],
   ["one run missed (7.5h): dispatch, no alert", { site: 7.5 }, (r, c) => {
     assert.equal(r.dispatched, true);
-    assert.deepEqual(JSON.parse(c.find((x) => x.url.endsWith("/dispatches")).body), { ref: "development" });
+    assert.deepEqual(JSON.parse(c.find((x) => x.url.endsWith("/dispatches")).body), { ref: "production" });
     assert.equal(r.alerted, false);
   }],
   ["overdue but a run started 30 min ago: wait", { site: 8, run: 0.5 }, (r) => {

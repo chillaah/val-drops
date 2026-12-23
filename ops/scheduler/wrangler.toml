@@ -17,7 +17,7 @@ crons = ["23 * * * *"]
 [vars]
 REPO = "chillaah/val-drops"
 WORKFLOW = "update-data.yml"
-REF = "development"
+REF = "production"
 SITE_DATA_URL = "https://chillaah.github.io/val-drops/data/items.js"
 
 [observability]
