@@ -54,8 +54,8 @@ jobs:
           node -e '
             global.window = {};
             require("./site/data/items.js");
-            const d = window.VALDROPS;
+            const d = window.valdrops;
             d.items = d.items.slice(1);
-            require("fs").writeFileSync(process.argv[1], "window.VALDROPS = " + JSON.stringify(d) + ";\n");
+            require("fs").writeFileSync(process.argv[1], "window.valdrops = " + JSON.stringify(d) + ";\n");
           ' "$RUNNER_TEMP/old.js"
           node scripts/notify-discord.mjs "$RUNNER_TEMP/old.js" site/data/items.js

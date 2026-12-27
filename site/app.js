@@ -1,5 +1,5 @@
 (() => {
-  const { items, generated, checked } = window.VALDROPS;
+  const { items, generated, checked } = window.valdrops;
 
   const CATEGORIES = [
     ["Broadcast Drops", "Rewards for watching official VCT broadcasts, co-streams and partner streams with a linked Riot account (Twitch and Kick Drops, Shotcall extension)."],

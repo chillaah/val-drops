@@ -45,7 +45,7 @@ export async function writePublicJson(data) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const src = await readFile(path.join(ROOT, "data/items.js"), "utf8");
-  const data = JSON.parse(src.replace(/^window\.VALDROPS = /, "").replace(/;\s*$/, ""));
+  const data = JSON.parse(src.replace(/^window\.valdrops = /, "").replace(/;\s*$/, ""));
   await writePublicJson(data);
   console.log(`Wrote data/items.json (${data.items.length} items)`);
 }

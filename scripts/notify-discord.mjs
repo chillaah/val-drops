@@ -43,7 +43,7 @@ const COLOR = 0x7c3aed; // brand violet
 async function loadItems(file) {
   try {
     const src = await readFile(file, "utf8");
-    return JSON.parse(src.replace(/^window\.VALDROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
+    return JSON.parse(src.replace(/^window\.valdrops\s*=\s*/, "").replace(/;\s*$/, "")).items;
   } catch (e) {
     if (e.code === "ENOENT") return [];
     throw e;

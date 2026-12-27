@@ -21,7 +21,7 @@ function fake({ site, run = 10, dispatchStatus = 204 }) {
     if (String(url).startsWith(env.SITE_DATA_URL)) {
       if (site === null) return new Response("", { status: 503 });
       const checked = new Date(NOW - site * HOUR).toISOString().replace(/\.\d+Z$/, "Z");
-      return new Response(`window.VALDROPS = {\n "checked": "${checked}",\n "generated": "2026-11-29T06:00:11.767Z",\n`);
+      return new Response(`window.valdrops = {\n "checked": "${checked}",\n "generated": "2026-11-29T06:00:11.767Z",\n`);
     }
     if (String(url).endsWith("/runs?per_page=1")) {
       const created_at = new Date(NOW - run * HOUR).toISOString();

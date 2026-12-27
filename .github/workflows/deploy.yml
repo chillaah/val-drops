@@ -60,7 +60,7 @@ jobs:
             echo "Keeping live check time $CHECKED"
           fi
           [[ "$CHECKED" =~ ^$iso$ ]] || { echo "::error::Bad check time: $CHECKED"; exit 1; }
-          sed -i -E "s/^window\.VALDROPS = \{$/&\n \"checked\": \"$CHECKED\",/" _site/data/items.js
+          sed -i -E "s/^window\.valdrops = \{$/&\n \"checked\": \"$CHECKED\",/" _site/data/items.js
       - name: Version asset links
         # Browsers cache files for 10 minutes; a content hash in each link makes them
         # fetch a changed file right after a deploy and keep using an unchanged one.

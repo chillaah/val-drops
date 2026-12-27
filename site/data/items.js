@@ -1,4 +1,4 @@
-window.VALDROPS = {
+window.valdrops = {
  "generated": "2026-12-16T21:31:30.939Z",
  "primarySource": {
   "label": "VALORANT Wiki",
