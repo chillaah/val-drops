@@ -820,7 +820,7 @@ function mergeDuplicates(items) {
 async function loadPrevious() {
   try {
     const src = await readFile(path.join(ROOT, "data/items.js"), "utf8");
-    return JSON.parse(src.replace(/^window\.VAL_DROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
+    return JSON.parse(src.replace(/^window\.VALDROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
     return [];
@@ -1047,7 +1047,7 @@ async function main() {
     items: mergeDuplicates(items),
   };
   if (!SKIP_IMAGES) await pruneImages(out.items);
-  await writeFile(path.join(ROOT, "data/items.js"), "window.VAL_DROPS = " + JSON.stringify(out, null, 1) + ";\n");
+  await writeFile(path.join(ROOT, "data/items.js"), "window.VALDROPS = " + JSON.stringify(out, null, 1) + ";\n");
   await writePublicJson(out);
   const counts = out.items.reduce((a, i) => ((a[i.category] = (a[i.category] || 0) + 1), a), {});
   console.log(`Wrote ${out.items.length} items (${items.length - out.items.length} duplicates merged)`, counts);

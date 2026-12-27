@@ -16,7 +16,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 async function main() {
   const src = await readFile(path.join(ROOT, "data/items.js"), "utf8");
-  const { items } = JSON.parse(src.replace(/^window\.VAL_DROPS\s*=\s*/, "").replace(/;\s*$/, ""));
+  const { items } = JSON.parse(src.replace(/^window\.VALDROPS\s*=\s*/, "").replace(/;\s*$/, ""));
 
   // Categories in the order they first appear in the data.
   const byCat = new Map();

@@ -1,6 +1,6 @@
 <div align="center">
 
-# val drops
+# valdrops
 
 **Every VALORANT title, card, buddy and spray you can't buy in the store, and which ones you can still claim right now.**
 
@@ -12,7 +12,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.webp">
-  <img src="docs/images/screenshot-light.webp" alt="val drops home page: freshness stats, filters and the Claimable Now section split into free and paid rewards" width="800">
+  <img src="docs/images/screenshot-light.webp" alt="valdrops home page: freshness stats, filters and the Claimable Now section split into free and paid rewards" width="800">
 </picture>
 
 </div>
@@ -28,7 +28,7 @@
 - **Free JSON API** and **Discord alerts** for your own server.
 
 <div align="center">
-<img src="docs/images/demo.gif" alt="val drops in use: scrolling to Claimable Now, opening a reward, copying its code, adding it to a calendar, marking it as claimed, hiding claimed rewards, and searching" width="800">
+<img src="docs/images/demo.gif" alt="valdrops in use: scrolling to Claimable Now, opening a reward, copying its code, adding it to a calendar, marking it as claimed, hiding claimed rewards, and searching" width="800">
 </div>
 
 ## Use the data
@@ -57,4 +57,4 @@ Missing an item? [Open an issue](https://github.com/chillaah/val-drops/issues/ne
 
 Code is [MIT](LICENSE) ([NOTICE](NOTICE) says what that covers). Item data comes from the VALORANT Wiki under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Fonts are Geist and Geist Mono under the [SIL Open Font License](site/assets/fonts/OFL.txt).
 
-val drops was created under Riot Games' ["Legal Jibber Jabber"](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
+valdrops was created under Riot Games' ["Legal Jibber Jabber"](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.

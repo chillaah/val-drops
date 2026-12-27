@@ -1,5 +1,5 @@
 (() => {
-  const { items, generated, checked } = window.VAL_DROPS;
+  const { items, generated, checked } = window.VALDROPS;
 
   const CATEGORIES = [
     ["Broadcast Drops", "Rewards for watching official VCT broadcasts, co-streams and partner streams with a linked Riot account (Twitch and Kick Drops, Shotcall extension)."],
@@ -484,7 +484,7 @@
     // picking anything rejects the promise; that's not an error.
     // Shared links are the bare share page: no search or sort from this visit.
     const link = new URL(`i/${encodeURIComponent(slug)}/`, ROOT).href;
-    if ($("#share")) $("#share").onclick = () => navigator.share({ title: `${i.name} · val drops`, url: link }).catch(() => {});
+    if ($("#share")) $("#share").onclick = () => navigator.share({ title: `${i.name} · valdrops`, url: link }).catch(() => {});
     $("#copy-link").onclick = async (e) => {
       e.target.textContent = (await copyText(link)) ? "Link Copied" : "Copy Failed";
     };
@@ -492,7 +492,7 @@
     // Arrived as ?item=<slug> (from a share page or an old link): show the share address instead.
     else if (new URLSearchParams(location.search).get("item") === slug) history.replaceState(null, "", itemUrl(slug));
     trackItem(slug, i.name);
-    document.title = `${i.name} · val drops`;
+    document.title = `${i.name} · valdrops`;
     // Focus the dialog, not ×: a deep link would otherwise open with a focus ring on it.
     if (!dlg.open) { dlg.showModal(); dlg.focus(); }
     $("#item-body").scrollTop = 0;

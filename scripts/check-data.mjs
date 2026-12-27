@@ -20,7 +20,7 @@ const REQUIRED = ["name", "type", "category", "group", "slug"];
 
 async function loadItems(file) {
   const src = await readFile(file, "utf8");
-  return JSON.parse(src.replace(/^window\.VAL_DROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
+  return JSON.parse(src.replace(/^window\.VALDROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
 }
 
 // ids shift between builds and the wiki moves items between sections, so match on type + name.

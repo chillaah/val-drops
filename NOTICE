@@ -1,4 +1,4 @@
-val drops
+valdrops
 
 The MIT license in LICENSE covers the source code only (scripts/, .github/, and the
 site's HTML, JavaScript and CSS in site/). Item data in site/data/ is derived from the VALORANT Wiki

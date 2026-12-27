@@ -66,7 +66,7 @@ site/                            everything that's published to GitHub Pages, an
   robots.txt, sitemap.xml          for search engines
   assets/                          favicon, touch and app icons, og.png preview image, no-JS stylesheet
   assets/fonts/                    self-hosted Geist and Geist Mono (SIL OFL, see OFL.txt)
-  data/items.js                    generated item data (window.VAL_DROPS)
+  data/items.js                    generated item data (window.VALDROPS)
   data/items.json                  the same data as public JSON (see docs/data.md)
   data/curated.json                hand-added items the wiki doesn't have yet
   data/alerts.json                 pause switch for other servers' Discord alerts

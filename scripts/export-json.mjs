@@ -24,7 +24,7 @@ export function toPublicJson(data) {
     license: {
       data: "CC BY-SA 3.0 (item text from the VALORANT Wiki)",
       url: "https://creativecommons.org/licenses/by-sa/3.0/",
-      attribution: "VALORANT Wiki (wiki.playvalorant.com) via val drops (chillaah.github.io/val-drops)",
+      attribution: "VALORANT Wiki (wiki.playvalorant.com) via valdrops (chillaah.github.io/val-drops)",
       note: "Fan project, not affiliated with or endorsed by Riot Games. VALORANT names and images are property of Riot Games, Inc.",
     },
     primarySource: data.primarySource,
@@ -45,7 +45,7 @@ export async function writePublicJson(data) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const src = await readFile(path.join(ROOT, "data/items.js"), "utf8");
-  const data = JSON.parse(src.replace(/^window\.VAL_DROPS = /, "").replace(/;\s*$/, ""));
+  const data = JSON.parse(src.replace(/^window\.VALDROPS = /, "").replace(/;\s*$/, ""));
   await writePublicJson(data);
   console.log(`Wrote data/items.json (${data.items.length} items)`);
 }

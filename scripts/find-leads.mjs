@@ -49,7 +49,7 @@ const key = (type, name) => type + "§" + norm(name.replace(/\s+(spray|buddy|car
 
 async function loadItems(file) {
   const src = await readFile(file, "utf8");
-  return JSON.parse(src.replace(/^window\.VAL_DROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
+  return JSON.parse(src.replace(/^window\.VALDROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
 }
 
 // Every heading with the path of headings above it and its own text (up to the next heading).
@@ -127,7 +127,7 @@ async function post(content) {
   const res = await fetch(WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username: "val drops", content, allowed_mentions: { parse: [] } }),
+    body: JSON.stringify({ username: "valdrops", content, allowed_mentions: { parse: [] } }),
   });
   if (!res.ok) throw new Error(`Discord webhook failed: ${res.status} ${await res.text()}`);
 }
