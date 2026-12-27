@@ -24,7 +24,7 @@ export function toPublicJson(data) {
     license: {
       data: "CC BY-SA 3.0 (item text from the VALORANT Wiki)",
       url: "https://creativecommons.org/licenses/by-sa/3.0/",
-      attribution: "VALORANT Wiki (wiki.playvalorant.com) via VAL DROPS (chillaah.github.io/val-drops)",
+      attribution: "VALORANT Wiki (wiki.playvalorant.com) via val drops (chillaah.github.io/val-drops)",
       note: "Fan project, not affiliated with or endorsed by Riot Games. VALORANT names and images are property of Riot Games, Inc.",
     },
     primarySource: data.primarySource,

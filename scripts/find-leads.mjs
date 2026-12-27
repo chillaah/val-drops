@@ -127,7 +127,7 @@ async function post(content) {
   const res = await fetch(WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username: "VAL Drops", content, allowed_mentions: { parse: [] } }),
+    body: JSON.stringify({ username: "val drops", content, allowed_mentions: { parse: [] } }),
   });
   if (!res.ok) throw new Error(`Discord webhook failed: ${res.status} ${await res.text()}`);
 }

@@ -1,6 +1,6 @@
 name: Discord alerts for other servers
 
-# Called from other people's repos to post VAL Drops alerts to their own Discord
+# Called from other people's repos to post val drops alerts to their own Discord
 # channel. It reads the live site's data/items.json, so there's no scraping and no
 # site to host. See "Get alerts in your Discord server" in the README, and
 # examples/discord-alerts.yml for the file to copy.
@@ -54,7 +54,7 @@ jobs:
           now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           alerts=$(curl -fsS --max-time 20 "${SITE_URL}data/alerts.json" || true)
           if grep -Eq '"paused"[[:space:]]*:[[:space:]]*true' <<<"$alerts"; then
-            echo "::notice::VAL Drops alerts are paused by the maintainer. Nothing was posted."
+            echo "::notice::val drops alerts are paused by the maintainer. Nothing was posted."
             exit 0
           fi
           curl -fsS --max-time 30 "${SITE_URL}data/items.json" -o "$RUNNER_TEMP/items.json"

@@ -1,4 +1,4 @@
-// Service worker: makes VAL DROPS installable and lets it open offline with the last data it saw.
+// Service worker: makes val drops installable and lets it open offline with the last data it saw.
 //
 // - Pages (navigations): network first, so the list is always current when there's a
 //   connection; offline, the saved home page. An item address (i/<slug>/) offline goes to

@@ -8,7 +8,7 @@ Want new rewards posted in your own server? You don't need to copy this project.
 2. **Make a repo.** On GitHub, create a new **private** repository. Any name works, for example `val-drops-alerts`.
 3. **Add the webhook as a secret.** In that repo, open **Settings → Secrets and variables → Actions → New repository secret**. Name it `DISCORD_WEBHOOK_URL` and paste the URL.
 4. **Add the workflow.** Create the file `.github/workflows/val-drops.yml` with the contents of [`examples/discord-alerts.yml`](../examples/discord-alerts.yml).
-5. **Run it once.** Open the **Actions** tab, pick **VAL Drops alerts** and click **Run workflow**. A "VAL Drops alerts are set up" message appears in your channel. From then on, new rewards are posted as they're found.
+5. **Run it once.** Open the **Actions** tab, pick **val drops alerts** and click **Run workflow**. A "val drops alerts are set up" message appears in your channel. From then on, new rewards are posted as they're found.
 
 Good to know:
 - **Use a private repo.** GitHub turns off scheduled workflows in public repos with no activity for 60 days. Each run takes well under a minute, far inside the free Actions allowance.
