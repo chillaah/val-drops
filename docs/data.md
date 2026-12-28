@@ -7,11 +7,11 @@
 - **Claimable Now.** Rewards you can still get, free ones first, then those that need a subscription or purchase (PS Plus, Prime Gaming, a partner offer), each with a countdown and a "How to Claim" line. Public codes that may still work and upcoming rewards are listed too.
 - **Next Drop.** When a reward window is scheduled, a countdown to it sits above Claimable Now.
 - **Search and filters.** Search names, events, partners and codes. Filter by source, item type and region.
-- **Item pages.** Click any card for a larger image (plus the wide banner for player cards) and a shareable link such as [`?item=slime-mosh-buddy`](https://chillaah.github.io/val-drops/?item=slime-mosh-buddy).
+- **Item pages.** Click any card for a larger image (plus the wide banner for player cards) and a shareable link such as [`?item=slime-mosh-buddy`](https://valdrops.app/?item=slime-mosh-buddy).
 - **Redemption codes.** Every public code has a Copy button. Expired codes, and codes for Riot's old redemption site, are struck through.
 - **Region tags.** Items with a stated restriction (South Korea only, Japan only, China only, in person only, not available in some countries) are tagged. Tags only come from what the source says.
 - **One card per item.** An item you can get in several ways, like Slime Mosh (a Twitch drop and a Coinbase reward), appears once with an "Also from" list.
-- **New badges and timeline.** Items first seen in the last 30 days that can be claimed now or soon get a "New" badge (old items the wiki only just listed don't count), and [`?sort=newest`](https://chillaah.github.io/val-drops/?sort=newest) shows everything month by month.
+- **New badges and timeline.** Items first seen in the last 30 days that can be claimed now or soon get a "New" badge (old items the wiki only just listed don't count), and [`?sort=newest`](https://valdrops.app/?sort=newest) shows everything month by month.
 - **Light and dark themes.** Follows your system setting until you pick one with the toggle in the header.
 - **Discord alerts.** New items, returning items, and items whose claim window just opened, can be posted to a Discord channel automatically ([setup](development.md#discord-notifications)). Other servers can get the same alerts with one small workflow file ([how](discord-alerts.md)).
 - **Event end times.** Drops that end with an event's final go offline a couple of hours after it, not at midnight. The build reads the grand final's scheduled start from the [official schedule](https://valorantesports.com) and sets the end to that + a full best-of-five (about 6¼ hours) + 2 hours for co-streamers. Each event needs one line in `events` in [`site/data/curated.json`](../site/data/curated.json) with its tournament id. Without that line, or if the page can't be read, Drops from an event end at midnight in the host city. (vlr.gg has actual map times, but its terms forbid scripted access.)
@@ -37,7 +37,7 @@ Every **title, player card, gun buddy, spray and gun skin** earned outside the g
 
 All items are published as JSON, updated with the site:
 
-**https://chillaah.github.io/val-drops/data/items.json**
+**https://valdrops.app/data/items.json**
 
 Use it for Discord bots, trackers, spreadsheets or anything else. No key, no rate limit beyond GitHub Pages' own. Please credit the VALORANT Wiki and link back to this site (the text is CC BY-SA 3.0, see `license` in the file).
 
@@ -49,7 +49,7 @@ Use it for Discord bots, trackers, spreadsheets or anything else. No key, no rat
   "items": [
     {
       "slug": "slime-mosh-buddy",            // stable id, also the site link: ?item=<slug>
-      "url": "https://chillaah.github.io/val-drops/?item=slime-mosh-buddy",
+      "url": "https://valdrops.app/?item=slime-mosh-buddy",
       "name": "Slime Mosh Buddy",
       "type": "Gun Buddy",                   // Title, Player Card, Gun Buddy, Spray, Gun Skin
       "category": "Broadcast Drops",         // where it came from (see "What's tracked")

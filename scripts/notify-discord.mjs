@@ -9,7 +9,7 @@
 //                            with no channels listed; falls back to DISCORD_WEBHOOK_URL
 //        PREV_CHECK          ISO time of the last successful check; without it no
 //                            "now claimable" posts are sent
-//        SITE_URL            (default: https://<owner>.github.io/<repo>/ from GITHUB_REPOSITORY)
+//        SITE_URL            (default: https://valdrops.app/)
 //        RAW_BASE            (default: raw.githubusercontent.com/<repo>/<current commit>/site/)
 //        FOLLOW=1            run for someone else's server (.github/workflows/discord-follow.yml):
 //                            no maintainer alerts, a "set up" message instead of a summary on
@@ -27,8 +27,7 @@ const WEBHOOK = process.env.DISCORD_WEBHOOK_URL;
 const ADMIN_WEBHOOK = process.env.DISCORD_ADMIN_WEBHOOK_URL || WEBHOOK;
 const PREV_CHECK = process.env.PREV_CHECK ? new Date(process.env.PREV_CHECK) : null;
 const REPO = process.env.GITHUB_REPOSITORY || "chillaah/val-drops";
-const [OWNER, NAME] = REPO.split("/");
-const SITE_URL = process.env.SITE_URL || `https://${OWNER}.github.io/${NAME}/`;
+const SITE_URL = process.env.SITE_URL || "https://valdrops.app/";
 // Image links point at this commit, not the branch: later runs convert or prune
 // images, and Discord fetches embed images long after the post goes out.
 const commit = () => { try { return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { return "production"; } };

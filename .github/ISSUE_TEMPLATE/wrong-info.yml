@@ -8,7 +8,7 @@ body:
     attributes:
       label: Item link
       description: Open the item on the site and copy the address (it ends in ?item=...).
-      placeholder: https://chillaah.github.io/val-drops/?item=slime-mosh-buddy
+      placeholder: https://valdrops.app/?item=slime-mosh-buddy
     validations:
       required: true
   - type: textarea

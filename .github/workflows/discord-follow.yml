@@ -43,7 +43,7 @@ jobs:
         shell: bash
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          SITE_URL: https://chillaah.github.io/val-drops/
+          SITE_URL: https://valdrops.app/
           FOLLOW: "1"
         run: |
           if [ -z "$DISCORD_WEBHOOK_URL" ]; then
@@ -52,12 +52,12 @@ jobs:
           state=.val-drops-state
           mkdir -p "$state"
           now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          alerts=$(curl -fsS --max-time 20 "${SITE_URL}data/alerts.json" || true)
+          alerts=$(curl -fsSL --max-time 20 "${SITE_URL}data/alerts.json" || true)
           if grep -Eq '"paused"[[:space:]]*:[[:space:]]*true' <<<"$alerts"; then
             echo "::notice::valdrops alerts are paused by the maintainer. Nothing was posted."
             exit 0
           fi
-          curl -fsS --max-time 30 "${SITE_URL}data/items.json" -o "$RUNNER_TEMP/items.json"
+          curl -fsSL --max-time 30 "${SITE_URL}data/items.json" -o "$RUNNER_TEMP/items.json"
           PREV_CHECK=$(cat "$state/checked" 2>/dev/null || true) \
             node val-drops/scripts/notify-discord.mjs "$state/items.json" "$RUNNER_TEMP/items.json"
           cp "$RUNNER_TEMP/items.json" "$state/items.json"

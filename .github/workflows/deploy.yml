@@ -51,7 +51,7 @@ jobs:
         run: |
           iso='[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z'
           if [ -z "$CHECKED" ]; then
-            live=$(curl -fsS --max-time 20 "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/data/items.js" | head -c 400 || true)
+            live=$(curl -fsSL --max-time 20 "https://valdrops.app/data/items.js" | head -c 400 || true)
             CHECKED=$(printf '%s' "$live" | grep -oE "\"checked\": \"$iso\"" | grep -oE "$iso" || true)
             generated=$(head -c 400 _site/data/items.js | grep -oE "\"generated\": \"$iso\"" | grep -oE "$iso" || true)
             if [ -z "$CHECKED" ] || [[ "$CHECKED" < "$generated" ]]; then
@@ -67,7 +67,7 @@ jobs:
         run: |
           for f in app.js theme.js styles.css data/items.js assets/nojs.css; do
             v=$(sha256sum "_site/$f" | cut -c1-10)
-            sed -i -E "s#((src|href)=\"(/val-drops/)?)$f\"#\1$f?v=$v\"#g" _site/index.html _site/404.html
+            sed -i -E "s#((src|href)=\"/?)$f\"#\1$f?v=$v\"#g" _site/index.html _site/404.html
           done
           grep -oE '(src|href)="[^"]*\?v=[^"]*"' _site/index.html _site/404.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chillaah.github.io/val-drops/sitemap.xml
+Sitemap: https://valdrops.app/sitemap.xml
