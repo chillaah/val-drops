@@ -8,7 +8,7 @@
 [![Update data](https://github.com/chillaah/val-drops/actions/workflows/update-data.yml/badge.svg)](https://github.com/chillaah/val-drops/actions/workflows/update-data.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
-### [chillaah.github.io/val-drops](https://chillaah.github.io/val-drops/)
+### [valdrops.app](https://valdrops.app/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.webp">
@@ -35,7 +35,7 @@
 
 Everything is published as JSON, with no key needed:
 
-**https://chillaah.github.io/val-drops/data/items.json**
+**https://valdrops.app/data/items.json**
 
 Please credit the VALORANT Wiki and link back to the site. The schema is in [docs/data.md](docs/data.md#public-json).
 

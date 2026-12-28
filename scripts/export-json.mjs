@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 // Everything these scripts read and write lives in the site folder.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "site");
-export const SITE = "https://chillaah.github.io/val-drops/";
+export const SITE = "https://valdrops.app/";
 export const SCHEMA_VERSION = 1;
 
 const absolute = (src) => (src && !/^https?:\/\//.test(src) ? new URL(src, SITE).href : src);
@@ -24,7 +24,7 @@ export function toPublicJson(data) {
     license: {
       data: "CC BY-SA 3.0 (item text from the VALORANT Wiki)",
       url: "https://creativecommons.org/licenses/by-sa/3.0/",
-      attribution: "VALORANT Wiki (wiki.playvalorant.com) via valdrops (chillaah.github.io/val-drops)",
+      attribution: "VALORANT Wiki (wiki.playvalorant.com) via valdrops (valdrops.app)",
       note: "Fan project, not affiliated with or endorsed by Riot Games. VALORANT names and images are property of Riot Games, Inc.",
     },
     primarySource: data.primarySource,
