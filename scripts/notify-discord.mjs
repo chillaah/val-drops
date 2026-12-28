@@ -43,7 +43,7 @@ const COLOR = 0x7c3aed; // brand violet
 async function loadItems(file) {
   try {
     const src = await readFile(file, "utf8");
-    return JSON.parse(src.replace(/^window\.VAL_DROPS\s*=\s*/, "").replace(/;\s*$/, "")).items;
+    return JSON.parse(src.replace(/^window\.valdrops\s*=\s*/, "").replace(/;\s*$/, "")).items;
   } catch (e) {
     if (e.code === "ENOENT") return [];
     throw e;
@@ -156,8 +156,8 @@ async function main() {
   if (FOLLOW && !before.size) {
     console.log(`First run: saved ${items.length} items. New ones will be posted from the next run.`);
     await post({
-      username: "VAL Drops",
-      content: `**VAL Drops alerts are set up for this channel.** New VALORANT rewards you can claim will be posted here.\nWhat's claimable now: <${SITE_URL}>`,
+      username: "valdrops",
+      content: `**valdrops alerts are set up for this channel.** New VALORANT rewards you can claim will be posted here.\nWhat's claimable now: <${SITE_URL}>`,
       allowed_mentions: { parse: [] },
     });
     return;
@@ -193,7 +193,7 @@ async function main() {
   const missing = [...added, ...revived, ...opening].filter((i) => coStream(i) && !i.channels && !(i.period?.start > dayIn(NOW, i.period?.tz)));
   if (missing.length) {
     await post({
-      username: "VAL Drops",
+      username: "valdrops",
       content: `**Co-streamer Drop${missing.length > 1 ? "s" : ""} live with no channels listed:** ${missing.map((i) => i.name).join(", ")}.\n` +
         "Copy the participating channels from <https://www.twitch.tv/drops/campaigns> (signed in) into `channels` in site/data/curated.json.",
       allowed_mentions: { parse: [] },
@@ -204,7 +204,7 @@ async function main() {
   const untimed = [...new Set([...added, ...revived, ...opening].filter((i) => i.category === "Broadcast Drops" && i.period?.tz && !i.period.endsAt).map((i) => i.group))];
   if (untimed.length) {
     await post({
-      username: "VAL Drops",
+      username: "valdrops",
       content: `**Event Drops live without exact end times:** ${untimed.join(", ")}.\n` +
         "Add each event's valorantesports.com tournament id to `events` in site/data/curated.json.",
       allowed_mentions: { parse: [] },
@@ -216,7 +216,7 @@ async function postItems(list, one, many, summary = false) {
   if (!list.length) return;
   if (summary || list.length > MAX_ITEMS) {
     await post({
-      username: "VAL Drops",
+      username: "valdrops",
       embeds: [{
         title: `${list.length} ${many}`,
         url: SITE_URL,
@@ -231,7 +231,7 @@ async function postItems(list, one, many, summary = false) {
   for (let i = 0; i < list.length; i += 10) {
     const batch = list.slice(i, i + 10);
     await post({
-      username: "VAL Drops",
+      username: "valdrops",
       content: i === 0 ? `**${list.length} ${list.length > 1 ? many : one}** · <${SITE_URL}>` : undefined,
       embeds: batch.map(embed),
       allowed_mentions: { parse: [] },

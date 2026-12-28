@@ -1,4 +1,4 @@
-# Contributing to VAL DROPS
+# Contributing to valdrops
 
 Thanks for helping. Fixes, features, better data and clearer docs are all welcome, and you don't have to write code.
 

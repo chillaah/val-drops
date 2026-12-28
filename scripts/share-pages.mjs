@@ -151,7 +151,7 @@ function fold(line) {
 function calendarFile(i, url, desc) {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
   const tz = i.period?.tz ? `the event's local time (${i.period.tz.replace(/_/g, " ")})` : "Pacific time";
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//VAL DROPS//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//valdrops//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   for (const e of calendarEvents(i)) {
     const about = [
       e.code ? `Code: ${e.code}` : null,
@@ -205,7 +205,7 @@ async function main() {
     const xTags = x
       ? `\n  <meta name="twitter:image" content="${esc(new URL(`i/${encodeURIComponent(i.slug)}/x.png`, site).href)}">\n  <meta name="twitter:image:alt" content="${esc(i.name)}">`
       : "";
-    const title = `${i.name} · VAL DROPS`;
+    const title = `${i.name} · valdrops`;
     const desc = summary(i);
     const page = `<!doctype html>
 <html lang="en">
@@ -218,7 +218,7 @@ async function main() {
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${esc(url)}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="VAL DROPS">
+  <meta property="og:site_name" content="valdrops">
   <meta property="og:title" content="${esc(i.name)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${esc(url)}">
@@ -229,7 +229,7 @@ async function main() {
   <meta http-equiv="refresh" content="0; url=../../?item=${encodeURIComponent(i.slug)}">
 </head>
 <body>
-  <p><a href="../../?item=${encodeURIComponent(i.slug)}">${esc(i.name)} on VAL DROPS</a></p>
+  <p><a href="../../?item=${encodeURIComponent(i.slug)}">${esc(i.name)} on valdrops</a></p>
 </body>
 </html>
 `;

@@ -109,8 +109,8 @@ async function alert(env, result, lastRun) {
   const runs = `https://github.com/${env.REPO}/actions/workflows/${env.WORKFLOW}`;
   const lines = [
     result.ageHours === null
-      ? "**VAL DROPS:** couldn't read the live site's last check time."
-      : `**VAL DROPS:** the site hasn't checked the wiki in ${Math.floor(result.ageHours)} hours (last check ${result.checked}).`,
+      ? "**valdrops:** couldn't read the live site's last check time."
+      : `**valdrops:** the site hasn't checked the wiki in ${Math.floor(result.ageHours)} hours (last check ${result.checked}).`,
     lastRun && `Latest Update data run: ${lastRun.status}${lastRun.conclusion ? ` / ${lastRun.conclusion}` : ""}, started ${lastRun.created_at} (<${lastRun.html_url}>)`,
     result.dispatched && "Started a new run just now.",
     ...result.notes,
