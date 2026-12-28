@@ -2,7 +2,7 @@
   "id": "./",
   "name": "valdrops",
   "short_name": "valdrops",
-  "description": "VALORANT rewards outside the store: drops, Pick'Ems, promos and codes, with what's claimable right now.",
+  "description": "VALORANT rewards from outside the game: drops, Pick'Ems, promos and codes, with what's claimable right now.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

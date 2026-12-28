@@ -32,7 +32,7 @@ New rewards usually reach the wiki within hours of Riot announcing them. They ap
 | **Performance** | Static HTML, CSS and JavaScript, with no framework and no runtime dependencies. Images are lossless WebP at display size, and fonts are self-hosted subsets. Layout shift on a cold load is close to zero. |
 | **Accessibility** | Text meets WCAG AA contrast (4.5:1) in both themes. Cards and the item dialog work with the keyboard, and animations are off for people who prefer reduced motion. |
 | **Without JavaScript** | `site/index.html` contains a pre-rendered list of every item, so search engines and visitors without JavaScript still get the full list. |
-| **Privacy and security** | No analytics, cookies or third-party requests. A Content Security Policy allows only this site, plus wiki images as a fallback if a download failed. Workflows use least-privilege permissions and GitHub Actions pinned to commit SHAs, kept current by Dependabot. |
+| **Privacy and security** | No cookies, ads or accounts. Visits are counted with [GoatCounter](https://www.goatcounter.com/), which uses no cookies and doesn't store IP addresses; it's the only third-party script, pinned with an integrity hash. A Content Security Policy allows only this site and GoatCounter, plus wiki images as a fallback if a download failed. Workflows use least-privilege permissions and GitHub Actions pinned to commit SHAs, kept current by Dependabot. |
 | **Sharing** | Open Graph and Twitter card tags, a 1200×630 preview image, `robots.txt`, `sitemap.xml` and structured data. |
 
 ## Requirements

@@ -110,8 +110,9 @@ a { color: inherit; }
 /* ---------- header ---------- */
 .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: -.03em; }
-/* "val" in the text colour, "drops" in the red-to-violet gradient, as on the brand board. */
+/* "val" in the text colour, "drops" in the red-to-violet gradient, as on the brand board; ".app" is quieter. */
 .brand .name span { background: linear-gradient(90deg, var(--grad-from), var(--grad-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .name small { font-size: inherit; color: var(--dim); }
 /* The broadcast mark: waves in the brand violet around a mint "go" dot. */
 .mark { width: 30px; height: 30px; flex: none; fill: none; stroke: url(#mark-grad); stroke-width: 2.8; stroke-linecap: round; }
 .mark circle { fill: var(--go); stroke: none; }
